@@ -323,6 +323,15 @@ def _resolve_raw_stats_schedule_id(game_id: str, home_team: str = "", away_team:
     return None
 
 
+def _is_starter_flag(p_dict: dict) -> bool:
+    """相容多種官方與外部 JSON 的先發標記欄位名稱"""
+    for key in ("is_starter", "is_starting", "starter", "starting"):
+        val = p_dict.get(key)
+        if val is True or val == 1 or (isinstance(val, str) and val.strip().lower() in ("1", "true", "yes")):
+            return True
+    return False
+
+
 def _extract_starters_from_broadcasts(bcast_path: Path, home_team: str, away_team: str) -> dict:
     """備援：從 game_{sid}_broadcasts.json 第一節開賽最初在場 5 人推斷先發名單"""
     home_starters, away_starters = set(), set()
@@ -418,7 +427,7 @@ def _get_official_starting_players(
                 players_obj = side_obj.get("players") or {}
                 items = players_obj.get("total", {}).values() if isinstance(players_obj, dict) else players_obj
                 for p in items:
-                    if isinstance(p, dict) and p.get("is_starting"):
+                    if isinstance(p, dict) and _is_starter_flag(p):
                         p_name = str(p.get("name") or (p.get("player") or {}).get("name") or "").split(" ")[0].split("(")[0].strip()
                         if p_name:
                             out.add(p_name)
@@ -2553,6 +2562,116 @@ def _build_team_pbp(team_name: str, stage: str, exclude_garbage_time: bool = Fal
     }
 
 
+def _extract_lineup_from_raw_json(
+    resolved_sid: Optional[str],
+    target_team: str,
+    home_team: str,
+    away_team: str,
+    is_home: bool,
+) -> tuple[list[str], list[str]]:
+    """直接從 raw_game_stats/game_{sid}_stats.json 讀取先發與替補名單，若缺少先發標記則以 broadcasts.json Q1 反推。"""
+    if not resolved_sid:
+        return [], []
+
+    raw_dirs = [
+        BACKEND_DIR / "data" / "raw_game_stats",
+        PROJECT_ROOT / "data" / "raw_game_stats",
+        DATA_DIR / "raw_game_stats",
+    ]
+    raw_dir = next((d for d in raw_dirs if d.exists()), None)
+    if not raw_dir:
+        return [], []
+
+    stats_path = raw_dir / f"game_{resolved_sid}_stats.json"
+    starters: list[str] = []
+    bench_candidates: list[tuple[float, str]] = []
+
+    if stats_path.exists():
+        try:
+            data = json.loads(stats_path.read_text(encoding="utf-8"))
+            json_home = normalize_team_name((data.get("home_team") or {}).get("name", ""))
+            json_away = normalize_team_name((data.get("away_team") or {}).get("name", ""))
+            norm_target = normalize_team_name(target_team)
+
+            if json_home == norm_target:
+                side_obj = data.get("home_team") or {}
+            elif json_away == norm_target:
+                side_obj = data.get("away_team") or {}
+            else:
+                side_obj = (data.get("home_team") if is_home else data.get("away_team")) or {}
+
+            players_obj = side_obj.get("players") or {}
+            items = players_obj.get("total", {}).values() if isinstance(players_obj, dict) else players_obj
+
+            def _parse_mins(val) -> float:
+                if isinstance(val, (int, float)):
+                    return float(val)
+                s = str(val or "").strip()
+                if ":" in s:
+                    parts = s.split(":")
+                    try:
+                        return int(parts[0]) * 60 + int(parts[1])
+                    except Exception:
+                        return 0.0
+                try:
+                    return float(s)
+                except Exception:
+                    return 0.0
+
+            seen_names: set[str] = set()
+            all_names_ordered: list[str] = []
+            for p in items:
+                if not isinstance(p, dict):
+                    continue
+                pname = str(p.get("name") or (p.get("player") or {}).get("name") or "").split(" ")[0].split("(")[0].strip()
+                if not pname or pname in seen_names:
+                    continue
+                seen_names.add(pname)
+                all_names_ordered.append(pname)
+                if _is_starter_flag(p):
+                    starters.append(pname)
+                else:
+                    bench_candidates.append((_parse_mins(p.get("time_on_court")), pname))
+
+            # 若官方 JSON 缺少明確 starter 布林欄位，從 broadcasts.json 第一節開賽 5 人推算
+            if len(starters) < 5:
+                bcast_path = raw_dir / f"game_{resolved_sid}_broadcasts.json"
+                fb = _extract_starters_from_broadcasts(bcast_path, home_team, away_team)
+                fb_set = fb["home_starters"] if is_home else fb["away_starters"]
+                for s in all_names_ordered:
+                    if s in fb_set and s not in starters:
+                        starters.append(s)
+                for s in fb_set:
+                    if s not in starters:
+                        starters.append(s)
+
+            # 最終容錯：若仍不滿 5 人，依上場時間補齊至 5 人
+            if len(starters) < 5 and bench_candidates:
+                bench_candidates.sort(key=lambda x: -x[0])
+                for _, pname in bench_candidates:
+                    if pname not in starters:
+                        starters.append(pname)
+                    if len(starters) >= 5:
+                        break
+
+            starter_set = set(starters[:5])
+            bench_candidates.sort(key=lambda x: -x[0])
+            bench = [pname for _, pname in bench_candidates if pname not in starter_set]
+            return starters[:5], bench[:9]
+        except Exception as e:
+            print(f"從 Raw JSON 解析陣容失敗 ({stats_path.name}): {e}")
+
+    # 若連 stats.json 都沒有，嘗試直接從 broadcasts.json 推算先發
+    bcast_path = raw_dir / f"game_{resolved_sid}_broadcasts.json"
+    if bcast_path.exists():
+        fb = _extract_starters_from_broadcasts(bcast_path, home_team, away_team)
+        fb_set = fb["home_starters"] if is_home else fb["away_starters"]
+        if fb_set:
+            return list(fb_set)[:5], []
+
+    return [], []
+
+
 @router.get("/teams/last-lineup", summary="取得球隊上一場真實出賽先發與登錄名單")
 def get_team_last_lineup(
     team: str = Query(..., description="球隊名稱，例如：新北國王"),
@@ -2562,59 +2681,69 @@ def get_team_last_lineup(
     if not clean_team:
         raise HTTPException(status_code=400, detail="team 參數不可為空")
 
-    search_kw = clean_team[-2:] if len(clean_team) >= 2 else clean_team
+    norm_team = normalize_team_name(clean_team)
+    keywords = get_team_search_keywords(clean_team)
+    if norm_team not in keywords:
+        keywords = [norm_team] + list(keywords)
+
+    like_clauses = " OR ".join(["home_team LIKE ? OR away_team LIKE ?" for _ in keywords])
+    params: list = []
+    for kw in keywords:
+        params.extend([f"%{kw}%", f"%{kw}%"])
+    params.append(stage)
+
     with db_session() as conn:
         cur = conn.cursor()
-        cur.execute("""
-            SELECT id, home_team, away_team, stage 
-            FROM games 
-            WHERE (home_team LIKE ? OR away_team LIKE ?) AND stage = ?
-            ORDER BY date DESC, id DESC 
+        cur.execute(f"""
+            SELECT id, schedule_id, home_team, away_team, stage, date
+            FROM games
+            WHERE ({like_clauses})
+              AND stage = ?
+              AND (COALESCE(home_score, 0) > 0 OR COALESCE(away_score, 0) > 0)
+            ORDER BY date DESC, COALESCE(schedule_id, 0) DESC, id DESC
             LIMIT 1
-        """, (f"%{search_kw}%", f"%{search_kw}%", stage))
+        """, tuple(params))
         g = cur.fetchone()
-    
+
     if not g:
         return {"starters": [], "bench": []}
-        
+
     game_id = g["id"]
+    schedule_id = g["schedule_id"]
     h_team = normalize_team_name(g["home_team"])
     a_team = normalize_team_name(g["away_team"])
-    is_home = (search_kw in h_team)
-    
-    off_starters = _get_official_starting_players(game_id, h_team, a_team)
+    is_home = (norm_team == h_team) or any(kw in h_team for kw in keywords)
+
+    resolved_sid = _resolve_raw_stats_schedule_id(game_id, h_team, a_team, schedule_id=schedule_id)
+    starters, bench = _extract_lineup_from_raw_json(resolved_sid, norm_team, h_team, a_team, is_home)
+    if len(starters) == 5:
+        return {"starters": starters, "bench": bench}
+
+    # 備援：若無 Raw JSON，退回舊有 Excel / PBP 邏輯
+    off_starters = _get_official_starting_players(game_id, h_team, a_team, schedule_id=schedule_id)
     target_starters_set = off_starters["home_starters"] if is_home else off_starters["away_starters"]
-    
+
     season_folder = STAGE_FOLDER_MAP.get(stage, "season2026")
     team_excel = _find_team_excel_file(season_folder, team)
     gid_match = re.search(r"(G\d+)", str(game_id), re.IGNORECASE)
     game_code = gid_match.group(1).upper() if gid_match else str(game_id)
-    
+
     box, _, _, _ = _parse_real_excel_game(team_excel, game_code)
-    
-    starters = []
-    bench = []
-    
+
     if box:
         for p in box:
             pname = p["player_name"].split(" ")[0].split("(")[0].strip()
-            if pname in target_starters_set:
+            if pname in target_starters_set and pname not in starters:
                 starters.append(pname)
-            else:
+            elif pname not in starters and pname not in bench:
                 bench.append(pname)
-                
-    if len(starters) == 5:
-        return {"starters": starters, "bench": bench[:9]}
-        
-    all_pnames = [p["player_name"].split(" ")[0].split("(")[0].strip() for p in box] if box else []
-    for s in target_starters_set:
-        if s in all_pnames and s not in starters:
-            starters.append(s)
-            
-    for p in all_pnames:
-        if p not in starters and p not in bench:
-            bench.append(p)
-            
+
+    if len(starters) < 5:
+        all_pnames = [p["player_name"].split(" ")[0].split("(")[0].strip() for p in box] if box else []
+        for s in target_starters_set:
+            if s not in starters and (not all_pnames or s in all_pnames):
+                starters.append(s)
+
     return {"starters": starters[:5], "bench": bench[:9]}
 
 
