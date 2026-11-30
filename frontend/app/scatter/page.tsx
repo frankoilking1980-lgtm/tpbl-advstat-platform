@@ -5,6 +5,8 @@ import useSWR from 'swr';
 import { useStage } from '@/context/StageContext';
 import { fetcher } from '@/lib/api';
 import { PlayerLink } from '@/components/PlayerLink';
+import StatTooltip from '@/components/StatTooltip';
+import { getStatGlossaryEntry } from '@/lib/statGlossary';
 import {
   ScatterChart as ScatterIcon,
   Filter,
@@ -370,7 +372,13 @@ export default function ScatterPage() {
         }`}
       >
         <div className={`inline-flex items-center space-x-1 ${alignClass.includes('right') ? 'justify-end' : alignClass.includes('center') ? 'justify-center' : 'justify-start'}`}>
-          <span>{label}</span>
+          {getStatGlossaryEntry(label) ? (
+            <StatTooltip statKey={label} insideSortableHeader align={alignClass.includes('right') ? 'right' : alignClass.includes('center') ? 'center' : 'left'}>
+              {label}
+            </StatTooltip>
+          ) : (
+            <span>{label}</span>
+          )}
           {isCurrent ? (
             sortAsc ? (
               <ArrowUp className="w-3.5 h-3.5 text-[#FF9100]" />

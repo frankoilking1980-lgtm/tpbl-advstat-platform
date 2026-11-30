@@ -32,11 +32,20 @@ export const metadata: Metadata = {
     siteName: 'TPBL AdvStats Pro',
     locale: 'zh_TW',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'TPBL 進階數據平台・AdvStats Pro',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'TPBL 進階數據平台・AdvStats Pro',
     description: '提供 TPBL 即時進階攻守數據、PBP 陣容 On/Off、四要素與球員 PR 排名。',
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,

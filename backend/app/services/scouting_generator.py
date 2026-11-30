@@ -891,6 +891,13 @@ _TRANSIENT_GEMINI_ERR_TOKENS = (
     "connection",
     "broken pipe",
     "eof occurred",
+    "429",
+    "502",
+    "503",
+    "504",
+    "unavailable",
+    "overloaded",
+    "resource_exhausted",
 )
 
 
@@ -938,7 +945,8 @@ def call_gemini_stream_with_retry(
                 tok in err_sig for tok in _TRANSIENT_GEMINI_ERR_TOKENS
             )
             if is_transient and attempt < max_retries:
-                time.sleep(retry_delay_sec)
+                wait_sec = retry_delay_sec * (2 ** attempt)
+                time.sleep(wait_sec)
                 continue
             if is_transient:
                 raise RuntimeError(

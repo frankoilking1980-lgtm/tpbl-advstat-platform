@@ -10,6 +10,8 @@ import PlayerSituationsTab, { PlayerSituationsData, SituationalPRBadges } from '
 import PlayerSituationsLeaderboard, { LeaderboardMetric } from './PlayerSituationsLeaderboard';
 import PlayerCompareShareCardModal from '@/components/PlayerCompareShareCardModal';
 import PlayerSingleShareCardModal from '@/components/PlayerSingleShareCardModal';
+import StatTooltip from '@/components/StatTooltip';
+import CopyDeepLinkButton from '@/components/CopyDeepLinkButton';
 import {
   Users,
   Swords,
@@ -487,11 +489,14 @@ function calculateSituationalRadar(playerInfo?: PlayerInfo, situations?: PlayerS
 function PlayerCardsContent() {
   const { stage: globalStage } = useStage();
   const searchParams = useSearchParams();
-  const queryPlayer = searchParams.get('player');
-  const queryStage = searchParams.get('stage');
+  const queryP1 = searchParams.get('p1') || searchParams.get('player');
+  const queryP2 = searchParams.get('p2');
+  const queryStage = searchParams.get('season') || searchParams.get('stage');
   const normalizedQueryStage = normalizeStageParam(queryStage);
-  const normalizedQueryPlayer = (queryPlayer ?? '').trim();
+  const normalizedQueryPlayer = (queryP1 ?? '').trim();
+  const normalizedQueryP2 = (queryP2 ?? '').trim();
   const appliedDeepLinkKeyRef = useRef<string | null>(null);
+  const appliedDeepLinkBKeyRef = useRef<string | null>(null);
 
   const [stageA, setStageA] = useState<string>(
     normalizedQueryStage || globalStage || '2026-2027 例行賽'
@@ -592,8 +597,27 @@ function PlayerCardsContent() {
     if (queryStage) {
       const validStage = normalizeStageParam(queryStage) || globalStage || '2026-2027 例行賽';
       setStageA((prev) => (prev !== validStage ? validStage : prev));
+      if (normalizedQueryP2) {
+        setStageB((prev) => (prev !== validStage ? validStage : prev));
+      }
     }
-  }, [queryStage, globalStage]);
+  }, [queryStage, globalStage, normalizedQueryP2]);
+
+  useEffect(() => {
+    if (!listB || listB.length === 0 || !normalizedQueryP2) return;
+    const linkKeyB = `${normalizedQueryStage ?? ''}::${normalizedQueryP2}`;
+    if (appliedDeepLinkBKeyRef.current === linkKeyB) return;
+    appliedDeepLinkBKeyRef.current = linkKeyB;
+    const targetB =
+      listB.find((p) => p.player_name.trim() === normalizedQueryP2) ||
+      listB.find((p) => p.player_name.toLowerCase().includes(normalizedQueryP2.toLowerCase()));
+    if (targetB) {
+      if (targetB.team_name) {
+        setTeamB(targetB.team_name);
+      }
+      setPlayerB(targetB.player_name);
+    }
+  }, [listB, normalizedQueryP2, normalizedQueryStage]);
 
   useEffect(() => {
     if (!listA || listA.length === 0) return;
@@ -1229,10 +1253,22 @@ function PlayerCardsContent() {
             </p>
           </div>
 
-          <div className="flex flex-col items-start md:items-end gap-1.5 shrink-0">
-            <span className="text-[11px] font-bold text-gray-400">
-              PR 百分位與雷達基準池
-            </span>
+          <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-bold text-gray-400">
+                PR 百分位與雷達基準池
+              </span>
+              <CopyDeepLinkButton
+                getUrl={() => {
+                  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.tpbl-advstats.com';
+                  const params = new URLSearchParams();
+                  if (playerA) params.set('p1', playerA);
+                  if (playerB) params.set('p2', playerB);
+                  if (stageA) params.set('season', stageA);
+                  return `${origin}/player-cards?${params.toString()}`;
+                }}
+              />
+            </div>
             <div className="inline-flex flex-wrap p-1 rounded-xl bg-[#0E1117] border border-[#30363D] shadow-md gap-0.5">
               {[
                 { value: 'all' as const, label: '全聯盟' },
@@ -1480,7 +1516,9 @@ function PlayerCardsContent() {
                     )}
                   </div>
                   <div className="flex justify-between items-center py-1.5 border-b border-[#21262D]">
-                    <span className="text-gray-400 font-sans whitespace-nowrap">真實命中率 TS%</span>
+                    <span className="text-gray-400 font-sans whitespace-nowrap">
+                      <StatTooltip statKey="TS%" align="left">真實命中率 TS%</StatTooltip>
+                    </span>
                     {infoA ? (
                       <div className="flex items-center">
                         <span className="text-amber-300 font-bold whitespace-nowrap">
@@ -1493,7 +1531,9 @@ function PlayerCardsContent() {
                     )}
                   </div>
                   <div className="flex justify-between items-center py-1.5">
-                    <span className="text-gray-400 font-sans whitespace-nowrap">單場表現 GmSc</span>
+                    <span className="text-gray-400 font-sans whitespace-nowrap">
+                      <StatTooltip statKey="GmSc" align="left">單場表現 GmSc</StatTooltip>
+                    </span>
                     {infoA ? (
                       <div className="flex items-center">
                         <span className="text-white font-bold text-base whitespace-nowrap">{infoA.gmsc}</span>
@@ -1718,7 +1758,9 @@ function PlayerCardsContent() {
                     )}
                   </div>
                   <div className="flex justify-between items-center py-1.5 border-b border-[#21262D]">
-                    <span className="text-gray-400 font-sans whitespace-nowrap">真實命中率 TS%</span>
+                    <span className="text-gray-400 font-sans whitespace-nowrap">
+                      <StatTooltip statKey="TS%" align="left">真實命中率 TS%</StatTooltip>
+                    </span>
                     {infoB ? (
                       <div className="flex items-center">
                         <span className="text-emerald-300 font-bold whitespace-nowrap">
@@ -1731,7 +1773,9 @@ function PlayerCardsContent() {
                     )}
                   </div>
                   <div className="flex justify-between items-center py-1.5">
-                    <span className="text-gray-400 font-sans whitespace-nowrap">單場表現 GmSc</span>
+                    <span className="text-gray-400 font-sans whitespace-nowrap">
+                      <StatTooltip statKey="GmSc" align="left">單場表現 GmSc</StatTooltip>
+                    </span>
                     {infoB ? (
                       <div className="flex items-center">
                         <span className="text-white font-bold text-base whitespace-nowrap">{infoB.gmsc}</span>
@@ -1836,7 +1880,9 @@ function PlayerCardsContent() {
                     )}
                   </div>
                   <div className="flex justify-between items-center py-1.5 border-b border-[#21262D]">
-                    <span className="text-gray-400 font-sans whitespace-nowrap">真實命中率 TS%</span>
+                    <span className="text-gray-400 font-sans whitespace-nowrap">
+                      <StatTooltip statKey="TS%" align="left">真實命中率 TS%</StatTooltip>
+                    </span>
                     {infoA ? (
                       <div className="flex items-center">
                         <span className="text-amber-300 font-bold whitespace-nowrap">
@@ -1849,7 +1895,9 @@ function PlayerCardsContent() {
                     )}
                   </div>
                   <div className="flex justify-between items-center py-1.5">
-                    <span className="text-gray-400 font-sans whitespace-nowrap">單場表現 GmSc</span>
+                    <span className="text-gray-400 font-sans whitespace-nowrap">
+                      <StatTooltip statKey="GmSc" align="left">單場表現 GmSc</StatTooltip>
+                    </span>
                     {infoA ? (
                       <div className="flex items-center">
                         <span className="text-white font-bold text-base whitespace-nowrap">{infoA.gmsc}</span>
@@ -2314,8 +2362,12 @@ function PlayerCardsContent() {
                     <th className="py-3.5 px-3 text-right text-white font-black">得分 (PTS)</th>
                     <th className="py-3.5 px-3 text-right text-white font-black">籃板 (REB)</th>
                     <th className="py-3.5 px-3 text-right text-white font-black">助攻 (AST)</th>
-                    <th className="py-3.5 px-3 text-right text-amber-300 font-black">真實命中 (TS%)</th>
-                    <th className="py-3.5 px-3 text-right text-[#FF9100] font-black">單場表現 (GmSc)</th>
+                    <th className="py-3.5 px-3 text-right text-amber-300 font-black">
+                      <StatTooltip statKey="TS%" align="right">真實命中 (TS%)</StatTooltip>
+                    </th>
+                    <th className="py-3.5 px-3 text-right text-[#FF9100] font-black">
+                      <StatTooltip statKey="GmSc" align="right">單場表現 (GmSc)</StatTooltip>
+                    </th>
                   </tr>
                 </thead>
 

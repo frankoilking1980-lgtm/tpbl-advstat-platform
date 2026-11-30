@@ -9,6 +9,7 @@ import {
   downloadDataUrl,
   exportCardToPng,
 } from './ShareCardCommon';
+import ShareCardQrCode from './ShareCardQrCode';
 
 export interface PlayerShareSide {
   name: string;
@@ -501,14 +502,22 @@ export default function PlayerCompareShareCardModal({
               })}
             </div>
 
-            {/* 5. 底部浮水印：右下角 tpbl-advstats.com */}
-            <div className="flex items-center justify-between pt-3 border-t border-[#21262D] text-xs font-mono z-10">
-              <span className="text-gray-500">
-                TPBL PLAYER CARDS · ADVANCED PERCENTILE & CLUTCH ENGINE
-              </span>
-              <span className="text-[#FF9100] font-black tracking-wide">
-                tpbl-advstats.com
-              </span>
+            {/* 5. 底部浮水印與專屬直達 QR Code */}
+            <div className="flex items-end justify-between pt-3 border-t border-[#21262D] text-xs font-mono z-10 gap-3">
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <span className="text-gray-500 truncate">
+                  TPBL PLAYER CARDS · ADVANCED PERCENTILE & CLUTCH ENGINE
+                </span>
+                <span className="text-[#FF9100] font-black tracking-wide">
+                  tpbl-advstats.com
+                </span>
+              </div>
+              <ShareCardQrCode
+                url={`https://www.tpbl-advstats.com/player-cards?p1=${encodeURIComponent(playerA.name)}&p2=${encodeURIComponent(playerB.name)}${
+                  playerA.stage ? `&season=${encodeURIComponent(playerA.stage)}` : ''
+                }`}
+                size={50}
+              />
             </div>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { toPng } from 'html-to-image';
+import { getTeamLogo, LEAGUE_LOGO } from '@/lib/teamLogos';
 
 export const TEAM_LOGO_MAP: Record<string, string> = {
   新北國王: 'kings',
@@ -14,72 +15,22 @@ export const TEAM_LOGO_MAP: Record<string, string> = {
 };
 
 /**
- * 圓形 ADV STATS 新 Logo（純 SVG 向量繪製，在任何 pixelRatio 與行動裝置 Canvas 匯出皆保持銳利）
+ * 圓形 ADV STATS 品牌 Logo（使用 /logos/tpbl.jpg，支援 Canvas / PNG 匯出）
  */
 export function AdvStatsCircleLogo({ size = 46 }: { size?: number }) {
   return (
     <div
       style={{ width: size, height: size }}
-      className="rounded-full shrink-0 flex items-center justify-center shadow-lg shadow-[#FF9100]/20 overflow-hidden"
+      className="rounded-full shrink-0 flex items-center justify-center shadow-lg shadow-[#FF9100]/20 overflow-hidden bg-[#0E1117] border border-[#FF9100]/60"
     >
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 64 64"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="advLogoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#1C222D" />
-            <stop offset="100%" stopColor="#090C10" />
-          </linearGradient>
-          <linearGradient id="advLogoRing" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FF9100" />
-            <stop offset="55%" stopColor="#FFB300" />
-            <stop offset="100%" stopColor="#00E676" />
-          </linearGradient>
-        </defs>
-        <circle cx="32" cy="32" r="30.5" fill="url(#advLogoBg)" stroke="url(#advLogoRing)" strokeWidth="2.5" />
-        {/* 籃球弧線與數據軌跡底紋 */}
-        <path
-          d="M11 26C19 29 45 29 53 26"
-          stroke="#FF9100"
-          strokeOpacity="0.22"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M14 42C22 37 42 37 50 42"
-          stroke="#00E676"
-          strokeOpacity="0.22"
-          strokeWidth="1.5"
-        />
-        <text
-          x="32"
-          y="29"
-          textAnchor="middle"
-          fill="#FF9100"
-          fontSize="11.5"
-          fontWeight="900"
-          fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
-          letterSpacing="1"
-        >
-          ADV
-        </text>
-        <text
-          x="32"
-          y="42"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="10.5"
-          fontWeight="900"
-          fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
-          letterSpacing="0.8"
-        >
-          STATS
-        </text>
-        <circle cx="32" cy="51.5" r="2.2" fill="#00E676" />
-      </svg>
+      <img
+        src="/logos/tpbl.jpg"
+        alt="TPBL AdvStats Pro"
+        crossOrigin="anonymous"
+        decoding="sync"
+        loading="eager"
+        className="w-full h-full object-cover object-center"
+      />
     </div>
   );
 }
@@ -96,12 +47,12 @@ export function CardTeamLogo({
   color: string;
   sizeClass?: string;
 }) {
-  const fileBase = TEAM_LOGO_MAP[teamName] || 'tpbl';
-  const [ext, setExt] = useState<'jpg' | 'png'>('jpg');
+  const resolvedLogo = getTeamLogo(teamName);
+  const [src, setSrc] = useState<string>(resolvedLogo);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
-    setExt('jpg');
+    setSrc(getTeamLogo(teamName));
     setHasError(false);
   }, [teamName]);
 
@@ -122,15 +73,18 @@ export function CardTeamLogo({
       style={{ borderColor: `${color}66` }}
     >
       <img
-        src={`/logos/${fileBase}.${ext}`}
+        src={src}
         alt={teamName}
         crossOrigin="anonymous"
         decoding="sync"
         loading="eager"
-        className="w-full h-full object-contain"
+        className="w-full h-full object-contain rounded-xl"
         onError={() => {
-          if (ext === 'jpg') setExt('png');
-          else setHasError(true);
+          if (src !== LEAGUE_LOGO) {
+            setSrc(LEAGUE_LOGO);
+          } else {
+            setHasError(true);
+          }
         }}
       />
     </div>

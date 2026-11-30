@@ -4,6 +4,7 @@
 
 export interface GameListItem {
   id: string;
+  schedule_id?: number | string | null;
   date: string;
   stage: string;
   home_team: string;

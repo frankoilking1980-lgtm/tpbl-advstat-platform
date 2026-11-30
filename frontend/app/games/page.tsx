@@ -1,12 +1,14 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import useSWR from 'swr';
 import { useStage } from '@/context/StageContext';
 import { fetcher } from '@/lib/api';
 import ScoreBanner from '@/components/ScoreBanner';
 import TacticalPlaybookBoard, { TacticalScenario } from '@/components/TacticalPlaybookBoard';
 import { PlayerLink } from '@/components/PlayerLink';
+import CopyDeepLinkButton from '@/components/CopyDeepLinkButton';
 import {
   Calendar,
   Swords,
@@ -913,8 +915,12 @@ function BoxScoreTable({
 /* 主頁面                                                              */
 /* ------------------------------------------------------------------ */
 
-export default function GamesReviewPage() {
+function GamesReviewContent() {
   const { stage: selectedStage } = useStage();
+  const searchParams = useSearchParams();
+  const queryGame = searchParams.get('game');
+  const querySid = searchParams.get('sid') || searchParams.get('schedule_id');
+  const hasAppliedDeepLinkRef = useRef(false);
   const [selectedGameId, setSelectedGameId] = useState<string | null>(null);
 
   // 篩選狀態：球隊篩選與對戰球隊篩選
@@ -963,17 +969,41 @@ export default function GamesReviewPage() {
     });
   }, [rawGames, filterTeam, filterOpponent]);
 
-  // 切換賽季或篩選時：預設選中「最後一場 / 最新一場」比賽
+  // 切換賽季或篩選時：優先套用網址直達參數 (?game=G17 / ?sid=27558)，否則預設選中「最後一場 / 最新一場」比賽
   useEffect(() => {
     if (!filteredGames || filteredGames.length === 0) {
       setSelectedGameId(null);
       return;
     }
+
+    if (!hasAppliedDeepLinkRef.current && (queryGame || querySid)) {
+      hasAppliedDeepLinkRef.current = true;
+      const sidTarget = querySid?.trim();
+      const gameTarget = queryGame?.trim().toLowerCase();
+      const matched = filteredGames.find((g) => {
+        if (sidTarget) {
+          if (g.schedule_id !== undefined && g.schedule_id !== null && String(g.schedule_id).trim() === sidTarget) {
+            return true;
+          }
+          if (g.id.trim() === sidTarget) return true;
+        }
+        if (gameTarget) {
+          const gid = g.id.toLowerCase();
+          if (gid === gameTarget || gid.endsWith(`-${gameTarget}`)) return true;
+        }
+        return false;
+      });
+      if (matched) {
+        setSelectedGameId(matched.id);
+        return;
+      }
+    }
+
     setSelectedGameId((cur) => {
       if (cur && filteredGames.some((g) => g.id === cur)) return cur;
       return filteredGames[filteredGames.length - 1].id;
     });
-  }, [filteredGames]);
+  }, [filteredGames, queryGame, querySid]);
 
   const { data: game, isLoading: detailLoading, error: detailError } = useSWR<DetailedGameData & {
     lineups_and_pairs?: {
@@ -1046,11 +1076,23 @@ export default function GamesReviewPage() {
   return (
     <div className="space-y-10">
       {/* 標題 */}
-      <div className="tpbl-hero-banner rounded-3xl border border-[#30363D] bg-[#161B22] p-6 sm:p-8 shadow-2xl space-y-2">
-        <span className="px-3 py-1 rounded-full bg-[#FF9100]/15 text-[#FF9100] text-xs font-black tracking-wider border border-[#FF9100]/30">
-          {selectedStage}
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">📅 逐場賽事覆盤</h1>
+      <div className="tpbl-hero-banner rounded-3xl border border-[#30363D] bg-[#161B22] p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-2">
+          <span className="px-3 py-1 rounded-full bg-[#FF9100]/15 text-[#FF9100] text-xs font-black tracking-wider border border-[#FF9100]/30">
+            {selectedStage}
+          </span>
+          <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">📅 逐場賽事覆盤</h1>
+        </div>
+        {selectedGameId && (
+          <CopyDeepLinkButton
+            getUrl={() => {
+              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.tpbl-advstats.com';
+              const parts = selectedGameId.split('-');
+              const shortGame = parts.length > 1 ? parts[parts.length - 1] : selectedGameId;
+              return `${origin}/games?game=${encodeURIComponent(shortGame)}`;
+            }}
+          />
+        )}
       </div>
 
       {/* 1. 賽程清單 */}
@@ -1230,5 +1272,19 @@ export default function GamesReviewPage() {
         </>
       )}
     </div>
+  );
+}
+
+export default function GamesReviewPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#0E1117] text-gray-300 flex items-center justify-center text-sm">
+          載入賽事覆盤中...
+        </div>
+      }
+    >
+      <GamesReviewContent />
+    </Suspense>
   );
 }

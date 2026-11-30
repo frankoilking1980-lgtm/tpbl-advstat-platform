@@ -9,6 +9,7 @@ import {
   downloadDataUrl,
   exportCardToPng,
 } from './ShareCardCommon';
+import ShareCardQrCode from './ShareCardQrCode';
 
 export interface WeeklyPreviewShareReport {
   slug: string;
@@ -391,14 +392,26 @@ export default function WeeklyPreviewShareCardModal({ isOpen, onClose, report }:
               </p>
             </div>
 
-            {/* 6. 底部浮水印：右下角 tpbl-advstats.com */}
-            <div className="flex items-center justify-between pt-3 border-t border-[#21262D] text-xs font-mono z-10">
-              <span className="text-gray-500">
-                DEAN OLIVER 4-FACTORS · TACTICAL SCOUTING ENGINE
-              </span>
-              <span className="text-[#FF9100] font-black tracking-wide">
-                tpbl-advstats.com
-              </span>
+            {/* 6. 底部浮水印與對決模擬器直達 QR Code */}
+            <div className="flex items-end justify-between pt-3 border-t border-[#21262D] text-xs font-mono z-10 gap-3">
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <span className="text-gray-500 truncate">
+                  DEAN OLIVER 4-FACTORS · TACTICAL SCOUTING ENGINE
+                </span>
+                <span className="text-[#FF9100] font-black tracking-wide">
+                  tpbl-advstats.com
+                </span>
+              </div>
+              <ShareCardQrCode
+                url={`${
+                  typeof window !== 'undefined'
+                    ? window.location.origin
+                    : 'https://www.tpbl-advstats.com'
+                }/matchup?home=${encodeURIComponent(report.home_team)}&away=${encodeURIComponent(
+                  report.away_team
+                )}`}
+                size={50}
+              />
             </div>
           </div>
         </div>

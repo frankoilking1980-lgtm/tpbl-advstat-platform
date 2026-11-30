@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
 import { Download, Share2, X, Sparkles, Check } from 'lucide-react';
+import { AdvStatsCircleLogo, CardTeamLogo } from './ShareCardCommon';
 
 interface Player {
   player_name: string;
@@ -50,61 +51,6 @@ interface Props {
   matchupResults: MatchupResult;
   foreignStatsA: ForeignStats;
   foreignStatsB: ForeignStats;
-}
-
-const TEAM_LOGO_MAP: Record<string, string> = {
-  新北國王: 'kings',
-  臺北台新戰神: 'mars',
-  新北中信特攻: 'dea',
-  桃園台啤永豐雲豹: 'leopards',
-  新竹御嵿攻城獅: 'lioneers',
-  福爾摩沙夢想家: 'dreamers',
-  高雄全家海神: 'aquas',
-};
-
-// 放大對齊之 Logo 元件
-function CardTeamLogo({ teamName, color }: { teamName: string; color: string }) {
-  const fileBase = TEAM_LOGO_MAP[teamName] || 'tpbl';
-  const [ext, setExt] = useState<'jpg' | 'png'>('jpg');
-  const [hasError, setHasError] = useState(false);
-
-  useEffect(() => {
-    setExt('jpg');
-    setHasError(false);
-  }, [teamName]);
-
-  const handleError = () => {
-    if (ext === 'jpg') {
-      setExt('png');
-    } else {
-      setHasError(true);
-    }
-  };
-
-  if (hasError) {
-    return (
-      <div
-        className="w-20 h-20 rounded-2xl bg-[#161B22] border-2 flex items-center justify-center p-2 text-center shadow-lg font-black text-base"
-        style={{ borderColor: color, color }}
-      >
-        {teamName.slice(-2)}
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-20 h-20 rounded-2xl bg-[#161B22] border-2 border-[#30363D] p-2 flex items-center justify-center shrink-0 shadow-lg overflow-hidden">
-      <img
-        src={`/logos/${fileBase}.${ext}`}
-        alt={teamName}
-        crossOrigin="anonymous"
-        decoding="sync"
-        loading="eager"
-        className="w-full h-full object-contain"
-        onError={handleError}
-      />
-    </div>
-  );
 }
 
 const calcDualBarWidths = (valA: number, valB: number): [number, number] => {
@@ -260,7 +206,7 @@ export default function MatchupShareCardModal({
             {/* 1. 卡片頂部：標題與資訊列 */}
             <div className="flex items-center justify-between pb-2.5 border-b border-[#21262D] z-10">
               <div className="flex items-center space-x-2.5">
-                <span className="w-3 h-3 rounded-full bg-[#FF9100] animate-pulse" />
+                <AdvStatsCircleLogo size={28} />
                 <span className="text-sm font-black tracking-widest uppercase text-white">
                   TPBL ADVSTATS PRO • HEAD-TO-HEAD MATCHUP
                 </span>
@@ -308,7 +254,7 @@ export default function MatchupShareCardModal({
                 </div>
 
                 <div className="shrink-0 flex items-center justify-center">
-                  <CardTeamLogo teamName={teamA} color="#FF9100" />
+                  <CardTeamLogo teamName={teamA} color="#FF9100" sizeClass="w-20 h-20" />
                 </div>
               </div>
 
@@ -349,7 +295,7 @@ export default function MatchupShareCardModal({
               {/* 客隊 (Team B：資訊緊湊、Logo 放大) */}
               <div className="w-[39%] bg-[#161B22]/85 border border-[#2979FF]/40 rounded-xl p-3.5 flex items-center justify-between shadow-lg">
                 <div className="shrink-0 flex items-center justify-center">
-                  <CardTeamLogo teamName={teamB} color="#2979FF" />
+                  <CardTeamLogo teamName={teamB} color="#2979FF" sizeClass="w-20 h-20" />
                 </div>
 
                 <div className="space-y-1 text-right flex-1 pl-3">

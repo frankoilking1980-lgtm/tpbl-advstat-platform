@@ -1,10 +1,13 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { Suspense, useState, useEffect, useMemo, useRef } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { HelpCircle, History, Loader2, RotateCcw, Camera } from 'lucide-react';
 import MatchupShareCardModal from '@/components/MatchupShareCardModal';
 import TacticalPlaybookBoard from '@/components/TacticalPlaybookBoard';
+import StatTooltip from '@/components/StatTooltip';
+import CopyDeepLinkButton from '@/components/CopyDeepLinkButton';
 import {
   computeStyleMatchupAdjustment,
   LeagueStyleAverage,
@@ -104,6 +107,56 @@ const MAX_BENCH_COUNT = 9;
 const isSameTeam = (playerTeam: string, targetTeam: string): boolean =>
   Boolean(playerTeam) && (playerTeam.includes(targetTeam) || targetTeam.includes(playerTeam));
 
+const resolveTeamFromParam = (raw: string | null): string | null => {
+  if (!raw) return null;
+  const q = raw.trim();
+  if (!q) return null;
+  const exact = TEAMS.find((t) => t === q);
+  if (exact) return exact;
+  const slugMatch = Object.entries(TEAM_LOGO_MAP).find(
+    ([team, slug]) => slug.toLowerCase() === q.toLowerCase() || team === q
+  );
+  if (slugMatch) return slugMatch[0];
+  return TEAMS.find((t) => t.includes(q) || q.includes(t)) ?? null;
+};
+
+const resolvePlayerFromParam = (raw: string | null, playersList: Player[]): Player | null => {
+  if (!raw || playersList.length === 0) return null;
+  const q = raw.trim();
+  if (!q) return null;
+  const lower = q.toLowerCase();
+  const exact = playersList.find((p) => p.player_name.trim().toLowerCase() === lower);
+  if (exact) return exact;
+  const partialMatches = playersList
+    .filter((p) => p.player_name.toLowerCase().includes(lower))
+    .sort((a, b) => (b.mpg || 0) - (a.mpg || 0));
+  if (partialMatches.length > 0) return partialMatches[0];
+  return null;
+};
+
+const ensurePlayerInStarters = (lineup: TeamLineupState, target: Player): TeamLineupState => {
+  if (lineup.starters.some((p) => p?.player_name === target.player_name)) {
+    return lineup;
+  }
+  const starters = [...lineup.starters];
+  const bench = lineup.bench.filter((p) => p.player_name !== target.player_name);
+  let replaceIdx = starters.findIndex((p) => p === null);
+  if (replaceIdx === -1) {
+    if (target.identity === '洋將') {
+      const foreignIdx = starters.findIndex((p) => p?.identity === '洋將');
+      replaceIdx = foreignIdx !== -1 ? foreignIdx : 0;
+    } else {
+      replaceIdx = 0;
+    }
+  }
+  const displaced = starters[replaceIdx];
+  starters[replaceIdx] = target;
+  if (displaced && bench.length < MAX_BENCH_COUNT) {
+    bench.unshift(displaced);
+  }
+  return { starters, bench };
+};
+
 const calcDualBarWidths = (valA: number, valB: number): [number, number] => {
   const safeA = Number.isFinite(valA) && valA > 0 ? valA : 0;
   const safeB = Number.isFinite(valB) && valB > 0 ? valB : 0;
@@ -141,7 +194,9 @@ const calcNextForeignCounts = (
   return { nextStartersForeign, nextTotalForeign };
 };
 
-export default function MatchupPage() {
+function MatchupContent() {
+  const searchParams = useSearchParams();
+  const hasAppliedDeepLinkRef = useRef(false);
   const [allPlayers, setAllPlayers] = useState<Player[]>([]);
   const [loading, setLoading] = useState(true);
   const [teamStyleMap, setTeamStyleMap] = useState<Record<string, TeamStyleMetrics>>({});
@@ -350,22 +405,65 @@ export default function MatchupPage() {
 
   useEffect(() => {
     if (allPlayers.length > 0) {
-      const curA = latestTeamARef.current;
-      const curB = latestTeamBRef.current;
+      let curA = latestTeamARef.current;
+      let curB = latestTeamBRef.current;
+      let targetP1: Player | null = null;
+      let targetP2: Player | null = null;
+
+      if (!hasAppliedDeepLinkRef.current) {
+        hasAppliedDeepLinkRef.current = true;
+        const p1Param = searchParams.get('p1');
+        const p2Param = searchParams.get('p2');
+        const homeParam = searchParams.get('home') || searchParams.get('teamA') || searchParams.get('a');
+        const awayParam = searchParams.get('away') || searchParams.get('teamB') || searchParams.get('b');
+
+        targetP1 = resolvePlayerFromParam(p1Param, allPlayers);
+        targetP2 = resolvePlayerFromParam(p2Param, allPlayers);
+
+        const resolvedA = (targetP1 ? resolveTeamFromParam(targetP1.team_name) : null) || resolveTeamFromParam(homeParam);
+        const resolvedB = (targetP2 ? resolveTeamFromParam(targetP2.team_name) : null) || resolveTeamFromParam(awayParam);
+
+        if (resolvedA || resolvedB) {
+          let nextA = resolvedA || curA;
+          let nextB = resolvedB || curB;
+          if (nextA === nextB) {
+            if (resolvedA && !resolvedB) {
+              nextB = TEAMS.find((t) => t !== nextA) || curB;
+            } else if (!resolvedA && resolvedB) {
+              nextA = TEAMS.find((t) => t !== nextB) || curA;
+            } else {
+              nextB = TEAMS.find((t) => t !== nextA) || curB;
+            }
+          }
+          curA = nextA;
+          curB = nextB;
+          latestTeamARef.current = curA;
+          latestTeamBRef.current = curB;
+          setTeamA(curA);
+          setTeamB(curB);
+        }
+      }
+
       const savedA = savedLineupsRef.current[curA];
-      if (!savedA || (!savedA.starters.some(Boolean) && savedA.bench.length === 0)) {
-        const defA = generateDefaultLineup(curA, allPlayers);
+      if (!savedA || (!savedA.starters.some(Boolean) && savedA.bench.length === 0) || targetP1) {
+        let defA = generateDefaultLineup(curA, allPlayers);
+        if (targetP1 && isSameTeam(targetP1.team_name, curA)) {
+          defA = ensurePlayerInStarters(defA, targetP1);
+        }
         setStartersA(defA.starters);
         setBenchA(defA.bench);
       }
       const savedB = savedLineupsRef.current[curB];
-      if (!savedB || (!savedB.starters.some(Boolean) && savedB.bench.length === 0)) {
-        const defB = generateDefaultLineup(curB, allPlayers);
+      if (!savedB || (!savedB.starters.some(Boolean) && savedB.bench.length === 0) || targetP2) {
+        let defB = generateDefaultLineup(curB, allPlayers);
+        if (targetP2 && isSameTeam(targetP2.team_name, curB)) {
+          defB = ensurePlayerInStarters(defB, targetP2);
+        }
         setStartersB(defB.starters);
         setBenchB(defB.bench);
       }
     }
-  }, [allPlayers]);
+  }, [allPlayers, searchParams]);
 
   // 一鍵精準帶入上一場真實先發名單（含請求競態隔離、Loading 狀態鎖與 TPBL 洋將/去重校驗）
   const handleLoadLastGameRoster = async (side: 'A' | 'B') => {
@@ -835,6 +933,15 @@ export default function MatchupPage() {
               <span className="px-3 py-1.5 rounded-lg bg-[#21262D] text-gray-300 border border-[#30363D]">
                 登錄上限：<strong className="text-purple-400">3 名洋將</strong>
               </span>
+              <CopyDeepLinkButton
+                getUrl={() => {
+                  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.tpbl-advstats.com';
+                  const params = new URLSearchParams();
+                  if (teamA) params.set('home', teamA);
+                  if (teamB) params.set('away', teamB);
+                  return `${origin}/matchup?${params.toString()}`;
+                }}
+              />
               <Link
                 href="/glossary#matchup-logic"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF9100]/10 hover:bg-[#FF9100]/20 text-[#FF9100] border border-[#FF9100]/30 transition-colors font-medium"
@@ -947,15 +1054,21 @@ export default function MatchupPage() {
           {/* 頂部四維數據直接呈現 */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#21262D]">
             {[
-              { label: '投籃效率 (eFG%)', valA: aggA.efg, valB: aggB.efg, suffix: '%' },
-              { label: '全隊籃板 (14人整場)', valA: aggA.totalReb, valB: aggB.totalReb, suffix: '' },
-              { label: '全隊助攻 (14人整場)', valA: aggA.totalAst, valB: aggB.totalAst, suffix: '' },
-              { label: '防守壓迫 (STL+BLK)', valA: aggA.totalStocks, valB: aggB.totalStocks, suffix: '' },
+              { label: '投籃效率 (eFG%)', statKey: 'eFG%', valA: aggA.efg, valB: aggB.efg, suffix: '%' },
+              { label: '全隊籃板 (14人整場)', statKey: '', valA: aggA.totalReb, valB: aggB.totalReb, suffix: '' },
+              { label: '全隊助攻 (14人整場)', statKey: '', valA: aggA.totalAst, valB: aggB.totalAst, suffix: '' },
+              { label: '防守壓迫 (STL+BLK)', statKey: '', valA: aggA.totalStocks, valB: aggB.totalStocks, suffix: '' },
             ].map((item) => {
               const [widthA, widthB] = calcDualBarWidths(item.valA, item.valB);
               return (
                 <div key={item.label} className="bg-[#0E1117] p-2.5 rounded-lg border border-[#21262D]">
-                  <div className="text-[11px] text-gray-400 font-medium">{item.label}</div>
+                  <div className="text-[11px] text-gray-400 font-medium">
+                    {item.statKey ? (
+                      <StatTooltip statKey={item.statKey} align="left">{item.label}</StatTooltip>
+                    ) : (
+                      item.label
+                    )}
+                  </div>
                   <div className="flex justify-between text-xs font-mono font-bold mt-1">
                     <span className="text-[#FF9100]">{item.valA}{item.suffix}</span>
                     <span className="text-[#2979FF]">{item.valB}{item.suffix}</span>
@@ -1546,5 +1659,19 @@ export default function MatchupPage() {
         />
       </main>
     </div>
+  );
+}
+
+export default function MatchupPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#0E1117] text-gray-300 flex items-center justify-center text-sm">
+          載入對決模擬器中...
+        </div>
+      }
+    >
+      <MatchupContent />
+    </Suspense>
   );
 }

@@ -6,6 +6,8 @@ import { useSearchParams } from 'next/navigation';
 import { useStage } from '@/context/StageContext';
 import { fetcher } from '@/lib/api';
 import { PlayerLink } from '@/components/PlayerLink';
+import StatTooltip from '@/components/StatTooltip';
+import { getStatGlossaryEntry } from '@/lib/statGlossary';
 import {
   Zap,
   Users,
@@ -593,7 +595,13 @@ function PBPContent() {
         }`}
       >
         <div className={`inline-flex items-center space-x-1 ${alignRight ? 'justify-end' : 'justify-start'}`}>
-          <span>{label}</span>
+          {getStatGlossaryEntry(label) ? (
+            <StatTooltip statKey={label} insideSortableHeader align={alignRight ? 'right' : 'left'}>
+              {label}
+            </StatTooltip>
+          ) : (
+            <span>{label}</span>
+          )}
           {isCurrent ? (
             sortDirection === 'desc' ? (
               <ArrowDown className="w-3.5 h-3.5 text-[#FF9100]" />
@@ -866,12 +874,20 @@ function PBPContent() {
                     <tr>
                       <th className="py-3.5 px-4 font-bold text-white">球員名</th>
                       <th className="py-3.5 px-4 font-semibold text-center">累計在場時間</th>
-                      <th className="py-3.5 px-4 font-semibold text-right text-[#FF9100]">累計 On_ORtg</th>
-                      <th className="py-3.5 px-4 font-semibold text-right text-sky-400">累計 On_DRtg</th>
-                      <th className="py-3.5 px-4 font-semibold text-right text-amber-300">累計 On_NetRtg</th>
-                      <th className="py-3.5 px-4 font-semibold text-right text-gray-400">累計 Off_NetRtg</th>
+                      <th className="py-3.5 px-4 font-semibold text-right text-[#FF9100]">
+                        <StatTooltip statKey="ORTG" align="right">累計 On_ORtg</StatTooltip>
+                      </th>
+                      <th className="py-3.5 px-4 font-semibold text-right text-sky-400">
+                        <StatTooltip statKey="DRTG" align="right">累計 On_DRtg</StatTooltip>
+                      </th>
+                      <th className="py-3.5 px-4 font-semibold text-right text-amber-300">
+                        <StatTooltip statKey="NetRtg" align="right">累計 On_NetRtg</StatTooltip>
+                      </th>
+                      <th className="py-3.5 px-4 font-semibold text-right text-gray-400">
+                        <StatTooltip statKey="NetRtg" align="right">累計 Off_NetRtg</StatTooltip>
+                      </th>
                       <th className="py-3.5 px-4 font-black text-right text-[#00E676] bg-[#0E1117]">
-                        賽季淨影響力 (Diff)
+                        <StatTooltip statKey="WOWY" align="right">賽季淨影響力 (Diff)</StatTooltip>
                       </th>
                     </tr>
                   </thead>
@@ -922,10 +938,14 @@ function PBPContent() {
                       <th className="py-3.5 px-4 font-bold text-white">五人陣容組合</th>
                       <th className="py-3.5 px-4 font-semibold text-center">賽季累計時間</th>
                       <th className="py-3.5 px-4 font-semibold text-right">累計正負值 (+/-)</th>
-                      <th className="py-3.5 px-4 font-semibold text-right text-[#FF9100]">Lineup ORtg</th>
-                      <th className="py-3.5 px-4 font-semibold text-right text-sky-400">Lineup DRtg</th>
+                      <th className="py-3.5 px-4 font-semibold text-right text-[#FF9100]">
+                        <StatTooltip statKey="ORTG" align="right">Lineup ORtg</StatTooltip>
+                      </th>
+                      <th className="py-3.5 px-4 font-semibold text-right text-sky-400">
+                        <StatTooltip statKey="DRTG" align="right">Lineup DRtg</StatTooltip>
+                      </th>
                       <th className="py-3.5 px-4 font-black text-right text-[#00E676] bg-[#0E1117]">
-                        Lineup NetRtg
+                        <StatTooltip statKey="NetRtg" align="right">Lineup NetRtg</StatTooltip>
                       </th>
                     </tr>
                   </thead>
