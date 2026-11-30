@@ -1086,7 +1086,9 @@ function GamesReviewContent() {
         {selectedGameId && (
           <CopyDeepLinkButton
             getUrl={() => {
-              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.tpbl-advstats.com';
+              const origin = (
+                process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tpbl-advstats.com'
+              ).replace(/\/+$/, '');
               const parts = selectedGameId.split('-');
               const shortGame = parts.length > 1 ? parts[parts.length - 1] : selectedGameId;
               return `${origin}/games?game=${encodeURIComponent(shortGame)}`;

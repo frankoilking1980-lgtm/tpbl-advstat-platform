@@ -935,7 +935,9 @@ function MatchupContent() {
               </span>
               <CopyDeepLinkButton
                 getUrl={() => {
-                  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.tpbl-advstats.com';
+                  const origin = (
+                    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tpbl-advstats.com'
+                  ).replace(/\/+$/, '');
                   const params = new URLSearchParams();
                   if (teamA) params.set('home', teamA);
                   if (teamB) params.set('away', teamB);

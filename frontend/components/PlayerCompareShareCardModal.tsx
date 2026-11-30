@@ -513,7 +513,11 @@ export default function PlayerCompareShareCardModal({
                 </span>
               </div>
               <ShareCardQrCode
-                url={`https://www.tpbl-advstats.com/player-cards?p1=${encodeURIComponent(playerA.name)}&p2=${encodeURIComponent(playerB.name)}${
+                url={`${(
+                  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tpbl-advstats.com'
+                ).replace(/\/+$/, '')}/player-cards?p1=${encodeURIComponent(
+                  playerA.name
+                )}&p2=${encodeURIComponent(playerB.name)}${
                   playerA.stage ? `&season=${encodeURIComponent(playerA.stage)}` : ''
                 }`}
                 size={50}

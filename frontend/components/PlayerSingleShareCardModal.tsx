@@ -537,7 +537,9 @@ export default function PlayerSingleShareCardModal({
                 </span>
               </div>
               <ShareCardQrCode
-                url={`https://www.tpbl-advstats.com/player-cards?p1=${encodeURIComponent(player.name)}${
+                url={`${(
+                  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tpbl-advstats.com'
+                ).replace(/\/+$/, '')}/player-cards?p1=${encodeURIComponent(player.name)}${
                   player.stage ? `&season=${encodeURIComponent(player.stage)}` : ''
                 }`}
                 size={50}

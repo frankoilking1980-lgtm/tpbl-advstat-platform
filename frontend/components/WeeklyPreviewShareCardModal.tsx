@@ -403,13 +403,11 @@ export default function WeeklyPreviewShareCardModal({ isOpen, onClose, report }:
                 </span>
               </div>
               <ShareCardQrCode
-                url={`${
-                  typeof window !== 'undefined'
-                    ? window.location.origin
-                    : 'https://www.tpbl-advstats.com'
-                }/matchup?home=${encodeURIComponent(report.home_team)}&away=${encodeURIComponent(
-                  report.away_team
-                )}`}
+                url={`${(
+                  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tpbl-advstats.com'
+                ).replace(/\/+$/, '')}/matchup?home=${encodeURIComponent(
+                  report.home_team
+                )}&away=${encodeURIComponent(report.away_team)}`}
                 size={50}
               />
             </div>
