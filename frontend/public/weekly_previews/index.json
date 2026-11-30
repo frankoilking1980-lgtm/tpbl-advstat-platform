@@ -1,1 +1,105 @@
-[]
+[
+  {
+    "slug": "2026-12-06-lioneers-vs-dea",
+    "game_date": "2026-12-06",
+    "game_label": "G26 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "新竹御嵿攻城獅",
+    "away_team": "新北中信特攻",
+    "headline": "雙塔肉搏戰碰上三分海！特攻傷兵陰霾籠罩，攻城獅能否靠籃板優勢主場捍衛？",
+    "subheadline": "表面 2 勝 2 敗藏 17.6% 失誤黑洞 vs 淨效率 +9.0 卻面臨三大主力 GTD 變數",
+    "home_win_prob": 46.0,
+    "away_win_prob": 54.0,
+    "style_matchup_tags": [
+      "💪 禁區二次進攻優勢"
+    ],
+    "generated_at": "2026-11-30T18:54:45",
+    "model_used": "gemini-4-hydrogen"
+  },
+  {
+    "slug": "2026-12-06-aquas-vs-dreamers",
+    "game_date": "2026-12-06",
+    "game_label": "G25 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "高雄全家海神",
+    "away_team": "福爾摩沙夢想家",
+    "headline": "數據狂飆對決泥沼防線！海神雙核主場迎戰缺翼夢想家，節奏掌控成勝負分水嶺",
+    "subheadline": "海神近況場均115.4分卻只換來+0.7淨效率，夢想家進攻效率墊底99.8能否靠高柏鎧護框止血？",
+    "home_win_prob": 66.8,
+    "away_win_prob": 33.2,
+    "style_matchup_tags": [
+      "⚖️ 攻防節奏拉鋸"
+    ],
+    "generated_at": "2026-11-30T18:52:59",
+    "model_used": "gemini-4-hydrogen"
+  },
+  {
+    "slug": "2026-12-05-lioneers-vs-mars",
+    "game_date": "2026-12-05",
+    "game_label": "G24 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "新竹御嵿攻城獅",
+    "away_team": "臺北台新戰神",
+    "headline": "雙塔鐵壁對決五割三分風暴！戰神傷兵警報下的攻城獅主場逆襲戰",
+    "subheadline": "攻城獅坐擁 35.0% 聯盟頂級進攻籃板率卻深陷 17.6% 失誤泥淖；戰神 50.9% 三分雨轟出 114.3 進攻效率，卻面臨三名本土後衛 GTD 的輪換危機",
+    "home_win_prob": 49.6,
+    "away_win_prob": 50.4,
+    "style_matchup_tags": [
+      "🔥 外線火力克制"
+    ],
+    "generated_at": "2026-11-30T18:51:25",
+    "model_used": "gemini-4-hydrogen"
+  },
+  {
+    "slug": "2026-12-05-aquas-vs-leopards",
+    "game_date": "2026-12-05",
+    "game_label": "G23 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "高雄全家海神",
+    "away_team": "桃園台啤永豐雲豹",
+    "headline": "極速狂轟對決慢磨絞殺！海神主場「失誤炸彈」遇上缺兵少將的雲豹陣地戰",
+    "subheadline": "103.9 聯盟頂尖節奏強碰 90.6 極致半場泥沼，海神雙洋將高產能背後藏 16.6% 失誤隱憂，雲豹失米勒後如何靠高錦瑋與雙前鋒撐起外線效率？",
+    "home_win_prob": 57.7,
+    "away_win_prob": 42.3,
+    "style_matchup_tags": [
+      "🔥 外線火力克制"
+    ],
+    "generated_at": "2026-11-30T18:49:37",
+    "model_used": "gemini-4-hydrogen"
+  },
+  {
+    "slug": "2026-12-04-kings-vs-dea",
+    "game_date": "2026-12-04",
+    "game_label": "G22 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "新北國王",
+    "away_team": "新北中信特攻",
+    "headline": "新北內戰數據矛盾大對決：國王銅牆鐵壁迎戰特攻狂轟濫炸，傷兵潮與新援努利成勝負分水嶺",
+    "subheadline": "DRtg 97.9 最強之盾對決 ORtg 112.4 最銳之矛，雙方核心同時掛上出賽存疑清單，誰能掌控 27.4% vs 31.1% 的進攻籃板落差？",
+    "home_win_prob": 45.3,
+    "away_win_prob": 54.7,
+    "style_matchup_tags": [
+      "💪 禁區二次進攻優勢"
+    ],
+    "generated_at": "2026-11-30T18:47:15",
+    "model_used": "gemini-4-hydrogen"
+  },
+  {
+    "slug": "2026-12-02-kings-vs-mars",
+    "game_date": "2026-12-02",
+    "game_label": "G21 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "新北國王",
+    "away_team": "臺北台新戰神",
+    "headline": "禁衛軍防線迎戰戰神三分雨：新洋將變數與籃板肉搏決定 G21 勝負",
+    "subheadline": "國王 DRtg 97.9 全聯盟最硬防線對決戰神 ORtg 114.3 恐怖火力，克雷格背傷疑雲與努利註冊成最大Ｘ因子",
+    "home_win_prob": 49.8,
+    "away_win_prob": 50.2,
+    "style_matchup_tags": [
+      "💪 禁區二次進攻優勢",
+      "🔥 外線火力克制"
+    ],
+    "generated_at": "2026-11-30T18:45:17",
+    "model_used": "gemini-4-hydrogen"
+  }
+]

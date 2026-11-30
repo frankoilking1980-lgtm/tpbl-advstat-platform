@@ -671,6 +671,219 @@ def parse_and_save_injuries_excel(file_bytes: bytes) -> List[Dict[str, str]]:
     return items
 
 
+TPBL_API_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "Accept": "application/json, text/plain, */*",
+    "Origin": "https://tpbl.basketball",
+    "Referer": "https://tpbl.basketball/",
+}
+
+_INJURY_TEAM_ALIASES = {
+    "國王": "新北國王",
+    "新北國王": "新北國王",
+    "戰神": "臺北台新戰神",
+    "台北台新戰神": "臺北台新戰神",
+    "臺北台新戰神": "臺北台新戰神",
+    "特攻": "新北中信特攻",
+    "新北中信特攻": "新北中信特攻",
+    "雲豹": "桃園台啤永豐雲豹",
+    "桃園台啤永豐雲豹": "桃園台啤永豐雲豹",
+    "攻城獅": "新竹御嵿攻城獅",
+    "新竹御嵿攻城獅": "新竹御嵿攻城獅",
+    "夢想家": "福爾摩沙夢想家",
+    "福爾摩沙夢想家": "福爾摩沙夢想家",
+    "海神": "高雄全家海神",
+    "高雄全家海神": "高雄全家海神",
+}
+
+
+def _normalize_injury_team_name(raw_name: str) -> str:
+    clean = str(raw_name or "").strip().replace("台北", "臺北")
+    if clean in TEAM_SLUG_CODE:
+        return clean
+    if clean in _INJURY_TEAM_ALIASES:
+        return _INJURY_TEAM_ALIASES[clean]
+    for alias, std_name in _INJURY_TEAM_ALIASES.items():
+        if alias in clean:
+            return std_name
+    return clean
+
+
+def _http_get_text(url: str, headers: Dict[str, str], timeout: int = 12) -> Tuple[int, str]:
+    import urllib.error
+    import urllib.request
+
+    req = urllib.request.Request(url, headers=headers, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+            return resp.status, raw
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode("utf-8", errors="replace") if e.fp else ""
+        return e.code, raw
+
+
+def _fetch_tpbl_json(url: str, timeout: int = 12) -> Tuple[Optional[Any], int]:
+    try:
+        code, raw = _http_get_text(url, TPBL_API_HEADERS, timeout=timeout)
+        if code == 200 and raw:
+            return json.loads(raw), 200
+        return None, code
+    except Exception:
+        return None, 0
+
+
+def _resolve_active_tpbl_season_id() -> int:
+    data, code = _fetch_tpbl_json("https://api.tpbl.basketball/api/seasons")
+    if code == 200 and isinstance(data, list) and data:
+        for season in data:
+            if str(season.get("status", "")).upper() == "IN_PROGRESS" and season.get("id") is not None:
+                return int(season["id"])
+        ids = [int(s["id"]) for s in data if s.get("id") is not None]
+        if ids:
+            return max(ids)
+    return 3
+
+
+def _normalize_official_report_payload(report: Dict[str, Any]) -> List[Dict[str, str]]:
+    items: List[Dict[str, str]] = []
+    report_synced_at = str(report.get("synced_at") or "").strip()
+    teams = report.get("teams")
+    if not isinstance(teams, list):
+        return items
+
+    for team in teams:
+        if not isinstance(team, dict):
+            continue
+        team_name = _normalize_injury_team_name(team.get("name", ""))
+        if not team_name:
+            continue
+        for inj in team.get("injuries") or []:
+            if not isinstance(inj, dict):
+                continue
+            player_obj = inj.get("player") if isinstance(inj.get("player"), dict) else {}
+            player_name = str(player_obj.get("name") or inj.get("player_name") or "").strip()
+            if not player_name:
+                continue
+            status = str(inj.get("status") or inj.get("source_status") or "GTD").strip() or "GTD"
+            cat = str(inj.get("reason_category_label") or "").strip()
+            reason_note = str(inj.get("reason_note") or "").strip()
+            if cat and reason_note:
+                note = reason_note if reason_note.startswith(cat) else f"{cat}：{reason_note}"
+            else:
+                note = reason_note or cat
+            updated_at = str(inj.get("synced_at") or report_synced_at or "").strip()
+            items.append({
+                "team": team_name,
+                "player": player_name,
+                "status": status,
+                "note": note,
+                "updated_at": updated_at,
+            })
+    return items
+
+
+def _parse_injuries_from_webpage() -> Optional[Dict[str, Any]]:
+    html_headers = {
+        "User-Agent": TPBL_API_HEADERS["User-Agent"],
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    try:
+        code, html = _http_get_text("https://tpbl.basketball/injuries", html_headers, timeout=15)
+    except Exception:
+        return None
+    if code != 200 or not html:
+        return None
+
+    for script_id in ("__NEXT_DATA__", "__NUXT_DATA__"):
+        m = re.search(rf'<script[^>]*id="{script_id}"[^>]*>(.*?)</script>', html, re.S)
+        if not m:
+            continue
+        try:
+            payload = json.loads(m.group(1))
+        except Exception:
+            continue
+        # 若頁面內嵌 JSON 已包含 teams + injuries 結構則直接解析
+        if isinstance(payload, dict):
+            props = (payload.get("props") or {}).get("pageProps") or {}
+            for cand in (props.get("report"), props.get("injuryReport"), props):
+                if isinstance(cand, dict) and isinstance(cand.get("teams"), list):
+                    items = _normalize_official_report_payload(cand)
+                    return {
+                        "items": items,
+                        "report_name": str(cand.get("name") or ""),
+                        "synced_at": str(cand.get("synced_at") or ""),
+                        "source": f"https://tpbl.basketball/injuries#{script_id}",
+                    }
+    return None
+
+
+def fetch_official_tpbl_injuries() -> Dict[str, Any]:
+    """優先向 TPBL 官方 API 抓取最新傷兵名單 JSON，若端點異動則退回解析官網頁面。"""
+    season_id = _resolve_active_tpbl_season_id()
+    candidate_urls = [
+        f"https://api.tpbl.basketball/api/injury-reports/current?season_id={season_id}",
+        f"https://api.tpbl.basketball/api/seasons/{season_id}/injuries",
+        "https://api.tpbl.basketball/api/injuries",
+    ]
+
+    for url in candidate_urls:
+        data, code = _fetch_tpbl_json(url)
+        if code != 200 or data is None:
+            continue
+        report = data.get("result") if isinstance(data, dict) and "result" in data else data
+        if isinstance(report, dict) and isinstance(report.get("teams"), list):
+            items = _normalize_official_report_payload(report)
+            return {
+                "items": items,
+                "report_name": str(report.get("name") or ""),
+                "synced_at": str(report.get("synced_at") or ""),
+                "source": url,
+            }
+
+    # 備援：先抓 /api/injury-reports 列表再抓最新一筆 /api/injury-reports/{id}
+    periods_data, p_code = _fetch_tpbl_json(f"https://api.tpbl.basketball/api/injury-reports?season_id={season_id}")
+    if p_code != 200 or not periods_data:
+        periods_data, p_code = _fetch_tpbl_json("https://api.tpbl.basketball/api/injury-reports")
+    if p_code == 200 and periods_data:
+        periods = periods_data.get("result") if isinstance(periods_data, dict) else periods_data
+        if isinstance(periods, list) and periods and isinstance(periods[0], dict) and periods[0].get("id") is not None:
+            latest_id = periods[0]["id"]
+            detail_url = f"https://api.tpbl.basketball/api/injury-reports/{latest_id}"
+            detail_data, d_code = _fetch_tpbl_json(detail_url)
+            if d_code == 200 and detail_data:
+                report = detail_data.get("result") if isinstance(detail_data, dict) and "result" in detail_data else detail_data
+                if isinstance(report, dict) and isinstance(report.get("teams"), list):
+                    items = _normalize_official_report_payload(report)
+                    return {
+                        "items": items,
+                        "report_name": str(report.get("name") or ""),
+                        "synced_at": str(report.get("synced_at") or ""),
+                        "source": detail_url,
+                    }
+
+    web_result = _parse_injuries_from_webpage()
+    if web_result is not None:
+        return web_result
+
+    raise RuntimeError("無法從 TPBL 官方 API 或官網傷病頁面取得有效傷兵資料")
+
+
+def sync_official_injuries() -> Dict[str, Any]:
+    """抓取 TPBL 官網傷兵名單並落盤至 backend/data/injury_report.json"""
+    fetched = fetch_official_tpbl_injuries()
+    items = fetched["items"]
+    INJURY_REPORT_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
+    INJURY_REPORT_JSON_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+    return {
+        "items": items,
+        "count": len(items),
+        "report_name": fetched.get("report_name", ""),
+        "synced_at": fetched.get("synced_at", ""),
+        "source": fetched.get("source", ""),
+    }
+
+
 def get_excel_injuries(home_team: str, away_team: str) -> Dict:
     """優先讀取已匯入之 injury_report.json；若無則掃描 Excel 中的『傷兵名單』或『Injury_Report』工作表"""
     import openpyxl

@@ -3050,6 +3050,27 @@ def list_admin_injuries(
     return {"items": get_all_injuries()}
 
 
+@router.post("/admin/injuries/sync-official", summary="從 TPBL 官網同步最新傷兵名單")
+def sync_official_injuries_endpoint(
+    x_admin_secret: Optional[str] = Header(default=None, alias="X-Admin-Secret"),
+):
+    _require_admin_secret(x_admin_secret)
+    from app.services.scouting_generator import sync_official_injuries
+    try:
+        result = sync_official_injuries()
+        clear_all_data_caches(re_warmup=True)
+        return {
+            "status": "ok",
+            "count": result["count"],
+            "items": result["items"],
+            "report_name": result.get("report_name", ""),
+            "synced_at": result.get("synced_at", ""),
+            "source": result.get("source", ""),
+        }
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"同步 TPBL 官網傷兵名單失敗：{e}")
+
+
 class ArchiveWeeklyPreviewRequest(BaseModel):
     action: Literal["archive", "unarchive"] = "archive"
     week_label: Optional[str] = None

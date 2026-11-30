@@ -38,6 +38,7 @@ interface InjuryItem {
   player: string;
   status: string;
   note: string;
+  updated_at?: string;
 }
 
 interface PreviewSummaryItem {
@@ -127,6 +128,7 @@ export default function SystemConsolePage() {
   // =================================================================
   const [injuries, setInjuries] = useState<InjuryItem[]>([]);
   const [uploadingInjury, setUploadingInjury] = useState(false);
+  const [syncingOfficialInjuries, setSyncingOfficialInjuries] = useState(false);
   const [injuryMsg, setInjuryMsg] = useState<string>('');
 
   const [genHome, setGenHome] = useState('新北中信特攻');
@@ -289,6 +291,36 @@ export default function SystemConsolePage() {
       setInjuryMsg(`匯入失敗：${err?.message || '未知錯誤'}`);
     } finally {
       setUploadingInjury(false);
+    }
+  };
+
+  const handleSyncOfficialInjuries = async () => {
+    if (!adminSecret) return;
+    setSyncingOfficialInjuries(true);
+    setInjuryMsg('');
+    try {
+      const res = await fetch(`${apiBase}/api/admin/injuries/sync-official`, {
+        method: 'POST',
+        headers: { 'X-Admin-Secret': adminSecret },
+      });
+      const data = await parseApiResponse(res);
+      // 同步完成後重新從 /api/admin/injuries 載入最新清單
+      const listRes = await fetch(`${apiBase}/api/admin/injuries`, {
+        headers: { 'X-Admin-Secret': adminSecret },
+      });
+      if (listRes.ok) {
+        const listData = await listRes.json();
+        setInjuries(listData.items || data.items || []);
+      } else {
+        setInjuries(data.items || []);
+      }
+      const metaParts = [data.report_name, data.synced_at ? `更新時間：${data.synced_at}` : ''].filter(Boolean);
+      const metaText = metaParts.length > 0 ? `（${metaParts.join(' · ')}）` : '';
+      setInjuryMsg(`已從 TPBL 官網成功同步 ${data.count ?? 0} 筆傷兵名單！${metaText}`);
+    } catch (err: any) {
+      setInjuryMsg(`官網同步失敗：${err?.message || '未知錯誤'}`);
+    } finally {
+      setSyncingOfficialInjuries(false);
     }
   };
 
@@ -797,6 +829,19 @@ export default function SystemConsolePage() {
               <h2 className="text-lg font-black text-white">傷兵名單 Excel 管理中心</h2>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleSyncOfficialInjuries}
+                disabled={syncingOfficialInjuries}
+                className="px-3.5 py-2 rounded-xl bg-[#FF9100] hover:bg-[#FB8C00] disabled:opacity-50 text-black text-xs font-black flex items-center gap-1.5 transition-colors"
+              >
+                {syncingOfficialInjuries ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <RefreshCw className="w-3.5 h-3.5" />
+                )}
+                <span>{syncingOfficialInjuries ? '同步官網傷兵中...' : '🔄 從 TPBL 官網同步傷兵名單'}</span>
+              </button>
               <a
                 href={`${apiBase}/api/admin/injury-template`}
                 download="tpbl_injury_template.xlsx"
@@ -840,6 +885,7 @@ export default function SystemConsolePage() {
                     <th className="py-2.5 px-3">球員姓名</th>
                     <th className="py-2.5 px-3">狀態</th>
                     <th className="py-2.5 px-3">備註</th>
+                    <th className="py-2.5 px-3">更新日期</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#21262D]">
@@ -859,6 +905,7 @@ export default function SystemConsolePage() {
                         </span>
                       </td>
                       <td className="py-2 px-3 text-gray-400">{inj.note || '—'}</td>
+                      <td className="py-2 px-3 text-gray-500 font-mono text-[11px]">{inj.updated_at || '—'}</td>
                     </tr>
                   ))}
                 </tbody>
