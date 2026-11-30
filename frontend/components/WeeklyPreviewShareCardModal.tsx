@@ -392,7 +392,7 @@ export default function WeeklyPreviewShareCardModal({ isOpen, onClose, report }:
               </p>
             </div>
 
-            {/* 6. 底部浮水印與對決模擬器直達 QR Code */}
+            {/* 6. 底部浮水印與本週預測直達 QR Code */}
             <div className="flex items-end justify-between pt-3 border-t border-[#21262D] text-xs font-mono z-10 gap-3">
               <div className="flex flex-col gap-0.5 min-w-0">
                 <span className="text-gray-500 truncate">
@@ -405,7 +405,7 @@ export default function WeeklyPreviewShareCardModal({ isOpen, onClose, report }:
               <ShareCardQrCode
                 url={`${(
                   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tpbl-advstats.com'
-                ).replace(/\/+$/, '')}/matchup?home=${encodeURIComponent(
+                ).replace(/\/+$/, '')}/weekly-preview?home=${encodeURIComponent(
                   report.home_team
                 )}&away=${encodeURIComponent(report.away_team)}`}
                 size={50}

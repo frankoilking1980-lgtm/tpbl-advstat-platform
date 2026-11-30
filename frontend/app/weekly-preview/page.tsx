@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import {
   Sparkles,
   Loader2,
@@ -20,6 +21,7 @@ import {
 } from 'lucide-react';
 import TacticalPlaybookBoard, { TacticalScenario } from '@/components/TacticalPlaybookBoard';
 import WeeklyPreviewShareCardModal from '@/components/WeeklyPreviewShareCardModal';
+import CopyDeepLinkButton from '@/components/CopyDeepLinkButton';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
@@ -231,7 +233,61 @@ function TeamBadge({ teamName, accentColor }: { teamName: string; accentColor: s
   );
 }
 
-export default function WeeklyPreviewPage() {
+function normalizeTeamQuery(val: string): string {
+  return val.trim().replace(/台北/g, '臺北').toLowerCase();
+}
+
+function matchTeamQuery(teamName: string, query: string): boolean {
+  const t = normalizeTeamQuery(teamName);
+  const q = normalizeTeamQuery(query);
+  if (!t || !q) return false;
+  return t === q || t.includes(q) || q.includes(t);
+}
+
+function findMatchingPreviewItem(
+  list: PreviewIndexItem[],
+  home: string,
+  away: string,
+  gameId: string
+): PreviewIndexItem | undefined {
+  if (home && away) {
+    const exact = list.find(
+      (it) =>
+        (normalizeTeamQuery(it.home_team) === normalizeTeamQuery(home) &&
+          normalizeTeamQuery(it.away_team) === normalizeTeamQuery(away)) ||
+        (normalizeTeamQuery(it.home_team) === normalizeTeamQuery(away) &&
+          normalizeTeamQuery(it.away_team) === normalizeTeamQuery(home))
+    );
+    if (exact) return exact;
+
+    const fuzzy = list.find(
+      (it) =>
+        (matchTeamQuery(it.home_team, home) && matchTeamQuery(it.away_team, away)) ||
+        (matchTeamQuery(it.home_team, away) && matchTeamQuery(it.away_team, home))
+    );
+    if (fuzzy) return fuzzy;
+  }
+
+  if (gameId) {
+    const gq = gameId.trim().toLowerCase();
+    const byGame = list.find(
+      (it) =>
+        it.game_label.toLowerCase().includes(gq) ||
+        it.slug.toLowerCase().includes(gq)
+    );
+    if (byGame) return byGame;
+  }
+
+  return undefined;
+}
+
+function WeeklyPreviewContent() {
+  const searchParams = useSearchParams();
+  const targetHome = searchParams.get('home')?.trim() || '';
+  const targetAway = searchParams.get('away')?.trim() || '';
+  const targetGame = (searchParams.get('game_id') || searchParams.get('game') || '').trim();
+  const archiveParam = searchParams.get('archive')?.trim() || '';
+
   const [items, setItems] = useState<PreviewIndexItem[]>([]);
   const [selectedSlug, setSelectedSlug] = useState<string>('');
   const [report, setReport] = useState<WeeklyPreviewReport | null>(null);
@@ -274,9 +330,11 @@ export default function WeeklyPreviewPage() {
         const list: PreviewIndexItem[] = bundle?.content?.items || data.items || [];
         setItems(list);
         if (list.length > 0) {
-          setSelectedSlug(list[0].slug);
-          const firstReport = bundle?.content?.reports?.[list[0].slug] || null;
-          if (firstReport) setReport(firstReport);
+          const matchedItem = findMatchingPreviewItem(list, targetHome, targetAway, targetGame);
+          const initialSlug = matchedItem ? matchedItem.slug : list[0].slug;
+          setSelectedSlug(initialSlug);
+          const initialReport = bundle?.content?.reports?.[initialSlug] || null;
+          if (initialReport) setReport(initialReport);
         } else {
           setSelectedSlug('');
           setReport(null);
@@ -294,7 +352,8 @@ export default function WeeklyPreviewPage() {
         const list: PreviewIndexItem[] = await staticRes.json();
         setItems(list);
         if (list.length > 0) {
-          setSelectedSlug(list[0].slug);
+          const matchedItem = findMatchingPreviewItem(list, targetHome, targetAway, targetGame);
+          setSelectedSlug(matchedItem ? matchedItem.slug : list[0].slug);
         }
       }
     } catch {
@@ -306,16 +365,37 @@ export default function WeeklyPreviewPage() {
 
   useEffect(() => {
     let initialArchiveId: number | null = null;
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const raw = params.get('archive');
-      if (raw && /^\d+$/.test(raw)) {
-        initialArchiveId = parseInt(raw, 10);
-      }
+    if (archiveParam && /^\d+$/.test(archiveParam)) {
+      initialArchiveId = parseInt(archiveParam, 10);
     }
     loadIndex(initialArchiveId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if ((!targetHome || !targetAway) && !targetGame) return;
+    if (items.length === 0) return;
+    const matched = findMatchingPreviewItem(items, targetHome, targetAway, targetGame);
+    if (matched) {
+      setSelectedSlug(matched.slug);
+    }
+  }, [targetHome, targetAway, targetGame, items]);
+
+  const handleSelectPreviewItem = (item: PreviewIndexItem) => {
+    setSelectedSlug(item.slug);
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      params.set('home', item.home_team);
+      params.set('away', item.away_team);
+      params.delete('game');
+      params.delete('game_id');
+      if (selectedArchiveId) {
+        params.set('archive', String(selectedArchiveId));
+      }
+      const nextUrl = `${window.location.pathname}?${params.toString()}`;
+      window.history.replaceState(null, '', nextUrl);
+    }
+  };
 
   useEffect(() => {
     if (!selectedSlug) {
@@ -481,7 +561,7 @@ export default function WeeklyPreviewPage() {
                   <button
                     key={item.slug}
                     type="button"
-                    onClick={() => setSelectedSlug(item.slug)}
+                    onClick={() => handleSelectPreviewItem(item)}
                     className={`px-4 py-2.5 rounded-xl border text-left transition-all ${
                       active
                         ? 'bg-[#FF9100]/15 border-[#FF9100] text-white shadow-lg shadow-[#FF9100]/10'
@@ -596,7 +676,16 @@ export default function WeeklyPreviewPage() {
         {report && !loadingDetail && (
           <>
             {/* HERO: 雙隊戰力與模型勝率看板 */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-[#161B22] via-[#121720] to-[#0E1117] border border-[#30363D] rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <section
+              className={`relative overflow-hidden bg-gradient-to-br from-[#161B22] via-[#121720] to-[#0E1117] border rounded-2xl p-6 sm:p-8 shadow-2xl ${
+                targetHome &&
+                targetAway &&
+                ((report.home_team === targetHome && report.away_team === targetAway) ||
+                  (report.home_team === targetAway && report.away_team === targetHome))
+                  ? 'border-[#FF9100]/70 ring-1 ring-[#FF9100]/30'
+                  : 'border-[#30363D]'
+              }`}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400 mb-4">
                 <div className="flex flex-wrap items-center gap-2">
                   {currentBundle?.status === 'archived' && (
@@ -612,10 +701,20 @@ export default function WeeklyPreviewPage() {
                   <span>·</span>
                   <span>{report.season_stage}</span>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <span className="text-[11px] font-mono text-gray-500">
                     Engine: {report.model_used}
                   </span>
+                  <CopyDeepLinkButton
+                    getUrl={() => {
+                      const origin = (
+                        process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tpbl-advstats.com'
+                      ).replace(/\/+$/, '');
+                      return `${origin}/weekly-preview?home=${encodeURIComponent(
+                        report.home_team
+                      )}&away=${encodeURIComponent(report.away_team)}`;
+                    }}
+                  />
                   <button
                     type="button"
                     onClick={() => setShowShareModal(true)}
@@ -935,5 +1034,22 @@ export default function WeeklyPreviewPage() {
         )}
       </main>
     </div>
+  );
+}
+
+export default function WeeklyPreviewPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#0E1117] text-gray-100 flex items-center justify-center">
+          <div className="flex items-center gap-2 text-sm text-gray-400">
+            <Loader2 className="w-5 h-5 animate-spin text-[#FF9100]" />
+            <span>載入本週賽前預測中...</span>
+          </div>
+        </div>
+      }
+    >
+      <WeeklyPreviewContent />
+    </Suspense>
   );
 }
