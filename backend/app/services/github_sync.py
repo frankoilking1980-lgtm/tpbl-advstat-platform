@@ -84,6 +84,12 @@ def _collect_candidate_files(
         for pattern in FRONTEND_GLOB_PATTERNS:
             for matched in sorted(frontend_public_dir.glob(pattern)):
                 _add("frontend/public", frontend_public_dir, matched)
+    else:
+        # Cloud Run 容器內不含 frontend/public 目錄，仍將 weekly_previews/*.json 鏡像同步至 GitHub 的 frontend/public/weekly_previews/
+        weekly_dir = data_dir / "weekly_previews"
+        if weekly_dir.is_dir():
+            for matched in sorted(weekly_dir.glob("*.json")):
+                _add("frontend/public/weekly_previews", weekly_dir, matched)
 
     return candidates
 
@@ -133,6 +139,30 @@ def _get_head_and_tree(
             remote_shas[entry["path"]] = entry["sha"]
 
     return head_sha, base_tree_sha, remote_shas
+
+
+MANAGED_DELETE_PREFIXES = (
+    "backend/data/weekly_previews/",
+    "frontend/public/weekly_previews/",
+)
+
+
+def _find_deleted_weekly_preview_paths(
+    remote_shas: Dict[str, str],
+    local_paths: set[str],
+) -> List[str]:
+    """找出遠端 weekly_previews 目錄下存在、但本地已刪除的頂層 .json 檔案路徑。"""
+    deleted: List[str] = []
+    for remote_path in sorted(remote_shas.keys()):
+        if remote_path in local_paths:
+            continue
+        for prefix in MANAGED_DELETE_PREFIXES:
+            if remote_path.startswith(prefix):
+                rest = remote_path[len(prefix):]
+                if "/" not in rest and rest.endswith(".json"):
+                    deleted.append(remote_path)
+                    break
+    return deleted
 
 
 def _log_sync(
@@ -193,6 +223,7 @@ def sync_changes_to_github(
         raw_bytes = abs_path.read_bytes()
         local_sha = compute_git_blob_sha1(raw_bytes)
         local_files.append((rel_path, raw_bytes, local_sha))
+    local_path_set = {rel_path for rel_path, _, _ in local_files}
 
     # 快取已上傳的 blob（key = local_sha），422 重試時免重複上傳
     uploaded_blobs: Dict[str, str] = {}
@@ -206,8 +237,9 @@ def sync_changes_to_github(
                 for rel_path, raw_bytes, local_sha in local_files
                 if remote_shas.get(rel_path) != local_sha
             ]
+            deleted_paths = _find_deleted_weekly_preview_paths(remote_shas, local_path_set)
 
-            if not changed_files:
+            if not changed_files and not deleted_paths:
                 _log_sync(repo, branch, True, len(candidates), 0, f"skipped:no_changes(head={head_sha[:7]})")
                 return {
                     "synced": False,
@@ -217,7 +249,7 @@ def sync_changes_to_github(
                     "files_synced": 0,
                 }
 
-            tree_entries: List[Dict[str, str]] = []
+            tree_entries: List[Dict[str, Any]] = []
             for rel_path, raw_bytes, local_sha in changed_files:
                 blob_sha = uploaded_blobs.get(local_sha)
                 if not blob_sha:
@@ -241,6 +273,18 @@ def sync_changes_to_github(
                         "sha": blob_sha,
                     }
                 )
+
+            for del_path in deleted_paths:
+                tree_entries.append(
+                    {
+                        "path": del_path,
+                        "mode": "100644",
+                        "type": "blob",
+                        "sha": None,
+                    }
+                )
+
+            total_ops = len(changed_files) + len(deleted_paths)
 
             tree_resp = _github_request(
                 "POST",
@@ -274,15 +318,15 @@ def sync_changes_to_github(
                     branch,
                     True,
                     len(candidates),
-                    len(changed_files),
-                    f"synced:{new_commit_sha[:7]}",
+                    total_ops,
+                    f"synced:{new_commit_sha[:7]}(deleted={len(deleted_paths)})",
                 )
                 return {
                     "synced": True,
                     "commit_sha": new_commit_sha[:7],
                     "skipped_reason": None,
-                    "message": f"已同步推送 {len(changed_files)} 個檔案至 GitHub",
-                    "files_synced": len(changed_files),
+                    "message": f"已同步推送 {total_ops} 個檔案異動至 GitHub（含刪除 {len(deleted_paths)} 個）",
+                    "files_synced": total_ops,
                 }
             except urllib.error.HTTPError as e:
                 if e.code == 422 and attempt == 0:

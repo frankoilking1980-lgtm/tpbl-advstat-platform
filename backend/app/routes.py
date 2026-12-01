@@ -3148,6 +3148,7 @@ def delete_weekly_preview_endpoint(
     ok = delete_weekly_preview(slug)
     if not ok:
         raise HTTPException(status_code=404, detail=f"找不到報告：{slug}")
+    clear_all_data_caches(re_warmup=True)
     github_sync = sync_changes_to_github(f"chore(weekly): delete preview {slug}")
     return {"status": "deleted", "slug": slug, "github_sync": github_sync}
 
