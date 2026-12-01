@@ -21,23 +21,29 @@ from typing import Any, Dict, List, Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+# 在本機為 <repo>/backend；在 Cloud Run Docker (/app/app/services/github_sync.py) 為 /app
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+DATA_DIR = BACKEND_DIR / "data"
+FRONTEND_PUBLIC_DIR = BACKEND_DIR.parent / "frontend" / "public"
 DEFAULT_GITHUB_REPO = "frankoilking1980-lgtm/tpbl-advstat-platform"
 DEFAULT_GITHUB_BRANCH = "main"
 GITHUB_API_BASE = "https://api.github.com"
 
-FIXED_SYNC_PATHS = (
-    "backend/data/tpbl_stats.db",
+DATA_FIXED_PATHS = (
+    "tpbl_stats.db",
 )
 
-GLOB_SYNC_PATTERNS = (
-    "backend/data/*.json",
-    "backend/data/*/schedule.json",
-    "frontend/public/*.json",
-    "backend/data/raw_game_stats/*.json",
-    "backend/data/ai_tactical_boards/*.json",
-    "backend/data/weekly_previews/*.json",
-    "frontend/public/weekly_previews/*.json",
+DATA_GLOB_PATTERNS = (
+    "*.json",
+    "*/schedule.json",
+    "raw_game_stats/*.json",
+    "ai_tactical_boards/*.json",
+    "weekly_previews/*.json",
+)
+
+FRONTEND_GLOB_PATTERNS = (
+    "*.json",
+    "weekly_previews/*.json",
 )
 
 
@@ -47,28 +53,37 @@ def compute_git_blob_sha1(raw_bytes: bytes) -> str:
     return hashlib.sha1(header + raw_bytes).hexdigest()
 
 
-def _collect_candidate_files(project_root: Path = PROJECT_ROOT) -> List[Tuple[str, Path]]:
-    """收集所有存在於本地的候選同步檔案，回傳 (repo 相對路徑, 絕對 Path) 清單。"""
+def _collect_candidate_files(
+    data_dir: Path = DATA_DIR,
+    frontend_public_dir: Path = FRONTEND_PUBLIC_DIR,
+) -> List[Tuple[str, Path]]:
+    """收集所有存在於本地的候選同步檔案，回傳 (GitHub repo 相對路徑, 絕對 Path) 清單。"""
     seen: set[str] = set()
     candidates: List[Tuple[str, Path]] = []
 
-    def _add(path_obj: Path) -> None:
+    def _add(repo_prefix: str, base_dir: Path, path_obj: Path) -> None:
         if not path_obj.is_file():
             return
         try:
-            rel = path_obj.resolve().relative_to(project_root.resolve()).as_posix()
+            rel_sub = path_obj.resolve().relative_to(base_dir.resolve()).as_posix()
         except ValueError:
             return
-        if rel not in seen:
-            seen.add(rel)
-            candidates.append((rel, path_obj))
+        repo_rel = f"{repo_prefix}/{rel_sub}"
+        if repo_rel not in seen:
+            seen.add(repo_rel)
+            candidates.append((repo_rel, path_obj))
 
-    for rel_path in FIXED_SYNC_PATHS:
-        _add(project_root / rel_path)
+    if data_dir.is_dir():
+        for rel_path in DATA_FIXED_PATHS:
+            _add("backend/data", data_dir, data_dir / rel_path)
+        for pattern in DATA_GLOB_PATTERNS:
+            for matched in sorted(data_dir.glob(pattern)):
+                _add("backend/data", data_dir, matched)
 
-    for pattern in GLOB_SYNC_PATTERNS:
-        for matched in sorted(project_root.glob(pattern)):
-            _add(matched)
+    if frontend_public_dir.is_dir():
+        for pattern in FRONTEND_GLOB_PATTERNS:
+            for matched in sorted(frontend_public_dir.glob(pattern)):
+                _add("frontend/public", frontend_public_dir, matched)
 
     return candidates
 
@@ -120,9 +135,26 @@ def _get_head_and_tree(
     return head_sha, base_tree_sha, remote_shas
 
 
+def _log_sync(
+    repo: str,
+    branch: str,
+    token_present: bool,
+    candidates: int,
+    changed: int,
+    status: str,
+) -> None:
+    msg = (
+        f"[github_sync] repo={repo}, branch={branch}, token_present={token_present}, "
+        f"data_dir={DATA_DIR}, candidates={candidates}, changed={changed}, status={status}"
+    )
+    print(msg, flush=True)
+    logger.info(msg)
+
+
 def sync_changes_to_github(
     commit_message: str = "chore: sync admin updates from Cloud Run",
-    project_root: Path = PROJECT_ROOT,
+    data_dir: Path = DATA_DIR,
+    frontend_public_dir: Path = FRONTEND_PUBLIC_DIR,
 ) -> Dict[str, Any]:
     """
     將本地異動檔案透過 GitHub Git Data API 打包成單一原子 Commit 推回遠端 Repo。
@@ -131,7 +163,11 @@ def sync_changes_to_github(
     若更新分支指標遇到 422 Non-fast-forward 衝突，會自動重抓最新 HEAD 並重試 1 次。
     """
     token = os.getenv("GITHUB_TOKEN", "").strip()
+    repo = os.getenv("GITHUB_REPO", DEFAULT_GITHUB_REPO).strip() or DEFAULT_GITHUB_REPO
+    branch = os.getenv("GITHUB_BRANCH", DEFAULT_GITHUB_BRANCH).strip() or DEFAULT_GITHUB_BRANCH
+
     if not token:
+        _log_sync(repo, branch, False, 0, 0, "skipped:no_token")
         return {
             "synced": False,
             "commit_sha": None,
@@ -140,16 +176,14 @@ def sync_changes_to_github(
             "files_synced": 0,
         }
 
-    repo = os.getenv("GITHUB_REPO", DEFAULT_GITHUB_REPO).strip() or DEFAULT_GITHUB_REPO
-    branch = os.getenv("GITHUB_BRANCH", DEFAULT_GITHUB_BRANCH).strip() or DEFAULT_GITHUB_BRANCH
-
-    candidates = _collect_candidate_files(project_root)
+    candidates = _collect_candidate_files(data_dir, frontend_public_dir)
     if not candidates:
+        _log_sync(repo, branch, True, 0, 0, "skipped:no_candidates")
         return {
             "synced": False,
             "commit_sha": None,
             "skipped_reason": "no_candidates",
-            "message": "無可同步的候選檔案",
+            "message": f"無可同步的候選檔案 (data_dir={data_dir})",
             "files_synced": 0,
         }
 
@@ -174,6 +208,7 @@ def sync_changes_to_github(
             ]
 
             if not changed_files:
+                _log_sync(repo, branch, True, len(candidates), 0, f"skipped:no_changes(head={head_sha[:7]})")
                 return {
                     "synced": False,
                     "commit_sha": head_sha[:7],
@@ -234,6 +269,14 @@ def sync_changes_to_github(
                     token,
                     payload={"sha": new_commit_sha, "force": False},
                 )
+                _log_sync(
+                    repo,
+                    branch,
+                    True,
+                    len(candidates),
+                    len(changed_files),
+                    f"synced:{new_commit_sha[:7]}",
+                )
                 return {
                     "synced": True,
                     "commit_sha": new_commit_sha[:7],
@@ -252,6 +295,7 @@ def sync_changes_to_github(
                 raise
 
     except Exception as exc:
+        _log_sync(repo, branch, True, len(candidates), 0, f"error:{exc}")
         logger.exception("GitHub 同步推送失敗: %s", exc)
         return {
             "synced": False,
@@ -261,6 +305,7 @@ def sync_changes_to_github(
             "files_synced": 0,
         }
 
+    _log_sync(repo, branch, True, len(candidates), 0, "error:conflict")
     return {
         "synced": False,
         "commit_sha": None,

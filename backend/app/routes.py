@@ -2837,9 +2837,11 @@ def _run_weekly_preview_job(
         )
         clear_all_data_caches(re_warmup=True)
         result_payload = report.model_dump(by_alias=True)
-        result_payload["github_sync"] = sync_changes_to_github(
+        sync_res = sync_changes_to_github(
             f"chore(weekly): generate preview {report.slug}"
         )
+        print(f"[_run_weekly_preview_job] slug={report.slug} github_sync={sync_res}", flush=True)
+        result_payload["github_sync"] = sync_res
         with _PREVIEW_GENERATION_JOBS_LOCK:
             if job_id in _PREVIEW_GENERATION_JOBS:
                 _PREVIEW_GENERATION_JOBS[job_id].update(
