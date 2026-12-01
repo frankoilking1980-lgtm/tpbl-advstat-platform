@@ -21,6 +21,7 @@ import {
   Archive,
   RotateCcw,
   History,
+  CheckCircle2,
 } from 'lucide-react';
 
 const TEAMS = [
@@ -62,9 +63,15 @@ interface WeeklyArchiveMeta {
   game_count: number;
 }
 
-const formatGithubSyncNote = (sync?: { synced?: boolean; commit_sha?: string | null } | null): string => {
-  if (!sync?.synced || !sync.commit_sha) return '';
-  return `\n✅ 已同步推送至 GitHub（Commit: ${sync.commit_sha}，Vercel 約 40 秒內自動更新前台）`;
+const formatGithubSyncNote = (sync?: { synced?: boolean; commit_sha?: string | null; skipped_reason?: string | null } | null): string => {
+  if (!sync) return '';
+  if (sync.synced && sync.commit_sha) {
+    return `\n✅ 已同步推送至 GitHub（Commit: ${sync.commit_sha}，Vercel 約 40 秒內自動更新前台）`;
+  }
+  if (sync.skipped_reason === 'no_changes') {
+    return '\nℹ️ 數據無變動，略過重複推送 GitHub';
+  }
+  return '';
 };
 
 export default function SystemConsolePage() {
@@ -291,7 +298,7 @@ export default function SystemConsolePage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || '上傳失敗');
       setInjuries(data.items || []);
-      setInjuryMsg(`已成功匯入 ${data.count} 筆傷兵名單！`);
+      setInjuryMsg(`已成功匯入 ${data.count} 筆傷兵名單！${formatGithubSyncNote(data.github_sync)}`);
     } catch (err: any) {
       setInjuryMsg(`匯入失敗：${err?.message || '未知錯誤'}`);
     } finally {
@@ -564,7 +571,7 @@ export default function SystemConsolePage() {
       }
       setArchiveFeedback({
         type: 'ok',
-        text: `已成功封存「${meta.week_label}」，完整資料已寫入資料庫存檔。`,
+        text: `已成功封存「${meta.week_label}」，完整資料已寫入資料庫存檔。${formatGithubSyncNote(data.github_sync)}`,
       });
       await loadConsoleWeeklyData(adminSecret);
     } catch (err: any) {
@@ -599,7 +606,7 @@ export default function SystemConsolePage() {
       }
       setArchiveFeedback({
         type: 'ok',
-        text: `已將「${meta.week_label}」恢復為當前顯示週報。`,
+        text: `已將「${meta.week_label}」恢復為當前顯示週報。${formatGithubSyncNote(data.github_sync)}`,
       });
       await loadConsoleWeeklyData(adminSecret);
     } catch (err: any) {
@@ -874,7 +881,7 @@ export default function SystemConsolePage() {
           </div>
 
           {injuryMsg && (
-            <div className="text-xs px-3 py-2 rounded-xl bg-[#0E1117] border border-[#30363D] text-[#00E676] font-bold">
+            <div className="text-xs px-3 py-2 rounded-xl bg-[#0E1117] border border-[#30363D] text-[#00E676] font-bold whitespace-pre-line">
               {injuryMsg}
             </div>
           )}
@@ -934,11 +941,11 @@ export default function SystemConsolePage() {
           </div>
 
           {!isLocalhost && (
-            <div className="rounded-2xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200 flex items-start gap-2.5">
-              <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <div className="rounded-2xl border border-emerald-500/40 bg-emerald-950/30 px-4 py-3 text-xs text-emerald-200 flex items-start gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
               <div>
-                <span className="font-black text-amber-300">正式環境唯讀提示：</span>
-                正式環境檔案系統為唯讀或非持久化，請於本機 <code className="px-1.5 py-0.5 rounded bg-black/40 text-amber-100 font-mono">localhost</code> 生成週報並 <code className="px-1.5 py-0.5 rounded bg-black/40 text-amber-100 font-mono">git push</code> 發布（週報 JSON 儲存於 <code className="px-1.5 py-0.5 rounded bg-black/40 text-amber-100 font-mono">backend/data/weekly_previews/</code>）。
+                <span className="font-black text-emerald-300">已啟用線上自動同步至 GitHub：</span>
+                在 <code className="px-1.5 py-0.5 rounded bg-black/40 text-emerald-100 font-mono">admin.tpbl-advstats.com</code> 執行的所有生成、匯入、封存與發布操作，皆會自動以單一原子 Commit 推回 GitHub Repo，並於約 40 秒內自動更新前台。
               </div>
             </div>
           )}
@@ -1035,8 +1042,8 @@ export default function SystemConsolePage() {
               <div
                 className={`md:col-span-12 text-xs px-3 py-2 rounded-xl border ${
                   genResultMsg.type === 'ok'
-                    ? 'text-[#00E676] bg-emerald-950/40 border-emerald-800/50'
-                    : 'text-rose-400 bg-rose-950/40 border-rose-800/50'
+                    ? 'text-[#00E676] bg-emerald-950/40 border-emerald-800/50 whitespace-pre-line'
+                    : 'text-rose-400 bg-rose-950/40 border-rose-800/50 whitespace-pre-line'
                 }`}
               >
                 {genResultMsg.text}
@@ -1123,7 +1130,7 @@ export default function SystemConsolePage() {
 
           {archiveFeedback && (
             <div
-              className={`rounded-xl px-4 py-2.5 text-xs font-bold border ${
+              className={`rounded-xl px-4 py-2.5 text-xs font-bold border whitespace-pre-line ${
                 archiveFeedback.type === 'ok'
                   ? 'bg-emerald-950/40 border-emerald-700/50 text-emerald-300'
                   : 'bg-rose-950/40 border-rose-700/50 text-rose-300'

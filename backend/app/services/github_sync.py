@@ -28,20 +28,13 @@ GITHUB_API_BASE = "https://api.github.com"
 
 FIXED_SYNC_PATHS = (
     "backend/data/tpbl_stats.db",
-    "backend/data/season2026/schedule.json",
-    "backend/data/pbp_lineup_stats.json",
-    "backend/data/player_situations_stats.json",
-    "backend/data/team_situations_stats.json",
-    "backend/data/player_pr_stats.json",
-    "frontend/public/pbp_lineup_stats.json",
-    "frontend/public/player_situations_stats.json",
-    "frontend/public/team_situations_stats.json",
-    "frontend/public/player_pr_stats.json",
-    "backend/data/injury_report.json",
 )
 
 GLOB_SYNC_PATTERNS = (
-    "backend/data/raw_game_stats/game_*.json",
+    "backend/data/*.json",
+    "backend/data/*/schedule.json",
+    "frontend/public/*.json",
+    "backend/data/raw_game_stats/*.json",
     "backend/data/ai_tactical_boards/*.json",
     "backend/data/weekly_previews/*.json",
     "frontend/public/weekly_previews/*.json",
@@ -142,6 +135,7 @@ def sync_changes_to_github(
         return {
             "synced": False,
             "commit_sha": None,
+            "skipped_reason": "no_token",
             "message": "本機模式（未設定 GITHUB_TOKEN），略過 GitHub 同步",
             "files_synced": 0,
         }
@@ -154,6 +148,7 @@ def sync_changes_to_github(
         return {
             "synced": False,
             "commit_sha": None,
+            "skipped_reason": "no_candidates",
             "message": "無可同步的候選檔案",
             "files_synced": 0,
         }
@@ -182,7 +177,8 @@ def sync_changes_to_github(
                 return {
                     "synced": False,
                     "commit_sha": head_sha[:7],
-                    "message": "無檔案異動，略過建立 Commit",
+                    "skipped_reason": "no_changes",
+                    "message": "數據無變動，略過重複推送 GitHub",
                     "files_synced": 0,
                 }
 
@@ -241,6 +237,7 @@ def sync_changes_to_github(
                 return {
                     "synced": True,
                     "commit_sha": new_commit_sha[:7],
+                    "skipped_reason": None,
                     "message": f"已同步推送 {len(changed_files)} 個檔案至 GitHub",
                     "files_synced": len(changed_files),
                 }
@@ -259,6 +256,7 @@ def sync_changes_to_github(
         return {
             "synced": False,
             "commit_sha": None,
+            "skipped_reason": "error",
             "message": f"GitHub 同步失敗：{exc}",
             "files_synced": 0,
         }
@@ -266,6 +264,7 @@ def sync_changes_to_github(
     return {
         "synced": False,
         "commit_sha": None,
+        "skipped_reason": "conflict",
         "message": "GitHub 同步失敗：重試後仍發生衝突",
         "files_synced": 0,
     }

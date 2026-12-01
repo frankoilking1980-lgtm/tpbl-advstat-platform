@@ -112,13 +112,20 @@ interface PlayerReviewItem {
 interface GithubSyncInfo {
   synced: boolean;
   commit_sha?: string | null;
+  skipped_reason?: string | null;
   message?: string;
   files_synced?: number;
 }
 
 const formatGithubSyncNote = (sync?: GithubSyncInfo | null): string => {
-  if (!sync?.synced || !sync.commit_sha) return '';
-  return `\n✅ 已同步推送至 GitHub（Commit: ${sync.commit_sha}，Vercel 約 40 秒內自動更新前台）`;
+  if (!sync) return '';
+  if (sync.synced && sync.commit_sha) {
+    return `\n✅ 已同步推送至 GitHub（Commit: ${sync.commit_sha}，Vercel 約 40 秒內自動更新前台）`;
+  }
+  if (sync.skipped_reason === 'no_changes') {
+    return '\nℹ️ 數據無變動，略過重複推送 GitHub';
+  }
+  return '';
 };
 
 interface PreviewPayload {
@@ -170,6 +177,7 @@ export default function PostGamePipelineCenter({
     duration_sec: number;
     results: Array<{ season: string; stage: string; ok: boolean; games_count: number; players_count: number }>;
     logs: string;
+    github_sync?: GithubSyncInfo;
   } | null>(null);
   const [historyBatchError, setHistoryBatchError] = useState<string>('');
   const [showHistoryLogs, setShowHistoryLogs] = useState<boolean>(false);
@@ -1442,8 +1450,9 @@ export default function PostGamePipelineCenter({
         {historyBatchResult && (
           <div className="space-y-3 pt-2">
             <div className="p-3 rounded-lg bg-emerald-950/30 border border-emerald-500/30 text-xs text-emerald-300 flex items-center justify-between">
-              <span>
+              <span className="whitespace-pre-line">
                 ✅ 歷史賽季批量更新完成（狀態：{historyBatchResult.status}，耗時 {historyBatchResult.duration_sec}s）
+                {formatGithubSyncNote(historyBatchResult.github_sync)}
               </span>
               <button
                 type="button"

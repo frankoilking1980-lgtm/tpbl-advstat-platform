@@ -3468,6 +3468,13 @@ def admin_pipeline_update_stats(
         }
 
     staging_preview = None
+    github_sync: Dict[str, Any] = {
+        "synced": False,
+        "commit_sha": None,
+        "skipped_reason": "staging_preview",
+        "message": "Staging 預覽階段尚未正式發佈，略過 GitHub 同步",
+        "files_synced": 0,
+    }
     if req.preview_only:
         manifest_path = BACKEND_DIR / "data" / "staging" / "preview_manifest.json"
         if manifest_path.exists():
@@ -3479,6 +3486,10 @@ def admin_pipeline_update_stats(
     else:
         clear_all_data_caches(re_warmup=True)
         log_chunks.append("✅ 步驟 4：已清除並背景預熱後端記憶體快取 (clear_all_data_caches)")
+        from app.services.github_sync import sync_changes_to_github
+        github_sync = sync_changes_to_github("chore(pipeline): update stats")
+        if github_sync.get("synced"):
+            log_chunks.append(f"✅ 步驟 5：{github_sync['message']} (Commit: {github_sync.get('commit_sha')})")
 
     recent_games = _get_recent_finished_games(10)
     missing_files = _collect_missing_raw_files(recent_games, req.game_ids)
@@ -3491,6 +3502,7 @@ def admin_pipeline_update_stats(
         "missing_files": missing_files,
         "recent_games": recent_games,
         "staging_preview": staging_preview,
+        "github_sync": github_sync,
     }
 
 
@@ -3709,11 +3721,17 @@ def admin_historical_batch_update(
     clear_all_data_caches(re_warmup=True)
     log_chunks.append("✅ 已清除後端記憶體快取並完成預熱（全程未觸發任何 AI Token 消耗）")
 
+    from app.services.github_sync import sync_changes_to_github
+    github_sync = sync_changes_to_github(f"chore(history): batch update {','.join(targets)}")
+    if github_sync.get("synced"):
+        log_chunks.append(f"✅ {github_sync['message']} (Commit: {github_sync.get('commit_sha')})")
+
     return {
         "status": "ok" if overall_ok else "partial_error",
         "duration_sec": round(_time.time() - t0, 2),
         "results": results,
         "logs": "\n\n".join(log_chunks),
+        "github_sync": github_sync,
     }
 
 
