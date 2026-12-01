@@ -21,10 +21,19 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# 設定 CORS 允許前端 (Vercel 或 Localhost) 存取
+# 設定 CORS 允許前端 (正式前台、獨立後台網域、Vercel 預覽或 Localhost) 存取
+ALLOWED_ORIGINS = [
+    "https://admin.tpbl-advstats.com",
+    "https://www.tpbl-advstats.com",
+    "https://tpbl-advstats.com",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=r"^https://([a-z0-9-]+\.)?tpbl-advstats\.com$|^https://.*\.vercel\.app$|^http://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -2824,6 +2824,7 @@ def _run_weekly_preview_job(
     model_name: Optional[str],
 ) -> None:
     from app.services.scouting_generator import generate_weekly_preview
+    from app.services.github_sync import sync_changes_to_github
 
     try:
         report = generate_weekly_preview(
@@ -2835,12 +2836,16 @@ def _run_weekly_preview_job(
             model_name=model_name,
         )
         clear_all_data_caches(re_warmup=True)
+        result_payload = report.model_dump(by_alias=True)
+        result_payload["github_sync"] = sync_changes_to_github(
+            f"chore(weekly): generate preview {report.slug}"
+        )
         with _PREVIEW_GENERATION_JOBS_LOCK:
             if job_id in _PREVIEW_GENERATION_JOBS:
                 _PREVIEW_GENERATION_JOBS[job_id].update(
                     {
                         "status": "completed",
-                        "result": report.model_dump(by_alias=True),
+                        "result": result_payload,
                         "error": None,
                         "finished_at": _time.time(),
                     }
@@ -2971,6 +2976,7 @@ def import_weekly_preview_json_endpoint(
         raise HTTPException(status_code=400, detail="請貼上有效的 JSON 內容。")
 
     from app.services.scouting_generator import import_weekly_preview_json
+    from app.services.github_sync import sync_changes_to_github
 
     try:
         report = import_weekly_preview_json(
@@ -2982,7 +2988,11 @@ def import_weekly_preview_json_endpoint(
             model_used=req.model_used,
         )
         clear_all_data_caches(re_warmup=True)
-        return report.model_dump(by_alias=True)
+        result_payload = report.model_dump(by_alias=True)
+        result_payload["github_sync"] = sync_changes_to_github(
+            f"chore(weekly): import preview {report.slug}"
+        )
+        return result_payload
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"JSON 解析或結構驗證失敗：{e}")
 
@@ -3032,11 +3042,13 @@ async def upload_injuries_excel(
     if not file.filename or not file.filename.lower().endswith(".xlsx"):
         raise HTTPException(status_code=400, detail="請上傳 .xlsx 格式的 Excel 檔案。")
     from app.services.scouting_generator import parse_and_save_injuries_excel
+    from app.services.github_sync import sync_changes_to_github
     raw_bytes = await file.read()
     try:
         items = parse_and_save_injuries_excel(raw_bytes)
         clear_all_data_caches(re_warmup=True)
-        return {"status": "ok", "count": len(items), "items": items}
+        github_sync = sync_changes_to_github("chore(injuries): upload injury excel")
+        return {"status": "ok", "count": len(items), "items": items, "github_sync": github_sync}
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"解析傷兵 Excel 失敗：{e}")
 
@@ -3056,9 +3068,11 @@ def sync_official_injuries_endpoint(
 ):
     _require_admin_secret(x_admin_secret)
     from app.services.scouting_generator import sync_official_injuries
+    from app.services.github_sync import sync_changes_to_github
     try:
         result = sync_official_injuries()
         clear_all_data_caches(re_warmup=True)
+        github_sync = sync_changes_to_github("chore(injuries): sync official injury report")
         return {
             "status": "ok",
             "count": result["count"],
@@ -3066,6 +3080,7 @@ def sync_official_injuries_endpoint(
             "report_name": result.get("report_name", ""),
             "synced_at": result.get("synced_at", ""),
             "source": result.get("source", ""),
+            "github_sync": github_sync,
         }
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"同步 TPBL 官網傷兵名單失敗：{e}")
@@ -3085,6 +3100,7 @@ def archive_weekly_preview_endpoint(
 ):
     _require_admin_secret(x_admin_secret)
     from app.services.weekly_preview_archive import set_weekly_preview_archive_status
+    from app.services.github_sync import sync_changes_to_github
     action = req.action if req else "archive"
     week_label = req.week_label if req else None
     title = req.title if req else None
@@ -3095,7 +3111,8 @@ def archive_weekly_preview_endpoint(
             week_label=week_label,
             title=title,
         )
-        return {"status": "ok", "preview": updated}
+        github_sync = sync_changes_to_github(f"chore(weekly): {action} preview {preview_id}")
+        return {"status": "ok", "preview": updated, "github_sync": github_sync}
     except KeyError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except ValueError as e:
@@ -3109,9 +3126,11 @@ def unarchive_weekly_preview_endpoint(
 ):
     _require_admin_secret(x_admin_secret)
     from app.services.weekly_preview_archive import set_weekly_preview_archive_status
+    from app.services.github_sync import sync_changes_to_github
     try:
         updated = set_weekly_preview_archive_status(preview_id=preview_id, action="unarchive")
-        return {"status": "ok", "preview": updated}
+        github_sync = sync_changes_to_github(f"chore(weekly): unarchive preview {preview_id}")
+        return {"status": "ok", "preview": updated, "github_sync": github_sync}
     except KeyError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
@@ -3123,10 +3142,12 @@ def delete_weekly_preview_endpoint(
 ):
     _require_admin_secret(x_admin_secret)
     from app.services.scouting_generator import delete_weekly_preview
+    from app.services.github_sync import sync_changes_to_github
     ok = delete_weekly_preview(slug)
     if not ok:
         raise HTTPException(status_code=404, detail=f"找不到報告：{slug}")
-    return {"status": "deleted", "slug": slug}
+    github_sync = sync_changes_to_github(f"chore(weekly): delete preview {slug}")
+    return {"status": "deleted", "slug": slug, "github_sync": github_sync}
 
 
 @router.get("/admin/upcoming-schedule", summary="讀取近期尚未完賽的賽程清單並標註是否已生成週報")
@@ -3546,11 +3567,17 @@ def admin_pipeline_staging_publish(
     clear_all_data_caches(re_warmup=True)
     log_chunks.append("✅ 發佈步驟 3：已清空 Staging 暫存區並預熱後端記憶體快取")
 
+    from app.services.github_sync import sync_changes_to_github
+    github_sync = sync_changes_to_github("chore(pipeline): publish staging stats")
+    if github_sync.get("synced"):
+        log_chunks.append(f"✅ 發佈步驟 4：{github_sync['message']} (Commit: {github_sync.get('commit_sha')})")
+
     return {
         "status": "ok",
         "duration_sec": round(_time.time() - t0, 2),
         "logs": "\n\n".join(log_chunks),
         "recent_games": _get_recent_finished_games(10),
+        "github_sync": github_sync,
     }
 
 
@@ -3701,16 +3728,21 @@ def admin_pipeline_generate_reviews(
         commit_post_game_reviews,
         generate_post_game_reviews,
     )
+    from app.services.github_sync import sync_changes_to_github
 
     try:
         if req.action == "preview":
-            return generate_post_game_reviews(
+            preview_res = generate_post_game_reviews(
                 req.game_id,
                 model_name=req.model_name,
                 youtube_url=req.youtube_url,
                 q1_tipoff_seconds=req.q1_tipoff_seconds,
                 q3_tipoff_seconds=req.q3_tipoff_seconds,
             )
+            preview_res["github_sync"] = sync_changes_to_github(
+                f"chore(tactical): generate playbooks {req.game_id}"
+            )
+            return preview_res
 
         # action == "commit"
         payload = req.edited_payload
@@ -3724,6 +3756,9 @@ def admin_pipeline_generate_reviews(
             )
         result = commit_post_game_reviews(req.game_id, payload)
         clear_all_data_caches(re_warmup=True)
+        result["github_sync"] = sync_changes_to_github(
+            f"chore(reviews): commit post-game reviews {req.game_id}"
+        )
         return result
     except PostGameDataMissingError as e:
         raise HTTPException(
@@ -3838,6 +3873,9 @@ def admin_sync_game_youtube(
         clear_all_data_caches(re_warmup=True)
         playbooks = fetch_game_playbooks(conn, real_id, normalize_team_name(game_row["home_team"]))
 
+    from app.services.github_sync import sync_changes_to_github
+    github_sync = sync_changes_to_github(f"chore(youtube): sync timestamps {real_id}")
+
     return {
         "status": "ok",
         "game_id": real_id,
@@ -3846,4 +3884,5 @@ def admin_sync_game_youtube(
         "q3_tipoff_seconds": q3_tipoff_sec,
         "updated_playbooks": updated_count,
         "pbp_playbooks": playbooks,
+        "github_sync": github_sync,
     }

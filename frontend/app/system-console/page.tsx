@@ -62,6 +62,11 @@ interface WeeklyArchiveMeta {
   game_count: number;
 }
 
+const formatGithubSyncNote = (sync?: { synced?: boolean; commit_sha?: string | null } | null): string => {
+  if (!sync?.synced || !sync.commit_sha) return '';
+  return `\n✅ 已同步推送至 GitHub（Commit: ${sync.commit_sha}，Vercel 約 40 秒內自動更新前台）`;
+};
+
 export default function SystemConsolePage() {
   // 密碼保護狀態 (透過後端 POST /api/admin/verify 驗證並暫存於 sessionStorage)
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -316,7 +321,9 @@ export default function SystemConsolePage() {
       }
       const metaParts = [data.report_name, data.synced_at ? `更新時間：${data.synced_at}` : ''].filter(Boolean);
       const metaText = metaParts.length > 0 ? `（${metaParts.join(' · ')}）` : '';
-      setInjuryMsg(`已從 TPBL 官網成功同步 ${data.count ?? 0} 筆傷兵名單！${metaText}`);
+      setInjuryMsg(
+        `已從 TPBL 官網成功同步 ${data.count ?? 0} 筆傷兵名單！${metaText}${formatGithubSyncNote(data.github_sync)}`
+      );
     } catch (err: any) {
       setInjuryMsg(`官網同步失敗：${err?.message || '未知錯誤'}`);
     } finally {
@@ -413,7 +420,7 @@ export default function SystemConsolePage() {
           const result = jobData.result || {};
           setGenResultMsg({
             type: 'ok',
-            text: `已成功透過 ${result.model_used || activeModel} 生成報告（${result.slug || ''}），並自動更新 7 隊戰術庫！`,
+            text: `已成功透過 ${result.model_used || activeModel} 生成報告（${result.slug || ''}），並自動更新 7 隊戰術庫！${formatGithubSyncNote(result.github_sync)}`,
           });
           await loadConsoleWeeklyData(adminSecret);
           return;
@@ -502,7 +509,7 @@ export default function SystemConsolePage() {
       if (!res.ok) throw new Error(data.detail || 'JSON 匯入失敗');
       setGenResultMsg({
         type: 'ok',
-        text: `已成功匯入並發布報告（${data.slug}），並自動更新 7 隊戰術庫！`,
+        text: `已成功匯入並發布報告（${data.slug}），並自動更新 7 隊戰術庫！${formatGithubSyncNote(data.github_sync)}`,
       });
       setImportJsonText('');
       setShowImportJson(false);

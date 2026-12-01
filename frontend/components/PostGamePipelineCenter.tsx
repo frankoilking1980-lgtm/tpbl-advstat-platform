@@ -109,6 +109,18 @@ interface PlayerReviewItem {
   performance_review: string;
 }
 
+interface GithubSyncInfo {
+  synced: boolean;
+  commit_sha?: string | null;
+  message?: string;
+  files_synced?: number;
+}
+
+const formatGithubSyncNote = (sync?: GithubSyncInfo | null): string => {
+  if (!sync?.synced || !sync.commit_sha) return '';
+  return `\n✅ 已同步推送至 GitHub（Commit: ${sync.commit_sha}，Vercel 約 40 秒內自動更新前台）`;
+};
+
 interface PreviewPayload {
   status: string;
   model_used?: string;
@@ -119,6 +131,7 @@ interface PreviewPayload {
   player_reviews: Record<string, PlayerReviewItem[]>;
   excel_tsv?: Record<string, string>;
   pbp_playbooks_saved?: number;
+  github_sync?: GithubSyncInfo;
 }
 
 interface Props {
@@ -426,7 +439,9 @@ export default function PostGamePipelineCenter({
       setApprovedGameIds([]);
       setSyncLogs(data.logs || '');
       setSyncDuration(data.duration_sec ?? null);
-      setPublishMsg('✅ 已正式寫入 tpbl_stats.db 並同步更新前台數據與快取！');
+      setPublishMsg(
+        `✅ 已正式寫入 tpbl_stats.db 並同步更新前台數據與快取！${formatGithubSyncNote(data.github_sync)}`
+      );
       if (Array.isArray(data.recent_games) && data.recent_games.length > 0) {
         setRecentGames(data.recent_games);
         setSelectedGameId(data.recent_games[0].id);
@@ -506,7 +521,7 @@ export default function PostGamePipelineCenter({
         return;
       }
       setYtSyncMsg(
-        `✅ 已更新 YouTube 時間軸設定，並重算 ${data.updated_playbooks ?? 0} 組戰術板跳轉秒數！`
+        `✅ 已更新 YouTube 時間軸設定，並重算 ${data.updated_playbooks ?? 0} 組戰術板跳轉秒數！${formatGithubSyncNote(data.github_sync)}`
       );
       setRecentGames((prev) =>
         prev.map((g) =>
@@ -615,7 +630,7 @@ export default function PostGamePipelineCenter({
         return;
       }
       setCommitSuccessMsg(
-        `✅ 已原子性寫入資料庫 (${data.game_code})：更新 ${data.matchup_rows_written} 筆單場對位、${data.team_summary_updated} 隊全季總評、${data.players_updated} 位球員第 34/35 欄短評！`
+        `✅ 已原子性寫入資料庫 (${data.game_code})：更新 ${data.matchup_rows_written} 筆單場對位、${data.team_summary_updated} 隊全季總評、${data.players_updated} 位球員第 34/35 欄短評！${formatGithubSyncNote(data.github_sync)}`
       );
       setRecentGames((prev) =>
         prev.map((g) => (g.id === previewData.game.id ? { ...g, has_reviews: true } : g))
@@ -801,7 +816,7 @@ export default function PostGamePipelineCenter({
         )}
 
         {publishMsg && (
-          <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs text-emerald-300 font-semibold">
+          <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs text-emerald-300 font-semibold whitespace-pre-line">
             {publishMsg}
           </div>
         )}
@@ -1136,7 +1151,7 @@ export default function PostGamePipelineCenter({
         </div>
 
         {ytSyncMsg && (
-          <div className="rounded-xl border border-sky-500/40 bg-sky-500/10 p-3 text-xs font-bold text-sky-300">
+          <div className="rounded-xl border border-sky-500/40 bg-sky-500/10 p-3 text-xs font-bold text-sky-300 whitespace-pre-line">
             {ytSyncMsg}
           </div>
         )}
@@ -1155,14 +1170,15 @@ export default function PostGamePipelineCenter({
         )}
 
         {commitSuccessMsg && (
-          <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs font-bold text-emerald-300">
+          <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs font-bold text-emerald-300 whitespace-pre-line">
             {commitSuccessMsg}
           </div>
         )}
 
         {previewData && typeof previewData.pbp_playbooks_saved === 'number' && previewData.pbp_playbooks_saved > 0 && (
-          <div className="rounded-xl border border-[#00E676]/40 bg-[#00E676]/10 p-3 text-xs font-bold text-[#00E676]">
+          <div className="rounded-xl border border-[#00E676]/40 bg-[#00E676]/10 p-3 text-xs font-bold text-[#00E676] whitespace-pre-line">
             ✅ 已自動從 PBP 實戰萃取並寫入 {previewData.pbp_playbooks_saved} 組（每隊 2 攻 2 守）SVG 戰術板至資料庫 team_playbooks（無需手動保存）！
+            {formatGithubSyncNote(previewData.github_sync)}
           </div>
         )}
 
