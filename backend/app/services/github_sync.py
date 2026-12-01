@@ -10,6 +10,7 @@ GitHub Git Data API 單一原子 Commit 同步模組
 from __future__ import annotations
 
 import base64
+import gc
 import hashlib
 import json
 import logging
@@ -51,6 +52,19 @@ def compute_git_blob_sha1(raw_bytes: bytes) -> str:
     """計算與 Git 物件庫完全一致的 blob SHA-1 雜湊值。"""
     header = f"blob {len(raw_bytes)}\0".encode("utf-8")
     return hashlib.sha1(header + raw_bytes).hexdigest()
+
+
+def compute_file_git_blob_sha1(file_path: Path, chunk_size: int = 1024 * 1024) -> str:
+    """串流讀取檔案並計算 Git blob SHA-1，避免一次將大檔載入記憶體。"""
+    file_size = file_path.stat().st_size
+    h = hashlib.sha1(f"blob {file_size}\0".encode("utf-8"))
+    with file_path.open("rb") as f:
+        while True:
+            chunk = f.read(chunk_size)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _collect_candidate_files(
@@ -217,12 +231,11 @@ def sync_changes_to_github(
             "files_synced": 0,
         }
 
-    # 預先讀取本地檔案 bytes 並計算 Git blob SHA-1
-    local_files: List[Tuple[str, bytes, str]] = []
+    # 逐檔串流計算 Git blob SHA-1，僅保留路徑與雜湊（不保留檔案內容於記憶體）
+    local_files: List[Tuple[str, Path, str]] = []
     for rel_path, abs_path in candidates:
-        raw_bytes = abs_path.read_bytes()
-        local_sha = compute_git_blob_sha1(raw_bytes)
-        local_files.append((rel_path, raw_bytes, local_sha))
+        local_sha = compute_file_git_blob_sha1(abs_path)
+        local_files.append((rel_path, abs_path, local_sha))
     local_path_set = {rel_path for rel_path, _, _ in local_files}
 
     # 快取已上傳的 blob（key = local_sha），422 重試時免重複上傳
@@ -233,8 +246,8 @@ def sync_changes_to_github(
             head_sha, base_tree_sha, remote_shas = _get_head_and_tree(repo, branch, token)
 
             changed_files = [
-                (rel_path, raw_bytes, local_sha)
-                for rel_path, raw_bytes, local_sha in local_files
+                (rel_path, abs_path, local_sha)
+                for rel_path, abs_path, local_sha in local_files
                 if remote_shas.get(rel_path) != local_sha
             ]
             deleted_paths = _find_deleted_weekly_preview_paths(remote_shas, local_path_set)
@@ -250,18 +263,22 @@ def sync_changes_to_github(
                 }
 
             tree_entries: List[Dict[str, Any]] = []
-            for rel_path, raw_bytes, local_sha in changed_files:
+            for rel_path, abs_path, local_sha in changed_files:
                 blob_sha = uploaded_blobs.get(local_sha)
                 if not blob_sha:
+                    raw_bytes = abs_path.read_bytes()
+                    b64_content = base64.b64encode(raw_bytes).decode("ascii")
+                    del raw_bytes
                     blob_resp = _github_request(
                         "POST",
                         f"{GITHUB_API_BASE}/repos/{repo}/git/blobs",
                         token,
                         payload={
-                            "content": base64.b64encode(raw_bytes).decode("ascii"),
+                            "content": b64_content,
                             "encoding": "base64",
                         },
                     )
+                    del b64_content
                     blob_sha = blob_resp["sha"]
                     uploaded_blobs[local_sha] = blob_sha
 
@@ -348,6 +365,8 @@ def sync_changes_to_github(
             "message": f"GitHub 同步失敗：{exc}",
             "files_synced": 0,
         }
+    finally:
+        gc.collect()
 
     _log_sync(repo, branch, True, len(candidates), 0, "error:conflict")
     return {

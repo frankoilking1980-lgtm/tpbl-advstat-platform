@@ -2835,7 +2835,7 @@ def _run_weekly_preview_job(
             extra_notes=extra_notes,
             model_name=model_name,
         )
-        clear_all_data_caches(re_warmup=True)
+        clear_all_data_caches(re_warmup=False)
         result_payload = report.model_dump(by_alias=True)
         sync_res = sync_changes_to_github(
             f"chore(weekly): generate preview {report.slug}"
@@ -2989,7 +2989,7 @@ def import_weekly_preview_json_endpoint(
             raw_json_text=req.raw_json,
             model_used=req.model_used,
         )
-        clear_all_data_caches(re_warmup=True)
+        clear_all_data_caches(re_warmup=False)
         result_payload = report.model_dump(by_alias=True)
         result_payload["github_sync"] = sync_changes_to_github(
             f"chore(weekly): import preview {report.slug}"
@@ -3048,7 +3048,7 @@ async def upload_injuries_excel(
     raw_bytes = await file.read()
     try:
         items = parse_and_save_injuries_excel(raw_bytes)
-        clear_all_data_caches(re_warmup=True)
+        clear_all_data_caches(re_warmup=False)
         github_sync = sync_changes_to_github("chore(injuries): upload injury excel")
         return {"status": "ok", "count": len(items), "items": items, "github_sync": github_sync}
     except Exception as e:
@@ -3073,7 +3073,7 @@ def sync_official_injuries_endpoint(
     from app.services.github_sync import sync_changes_to_github
     try:
         result = sync_official_injuries()
-        clear_all_data_caches(re_warmup=True)
+        clear_all_data_caches(re_warmup=False)
         github_sync = sync_changes_to_github("chore(injuries): sync official injury report")
         return {
             "status": "ok",
@@ -3148,7 +3148,7 @@ def delete_weekly_preview_endpoint(
     ok = delete_weekly_preview(slug)
     if not ok:
         raise HTTPException(status_code=404, detail=f"找不到報告：{slug}")
-    clear_all_data_caches(re_warmup=True)
+    clear_all_data_caches(re_warmup=False)
     github_sync = sync_changes_to_github(f"chore(weekly): delete preview {slug}")
     return {"status": "deleted", "slug": slug, "github_sync": github_sync}
 
@@ -3776,7 +3776,7 @@ def admin_pipeline_generate_reviews(
                 q3_tipoff_seconds=req.q3_tipoff_seconds,
             )
         result = commit_post_game_reviews(req.game_id, payload)
-        clear_all_data_caches(re_warmup=True)
+        clear_all_data_caches(re_warmup=False)
         result["github_sync"] = sync_changes_to_github(
             f"chore(reviews): commit post-game reviews {req.game_id}"
         )
@@ -3891,7 +3891,7 @@ def admin_sync_game_youtube(
 
         conn.commit()
         export_game_playbooks_to_json(conn, real_id)
-        clear_all_data_caches(re_warmup=True)
+        clear_all_data_caches(re_warmup=False)
         playbooks = fetch_game_playbooks(conn, real_id, normalize_team_name(game_row["home_team"]))
 
     from app.services.github_sync import sync_changes_to_github

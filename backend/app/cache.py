@@ -1,3 +1,4 @@
+import gc
 import hashlib
 import os
 import threading
@@ -111,7 +112,7 @@ def set_cached_clutch_leaderboard(
 
 
 def clear_all_data_caches(re_warmup: bool = False) -> None:
-    """清除所有記憶體快取，並可選擇在背景立即預熱最新資料。"""
+    """清除所有記憶體快取；先強制 gc.collect() 釋放舊物件，再視需要於背景預熱最新資料。"""
     with _CACHE_LOCK:
         _ADVANCED_PLAYERS_CACHE.clear()
         _PLAYER_CARD_CACHE.clear()
@@ -121,6 +122,7 @@ def clear_all_data_caches(re_warmup: bool = False) -> None:
             cb()
         except Exception:
             pass
+    gc.collect()
     if re_warmup and _WARMUP_CALLBACK is not None:
         threading.Thread(target=_WARMUP_CALLBACK, daemon=True).start()
 
