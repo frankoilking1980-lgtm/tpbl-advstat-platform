@@ -74,14 +74,14 @@
     "season_stage": "2026-2027 例行賽",
     "home_team": "新北國王",
     "away_team": "新北中信特攻",
-    "headline": "新北內戰數據矛盾大對決：國王銅牆鐵壁迎戰特攻狂轟濫炸，傷兵潮與新援努利成勝負分水嶺",
-    "subheadline": "DRtg 97.9 最強之盾對決 ORtg 112.4 最銳之矛，雙方核心同時掛上出賽存疑清單，誰能掌控 27.4% vs 31.1% 的進攻籃板落差？",
-    "home_win_prob": 45.3,
-    "away_win_prob": 54.7,
+    "headline": "新北內戰進階數據解密：努利超高球權狂潮能否衝垮特攻 112.4 進攻引擎？",
+    "subheadline": "國王坐擁 100.3 鐵血防守卻陷失誤與傷病隱憂，特攻憑 31.1% 進攻籃板與阿巴西 71.76% TS% 強勢踢館",
+    "home_win_prob": 43.6,
+    "away_win_prob": 56.4,
     "style_matchup_tags": [
       "💪 禁區二次進攻優勢"
     ],
-    "generated_at": "2026-11-30T18:47:15",
+    "generated_at": "2026-12-03T17:24:02",
     "model_used": "gemini-4-hydrogen"
   },
   {
