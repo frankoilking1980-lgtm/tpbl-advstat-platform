@@ -22,6 +22,8 @@ interface Player {
   jersey_number: string;
   position: string;
   identity: string;
+  is_foreign?: boolean;
+  alt_name?: string;
   games_played: number;
   mpg: number;
   ppg: number;
@@ -34,6 +36,33 @@ interface Player {
   usg_pct: number;
   gmsc: number;
 }
+
+const KNOWN_FOREIGN_PLAYER_KEYWORDS = [
+  '努利', 'nolley', '霸分', 'buffen', '桑尼', 'sakakini',
+  '肯刀爾', '克雷格', '沃許本', '湯瑪士', '迪亞洛', '德魯',
+  '辛巴', '奧獅頓', '莫騰', '米勒', '溫布許', '基德', '霍爾曼',
+  '葛瑞菲', '馬雷利亞', '麥基', '馬利', '貝西里', '洛斯柯',
+  '加爾文', '杭特', '猛士', '奈迪', '強斯', '法拉帝',
+];
+
+const isForeignPlayer = (
+  p?: { identity?: string; is_foreign?: boolean; player_name?: string; alt_name?: string } | null
+): boolean => {
+  if (!p) return false;
+  if (p.is_foreign === true) return true;
+  const ident = (p.identity ?? '').trim();
+  if (ident === '洋將' || ident.includes('洋將')) return true;
+  const fullName = `${p.player_name ?? ''} ${p.alt_name ?? ''}`.toLowerCase();
+  return KNOWN_FOREIGN_PLAYER_KEYWORDS.some((kw) => fullName.includes(kw.toLowerCase()));
+};
+
+const getPlayerIdentityBadge = (
+  p?: { identity?: string; is_foreign?: boolean; player_name?: string; alt_name?: string } | null
+): string => {
+  if (!p) return '本土';
+  if (isForeignPlayer(p)) return '洋將';
+  return p.identity || '本土';
+};
 
 interface TeamLineupState {
   starters: (Player | null)[];
@@ -142,8 +171,8 @@ const ensurePlayerInStarters = (lineup: TeamLineupState, target: Player): TeamLi
   const bench = lineup.bench.filter((p) => p.player_name !== target.player_name);
   let replaceIdx = starters.findIndex((p) => p === null);
   if (replaceIdx === -1) {
-    if (target.identity === '洋將') {
-      const foreignIdx = starters.findIndex((p) => p?.identity === '洋將');
+    if (isForeignPlayer(target)) {
+      const foreignIdx = starters.findIndex((p) => isForeignPlayer(p));
       replaceIdx = foreignIdx !== -1 ? foreignIdx : 0;
     } else {
       replaceIdx = 0;
@@ -172,13 +201,13 @@ const calcNextForeignCounts = (
   starterIndex: number,
   incoming: Player
 ) => {
-  const sForeign = currentStarters.filter((p) => p?.identity === '洋將').length;
-  const bForeign = currentBench.filter((p) => p.identity === '洋將').length;
+  const sForeign = currentStarters.filter((p) => isForeignPlayer(p)).length;
+  const bForeign = currentBench.filter((p) => isForeignPlayer(p)).length;
   const totalForeign = sForeign + bForeign;
 
   const currentTarget = currentStarters[starterIndex];
-  const willReplaceForeign = currentTarget?.identity === '洋將';
-  const isIncomingForeign = incoming.identity === '洋將';
+  const willReplaceForeign = isForeignPlayer(currentTarget);
+  const isIncomingForeign = isForeignPlayer(incoming);
   const isFromBench = currentBench.some((p) => p.player_name === incoming.player_name);
 
   const nextStartersForeign = sForeign - (willReplaceForeign ? 1 : 0) + (isIncomingForeign ? 1 : 0);
@@ -274,6 +303,7 @@ function MatchupContent() {
                 jersey_number: r.jersey_number,
                 position: r.position,
                 identity: r.identity || '本土',
+                is_foreign: Boolean(r.is_foreign),
                 games_played: r.games_played || 0,
                 mpg: r.mpg || 0,
                 ppg: r.badges?.PTS?.val || 0,
@@ -327,7 +357,7 @@ function MatchupContent() {
     let totalForeign = 0;
 
     for (const p of pool) {
-      const isForeign = p.identity === '洋將';
+      const isForeign = isForeignPlayer(p);
       if (starters.filter(Boolean).length < 5) {
         if (isForeign && (currentStartersForeign >= 2 || totalForeign >= 3)) {
           continue;
@@ -347,7 +377,7 @@ function MatchupContent() {
     for (const p of pool) {
       if (starterNames.has(p.player_name)) continue;
       if (bench.length >= MAX_BENCH_COUNT) break;
-      const isForeign = p.identity === '洋將';
+      const isForeign = isForeignPlayer(p);
       if (isForeign && totalForeign >= 3) continue;
       bench.push(p);
       if (isForeign) totalForeign++;
@@ -489,9 +519,10 @@ function MatchupContent() {
           const newStarters: (Player | null)[] = data.starters.map((name: string) => {
             const found = teamPool.find((p) => p.player_name.trim() === String(name).trim());
             if (!found || seenNames.has(found.player_name)) return null;
-            if (found.identity === '洋將' && (startersForeign >= 2 || totalForeign >= 3)) return null;
+            const isForeign = isForeignPlayer(found);
+            if (isForeign && (startersForeign >= 2 || totalForeign >= 3)) return null;
             seenNames.add(found.player_name);
-            if (found.identity === '洋將') {
+            if (isForeign) {
               startersForeign++;
               totalForeign++;
             }
@@ -503,9 +534,10 @@ function MatchupContent() {
             if (newBench.length >= MAX_BENCH_COUNT) break;
             const found = teamPool.find((p) => p.player_name.trim() === String(name).trim());
             if (!found || seenNames.has(found.player_name)) continue;
-            if (found.identity === '洋將' && totalForeign >= 3) continue;
+            const isForeign = isForeignPlayer(found);
+            if (isForeign && totalForeign >= 3) continue;
             seenNames.add(found.player_name);
-            if (found.identity === '洋將') totalForeign++;
+            if (isForeign) totalForeign++;
             newBench.push(found);
           }
 
@@ -576,14 +608,14 @@ function MatchupContent() {
   }, [activePicker, teamA, teamB, startersA, benchA, startersB, benchB, allPlayers]);
 
   const foreignStatsA = useMemo(() => {
-    const sForeign = startersA.filter(Boolean).filter((p) => p!.identity === '洋將').length;
-    const bForeign = benchA.filter((p) => p.identity === '洋將').length;
+    const sForeign = startersA.filter(Boolean).filter((p) => isForeignPlayer(p)).length;
+    const bForeign = benchA.filter((p) => isForeignPlayer(p)).length;
     return { starters: sForeign, total: sForeign + bForeign };
   }, [startersA, benchA]);
 
   const foreignStatsB = useMemo(() => {
-    const sForeign = startersB.filter(Boolean).filter((p) => p!.identity === '洋將').length;
-    const bForeign = benchB.filter((p) => p.identity === '洋將').length;
+    const sForeign = startersB.filter(Boolean).filter((p) => isForeignPlayer(p)).length;
+    const bForeign = benchB.filter((p) => isForeignPlayer(p)).length;
     return { starters: sForeign, total: sForeign + bForeign };
   }, [startersB, benchB]);
 
@@ -787,7 +819,7 @@ function MatchupContent() {
     isSelectingRef.current = true;
 
     const { side, type, starterIndex } = activePicker;
-    const isForeign = player.identity === '洋將';
+    const isForeign = isForeignPlayer(player);
 
     const currentStarters = side === 'A' ? [...startersA] : [...startersB];
     const currentBench = side === 'A' ? [...benchA] : [...benchB];
@@ -887,7 +919,7 @@ function MatchupContent() {
 
   const isPlayerDisabled = (p: Player) => {
     if (!activePicker) return false;
-    if (p.identity !== '洋將') return false;
+    if (!isForeignPlayer(p)) return false;
 
     const { side, type, starterIndex } = activePicker;
     const currentStarters = side === 'A' ? startersA : startersB;
@@ -1248,8 +1280,8 @@ function MatchupContent() {
                           </div>
                           <div className="text-[10px] text-gray-400 mt-0.5">
                             #{p.jersey_number || '-'} ·{' '}
-                            <span className={p.identity === '洋將' ? 'text-purple-400 font-bold' : ''}>
-                              {p.identity}
+                            <span className={isForeignPlayer(p) ? 'text-purple-400 font-bold' : ''}>
+                              {getPlayerIdentityBadge(p)}
                             </span>
                           </div>
                           <div className="text-[11px] font-mono font-bold text-[#FF9100] mt-0.5">
@@ -1305,8 +1337,8 @@ function MatchupContent() {
                       <div className="text-xs font-bold text-white truncate">{p.player_name}</div>
                       <div className="text-[10px] text-gray-400">
                         #{p.jersey_number} ·{' '}
-                        <span className={p.identity === '洋將' ? 'text-purple-400 font-bold' : ''}>
-                          {p.identity}
+                        <span className={isForeignPlayer(p) ? 'text-purple-400 font-bold' : ''}>
+                          {getPlayerIdentityBadge(p)}
                         </span>{' '}
                         · {p.mpg}分
                       </div>
@@ -1415,8 +1447,8 @@ function MatchupContent() {
                           </div>
                           <div className="text-[10px] text-gray-400 mt-0.5">
                             #{p.jersey_number || '-'} ·{' '}
-                            <span className={p.identity === '洋將' ? 'text-purple-400 font-bold' : ''}>
-                              {p.identity}
+                            <span className={isForeignPlayer(p) ? 'text-purple-400 font-bold' : ''}>
+                              {getPlayerIdentityBadge(p)}
                             </span>
                           </div>
                           <div className="text-[11px] font-mono font-bold text-[#2979FF] mt-0.5">
@@ -1472,8 +1504,8 @@ function MatchupContent() {
                       <div className="text-xs font-bold text-white truncate">{p.player_name}</div>
                       <div className="text-[10px] text-gray-400">
                         #{p.jersey_number} ·{' '}
-                        <span className={p.identity === '洋將' ? 'text-purple-400 font-bold' : ''}>
-                          {p.identity}
+                        <span className={isForeignPlayer(p) ? 'text-purple-400 font-bold' : ''}>
+                          {getPlayerIdentityBadge(p)}
                         </span>{' '}
                         · {p.mpg}分
                       </div>
@@ -1615,8 +1647,8 @@ function MatchupContent() {
                         </div>
                         <div className="text-xs text-gray-400 mt-0.5">
                           {p.position} ·{' '}
-                          <span className={p.identity === '洋將' ? 'text-purple-400 font-bold' : ''}>
-                            {p.identity}
+                          <span className={isForeignPlayer(p) ? 'text-purple-400 font-bold' : ''}>
+                            {getPlayerIdentityBadge(p)}
                           </span>{' '}
                           · 場均 {p.mpg} 分鐘 ({p.games_played > 0 ? `${p.games_played} 場` : '參考數據'})
                         </div>

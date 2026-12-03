@@ -40,14 +40,14 @@
     "season_stage": "2026-2027 例行賽",
     "home_team": "新竹御嵿攻城獅",
     "away_team": "臺北台新戰神",
-    "headline": "雙塔鐵壁對決五割三分風暴！戰神傷兵警報下的攻城獅主場逆襲戰",
-    "subheadline": "攻城獅坐擁 35.0% 聯盟頂級進攻籃板率卻深陷 17.6% 失誤泥淖；戰神 50.9% 三分雨轟出 114.3 進攻效率，卻面臨三名本土後衛 GTD 的輪換危機",
-    "home_win_prob": 49.6,
-    "away_win_prob": 50.4,
+    "headline": "禁區雙塔鐵壁對決極致外線火力：攻城獅換將迎戰傷兵隱憂戰神",
+    "subheadline": "100.3 對 114.1 的進攻效率鴻溝，卻藏著 35.0% 進攻籃板與後場 GTD 的逆轉密碼",
+    "home_win_prob": 52.9,
+    "away_win_prob": 47.1,
     "style_matchup_tags": [
-      "🔥 外線火力克制"
+      "⚖️ 攻防節奏拉鋸"
     ],
-    "generated_at": "2026-11-30T18:51:25",
+    "generated_at": "2026-12-03T13:54:38",
     "model_used": "gemini-4-hydrogen"
   },
   {

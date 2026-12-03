@@ -10,9 +10,30 @@ interface Player {
   jersey_number: string;
   position: string;
   identity: string;
+  is_foreign?: boolean;
+  alt_name?: string;
   ppg: number;
   mpg: number;
 }
+
+const KNOWN_FOREIGN_PLAYER_KEYWORDS = [
+  '努利', 'nolley', '霸分', 'buffen', '桑尼', 'sakakini',
+  '肯刀爾', '克雷格', '沃許本', '湯瑪士', '迪亞洛', '德魯',
+  '辛巴', '奧獅頓', '莫騰', '米勒', '溫布許', '基德', '霍爾曼',
+  '葛瑞菲', '馬雷利亞', '麥基', '馬利', '貝西里', '洛斯柯',
+  '加爾文', '杭特', '猛士', '奈迪', '強斯', '法拉帝',
+];
+
+const isForeignPlayer = (
+  p?: { identity?: string; is_foreign?: boolean; player_name?: string; alt_name?: string } | null
+): boolean => {
+  if (!p) return false;
+  if (p.is_foreign === true) return true;
+  const ident = (p.identity ?? '').trim();
+  if (ident === '洋將' || ident.includes('洋將')) return true;
+  const fullName = `${p.player_name ?? ''} ${p.alt_name ?? ''}`.toLowerCase();
+  return KNOWN_FOREIGN_PLAYER_KEYWORDS.some((kw) => fullName.includes(kw.toLowerCase()));
+};
 
 interface TeamAggregate {
   rawStarterPts: number;
@@ -357,7 +378,7 @@ export default function MatchupShareCardModal({
                         {p ? `${p.ppg}分` : '-'}
                       </div>
                       <div className="text-[8px] text-gray-500">
-                        {p?.identity === '洋將' ? '洋將' : '本土'}
+                        {isForeignPlayer(p) ? '洋將' : '本土'}
                       </div>
                     </div>
                   ))}
@@ -411,7 +432,7 @@ export default function MatchupShareCardModal({
                         {p ? `${p.ppg}分` : '-'}
                       </div>
                       <div className="text-[8px] text-gray-500">
-                        {p?.identity === '洋將' ? '洋將' : '本土'}
+                        {isForeignPlayer(p) ? '洋將' : '本土'}
                       </div>
                     </div>
                   ))}

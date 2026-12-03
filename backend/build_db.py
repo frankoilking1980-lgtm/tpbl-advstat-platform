@@ -11,6 +11,10 @@ import re
 import datetime
 from pathlib import Path
 import pandas as pd
+try:
+    import requests
+except ImportError:
+    requests = None
 
 BACKEND_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BACKEND_DIR.parent
@@ -53,6 +57,131 @@ OFFICIAL_ID_MAP = {
     "27550": "G09",
     "27551": "G10",
 }
+
+KNOWN_FOREIGN_KEYWORDS = {
+    "努利", "Nolley", "霸分", "Buffen", "桑尼", "Sakakini",
+    "米勒", "莫騰", "溫布許", "馬雷利亞", "馬利", "馬力", "麥基",
+    "威勝", "庫薩斯", "克雷格", "比菲", "艾德", "浩勝", "葛瑞飛",
+    "克拉", "霍立飛", "艾夫伯", "力猛", "高柏鎧", "霍爾曼", "貝奇",
+    "沃許本", "曼尼高", "強森", "奧帝", "湯瑪士", "肯刀爾", "迪亞洛",
+    "德魯", "辛巴", "奧獅頓", "猛士", "奈迪", "強斯", "法拉帝",
+    "基德", "貝西里", "洛斯柯", "加爾文", "杭特", "飛米", "飛克",
+    "馬可", "內馬", "班提爾", "湯普金斯", "帕塞獅", "提傑",
+}
+
+LOCAL_NATIONALITY_VALUES = {
+    "tw", "tpe", "taiwan", "roc", "local", "台灣", "臺灣", "中華民國", "本土",
+    "華裔", "外籍生", "heritage", "foreignstudent", "foreign_student", "naturalized", "歸化",
+}
+
+
+def normalize_identity_label(raw_ident: str | None) -> str:
+    """標準化身分標籤，將官方常見外籍/Foreign/Import 字樣統一轉為「洋將」。"""
+    s = str(raw_ident or "").strip()
+    if not s or s.lower() in {"nan", "none"}:
+        return "本土"
+    low = s.lower()
+    if any(k in low for k in ("外籍球員", "foreign", "import")) or "洋將" in s:
+        if "外籍生" in s:
+            return "外籍生/洋將"
+        if "歸化" in s:
+            return "洋將/歸化"
+        return "洋將"
+    return s
+
+
+def _classify_raw_identity_fields(obj: dict | None) -> str | None:
+    """從 raw JSON 球員物件或 TPBL API meta 欄位判斷是否為洋將/特殊身分。"""
+    if not isinstance(obj, dict):
+        return None
+    if obj.get("is_foreign") is True or obj.get("is_import") is True or obj.get("foreign") is True:
+        return "洋將"
+
+    sources = [obj]
+    if isinstance(obj.get("meta"), dict):
+        sources.append(obj["meta"])
+
+    for src in sources:
+        for key in ("identity", "category", "national_identity", "type"):
+            val = str(src.get(key) or "").strip()
+            if not val:
+                continue
+            low = val.lower()
+            if any(k in low for k in ("外籍球員", "foreign_student", "foreignstudent", "外籍生")):
+                return "外籍生/洋將" if "生" in val or "student" in low else "洋將"
+            if any(k in low for k in ("naturalized", "歸化")):
+                return "洋將/歸化"
+            if any(k in low for k in ("heritage", "華裔")):
+                return "華裔/本土"
+            if any(k in low for k in ("import", "foreign", "外籍")) or "洋將" in val:
+                return "洋將"
+
+        nat = str(src.get("nationality") or "").strip()
+        if nat:
+            low_nat = nat.lower()
+            if any(k in low_nat for k in ("import", "foreign", "外籍")) or "洋將" in nat:
+                return "洋將"
+            if low_nat not in LOCAL_NATIONALITY_VALUES:
+                return "洋將"
+    return None
+
+
+def resolve_player_identity(
+    cur: sqlite3.Cursor,
+    pname: str,
+    p_obj: dict | None = None,
+    api_cache: dict[int, str | None] | None = None,
+) -> str:
+    """綜合 raw JSON 欄位、歷史 DB 紀錄、TPBL 官方 API 與關鍵字保底，自動辨識球員身分。"""
+    # 1. Raw JSON 明確欄位
+    direct = _classify_raw_identity_fields(p_obj)
+    if direct:
+        return direct
+
+    # 2. 跨季歷史資料庫查詢（避免轉隊或新賽季被重置為本土）
+    rows = cur.execute(
+        "SELECT identity FROM player_stats WHERE player_name = ? AND identity IS NOT NULL AND identity != ''",
+        (pname,),
+    ).fetchall()
+    for (ident,) in rows:
+        s = str(ident).strip()
+        if "洋將" in s:
+            return s
+    for (ident,) in rows:
+        s = str(ident).strip()
+        if s and s != "本土":
+            return s
+
+    # 3. 查詢 TPBL 官方 API (/api/players/{id})
+    pid = p_obj.get("id") if isinstance(p_obj, dict) else None
+    if pid is not None and requests is not None:
+        try:
+            pid_int = int(pid)
+            if api_cache is not None and pid_int in api_cache:
+                cached = api_cache[pid_int]
+                if cached:
+                    return cached
+            else:
+                res = requests.get(
+                    f"https://api.tpbl.basketball/api/players/{pid_int}",
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0.0.0"},
+                    timeout=4,
+                )
+                detected = None
+                if res.status_code == 200:
+                    detected = _classify_raw_identity_fields(res.json())
+                if api_cache is not None:
+                    api_cache[pid_int] = detected
+                if detected:
+                    return detected
+        except Exception:
+            pass
+
+    # 4. 關鍵字保底
+    if any(kw.lower() in pname.lower() for kw in KNOWN_FOREIGN_KEYWORDS):
+        return "洋將"
+
+    return "本土"
 
 
 def validate_game_record(
@@ -690,7 +819,7 @@ def process_player_excels(
                         continue
 
                     jersey = str(raw_avg.iloc[r, 0]).replace(".0", "").strip() if pd.notna(raw_avg.iloc[r, 0]) else ""
-                    identity = str(raw_avg.iloc[r, 2]).strip() if pd.notna(raw_avg.iloc[r, 2]) else "本土"
+                    identity = normalize_identity_label(raw_avg.iloc[r, 2] if pd.notna(raw_avg.iloc[r, 2]) else "本土")
                     pos = str(raw_avg.iloc[r, 3]).strip() if pd.notna(raw_avg.iloc[r, 3]) else ""
                     gp = int(clean_num(raw_avg.iloc[r, 5], 0))
                     mpg = clean_num(raw_avg.iloc[r, 6])
@@ -1231,9 +1360,11 @@ def process_season_from_raw(
                 "pts": 0, "reb": 0, "orb": 0, "drb": 0,
                 "ast": 0, "stl": 0, "blk": 0, "tov": 0, "pf": 0,
                 "fgm": 0, "fga": 0, "tpm": 0, "tpa": 0, "ftm": 0, "fta": 0,
-                "jersey": "", "position": "",
+                "jersey": "", "position": "", "raw_obj": None,
             }
         return player_agg[k]
+
+    player_api_cache: dict[int, str | None] = {}
 
     written_games = 0
     skipped_games = 0
@@ -1394,6 +1525,8 @@ def process_season_from_raw(
                 pos_str = _map_raw_position(p_obj.get("positions"))
                 if pos_str:
                     pa["position"] = pos_str
+                if pa.get("raw_obj") is None:
+                    pa["raw_obj"] = p_obj
 
             ta["team_min"] += game_team_sec / 60.0
 
@@ -1484,27 +1617,34 @@ def process_season_from_raw(
         if existing_p:
             p_id, ex_pos, ex_ident = existing_p
             pos_val = ex_pos or pa["position"]
+            ident_val = ex_ident or "本土"
+            if not ex_ident or ex_ident.strip() == "本土":
+                resolved = resolve_player_identity(cur, pname, pa.get("raw_obj"), api_cache=player_api_cache)
+                if resolved != "本土":
+                    ident_val = resolved
             cur.execute(
                 """
                 UPDATE player_stats
                 SET jersey_number = COALESCE(NULLIF(?, ''), jersey_number),
                     position = ?,
+                    identity = ?,
                     games_played = ?, mpg = ?, ppg = ?, rpg = ?, apg = ?, spg = ?, bpg = ?,
                     efg_pct = ?, ts_pct = ?, usg_pct = ?, gmsc = ?
                 WHERE id = ?
                 """,
-                (pa["jersey"], pos_val, pa["gp"], mpg, ppg, rpg, apg, spg, bpg, efg, ts, usg, gmsc, p_id),
+                (pa["jersey"], pos_val, ident_val, pa["gp"], mpg, ppg, rpg, apg, spg, bpg, efg, ts, usg, gmsc, p_id),
             )
         else:
+            resolved_ident = resolve_player_identity(cur, pname, pa.get("raw_obj"), api_cache=player_api_cache)
             cur.execute(
                 """
                 INSERT INTO player_stats (
                     season_stage, team_name, player_name, jersey_number, position,
                     identity, games_played, mpg, ppg, rpg, apg, spg, bpg,
                     efg_pct, ts_pct, usg_pct, gmsc, shot_chart_review, performance_review
-                ) VALUES (?, ?, ?, ?, ?, '本土', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '')
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '')
                 """,
-                (stage_name, t_name, pname, pa["jersey"], pa["position"], pa["gp"], mpg, ppg, rpg, apg, spg, bpg, efg, ts, usg, gmsc),
+                (stage_name, t_name, pname, pa["jersey"], pa["position"], resolved_ident, pa["gp"], mpg, ppg, rpg, apg, spg, bpg, efg, ts, usg, gmsc),
             )
 
     conn.commit()
