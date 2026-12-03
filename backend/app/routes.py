@@ -15,7 +15,7 @@ from fastapi import APIRouter, BackgroundTasks, File, Header, HTTPException, Que
 from pydantic import BaseModel, Field
 import openpyxl
 
-from app.database import get_db_connection, db_session
+from app.database import DB_PATH, get_db_connection, db_session
 from app.cache import (
     apply_versioned_etag,
     clear_all_data_caches,
@@ -2127,8 +2127,214 @@ def get_glossary():
     }
 
 
+def _aggregate_team_players_from_raw(std_team: str, stage: str, db_player_meta: dict) -> list[dict]:
+    """從 games 資料表與 raw_game_stats/game_{sid}_stats.json 彙總指定球隊之最新完整 Box Score。"""
+    schedule_ids: list[int] = []
+    try:
+        with db_session() as conn:
+            rows = conn.execute(
+                "SELECT schedule_id FROM games WHERE stage = ? AND (home_team = ? OR away_team = ?) AND schedule_id IS NOT NULL",
+                (stage, std_team, std_team),
+            ).fetchall()
+            schedule_ids = [int(r["schedule_id"]) for r in rows if r["schedule_id"]]
+    except Exception:
+        return []
+
+    if not schedule_ids:
+        return []
+
+    raw_dirs = [
+        BACKEND_DIR / "data" / "raw_game_stats",
+        PROJECT_ROOT / "data" / "raw_game_stats",
+        DATA_DIR / "raw_game_stats",
+    ]
+    agg: dict[str, dict] = {}
+    team_min_total = 0.0
+    team_fga_total = 0
+    team_fta_total = 0
+    team_tov_total = 0
+    found_any_raw = False
+
+    for sid in schedule_ids:
+        stats_file = next((d / f"game_{sid}_stats.json" for d in raw_dirs if (d / f"game_{sid}_stats.json").exists()), None)
+        if not stats_file:
+            continue
+        try:
+            sdata = json.loads(stats_file.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(sdata, dict):
+            continue
+
+        target_side = None
+        for side_key in ("home_team", "away_team"):
+            side_obj = sdata.get(side_key) or {}
+            if normalize_team_name(side_obj.get("name", "")) == std_team:
+                target_side = side_obj
+                break
+        if not target_side:
+            continue
+
+        found_any_raw = True
+        players_tot = (target_side.get("players") or {}).get("total") or {}
+        for p_obj in players_tot.values():
+            if not isinstance(p_obj, dict):
+                continue
+            pname = str(p_obj.get("name") or "").split(" ")[0].split("(")[0].strip()
+            if not pname:
+                continue
+
+            sec = clean_val_num(p_obj.get("time_on_court"), 0.0)
+            pts = clean_val_num(p_obj.get("score"), 0.0)
+            fga = clean_val_num(p_obj.get("field_goals_attempted"), 0.0)
+            reb = clean_val_num(p_obj.get("rebounds"), 0.0)
+            ast = clean_val_num(p_obj.get("assists"), 0.0)
+            if sec <= 0 and pts == 0 and fga == 0 and reb == 0 and ast == 0:
+                continue
+
+            pa = agg.setdefault(pname, {
+                "gp": 0, "sec": 0.0, "pts": 0.0, "fgm": 0.0, "fga": 0.0,
+                "tpm": 0.0, "tpa": 0.0, "ftm": 0.0, "fta": 0.0,
+                "orb": 0.0, "drb": 0.0, "reb": 0.0, "ast": 0.0,
+                "stl": 0.0, "blk": 0.0, "tov": 0.0, "pf": 0.0, "pm": 0.0,
+                "starts": 0, "jersey": "", "position": "",
+            })
+            pa["gp"] += 1
+            pa["sec"] += sec
+            pa["pts"] += pts
+            pa["fgm"] += clean_val_num(p_obj.get("field_goals_made"), 0.0)
+            pa["fga"] += fga
+            pa["tpm"] += clean_val_num(p_obj.get("three_pointers_made"), 0.0)
+            pa["tpa"] += clean_val_num(p_obj.get("three_pointers_attempted"), 0.0)
+            pa["ftm"] += clean_val_num(p_obj.get("free_throws_made"), 0.0)
+            pa["fta"] += clean_val_num(p_obj.get("free_throws_attempted"), 0.0)
+            pa["orb"] += clean_val_num(p_obj.get("offensive_rebounds"), 0.0)
+            pa["drb"] += clean_val_num(p_obj.get("defensive_rebounds"), 0.0)
+            pa["reb"] += reb
+            pa["ast"] += ast
+            pa["stl"] += clean_val_num(p_obj.get("steals"), 0.0)
+            pa["blk"] += clean_val_num(p_obj.get("blocks"), 0.0)
+            pa["tov"] += clean_val_num(p_obj.get("turnovers"), 0.0)
+            pa["pf"] += clean_val_num(p_obj.get("personal_fouls"), 0.0)
+            pa["pm"] += clean_val_num(p_obj.get("plus_minus"), 0.0)
+            if p_obj.get("is_starting"):
+                pa["starts"] += 1
+            num_str = str(p_obj.get("number") or "").strip()
+            if num_str:
+                pa["jersey"] = num_str
+            pos_str = str(p_obj.get("positions") or "").strip()
+            if pos_str and not pa["position"]:
+                pa["position"] = pos_str
+
+            team_min_total += sec / 60.0
+            team_fga_total += fga
+            team_fta_total += clean_val_num(p_obj.get("free_throws_attempted"), 0.0)
+            team_tov_total += clean_val_num(p_obj.get("turnovers"), 0.0)
+
+    if not found_any_raw or not agg:
+        return []
+
+    # 補充 PBP On/Off 進階效率 (ORtg / DRtg / NetRtg)
+    pbp_rtg_map: dict[str, dict] = {}
+    try:
+        pbp_data = _load_pbp_lineup_json()
+        stage_block = _get_pbp_stage_block(pbp_data, stage)
+        on_off_list = ((stage_block.get("teams") or {}).get(std_team) or {}).get("all", {}).get("on_off_players", [])
+        for op in on_off_list:
+            op_name = str(op.get("player_name") or "").split(" ")[0].split("(")[0].strip()
+            if op_name:
+                pbp_rtg_map[op_name] = op
+    except Exception:
+        pass
+
+    t_poss_used = team_fga_total + 0.44 * team_fta_total + team_tov_total
+    out: list[dict] = []
+
+    for idx, (pname, pa) in enumerate(sorted(agg.items(), key=lambda kv: (-kv[1]["sec"] / max(1, kv[1]["gp"]), -kv[1]["pts"])), start=1):
+        gp = max(1, pa["gp"])
+        avg_sec = int(round(pa["sec"] / gp))
+        mins_str = f"{avg_sec // 60:02d}:{avg_sec % 60:02d}" if avg_sec > 0 else "00:00"
+        db_meta = db_player_meta.get(pname, {})
+
+        efg_100 = round(((pa["fgm"] + 0.5 * pa["tpm"]) / pa["fga"]) * 100.0, 2) if pa["fga"] > 0 else 0.0
+        ts_denom = 2.0 * (pa["fga"] + 0.44 * pa["fta"])
+        ts_100 = round((pa["pts"] / ts_denom) * 100.0, 2) if ts_denom > 0 else 0.0
+
+        p_min = pa["sec"] / 60.0
+        p_poss_used = pa["fga"] + 0.44 * pa["fta"] + pa["tov"]
+        usg_pct = round(100.0 * (p_poss_used * (team_min_total / 5.0)) / (p_min * t_poss_used), 1) if (p_min > 0 and t_poss_used > 0) else db_meta.get("usg_pct", 0.0)
+
+        gmsc_total = (
+            pa["pts"] + 0.4 * pa["fgm"] - 0.7 * pa["fga"] - 0.4 * max(0.0, pa["fta"] - pa["ftm"])
+            + 0.7 * pa["orb"] + 0.3 * pa["drb"] + pa["stl"] + 0.7 * pa["ast"] + 0.7 * pa["blk"]
+            - 0.4 * pa["pf"] - pa["tov"]
+        )
+        pbp_op = pbp_rtg_map.get(pname, {})
+
+        out.append({
+            "id": idx,
+            "player_name": pname,
+            "jersey_number": db_meta.get("jersey_number") or pa["jersey"],
+            "identity": db_meta.get("identity") or "本土",
+            "position": db_meta.get("position") or pa["position"],
+            "is_starter": bool(pa["starts"] >= max(1, gp // 2)) if pa["starts"] > 0 else bool(idx <= 5),
+            "games_played": gp,
+            "minutes": mins_str,
+            "seconds": avg_sec,
+            "pts": round(pa["pts"] / gp, 1),
+            "fgm": round(pa["fgm"] / gp, 1),
+            "fga": round(pa["fga"] / gp, 1),
+            "tpm": round(pa["tpm"] / gp, 1),
+            "tpa": round(pa["tpa"] / gp, 1),
+            "ftm": round(pa["ftm"] / gp, 1),
+            "fta": round(pa["fta"] / gp, 1),
+            "orb": round(pa["orb"] / gp, 1),
+            "drb": round(pa["drb"] / gp, 1),
+            "reb": round(pa["reb"] / gp, 1),
+            "ast": round(pa["ast"] / gp, 1),
+            "stl": round(pa["stl"] / gp, 1),
+            "blk": round(pa["blk"] / gp, 1),
+            "tov": round(pa["tov"] / gp, 1),
+            "pf": round(pa["pf"] / gp, 1),
+            "plus_minus": round(pa["pm"] / gp, 1),
+            "efg_pct": round(efg_100 / 100.0, 3),
+            "ts_pct": round(ts_100 / 100.0, 3),
+            "usg_pct": usg_pct,
+            "gmsc": round(gmsc_total / gp, 1),
+            "ortg": pbp_op.get("on_ortg"),
+            "drtg": pbp_op.get("on_drtg"),
+            "netrtg": pbp_op.get("on_net_rtg"),
+        })
+
+    # 保留資料庫中有登錄但尚未出賽 (0 場) 的球員
+    seen = {p["player_name"] for p in out}
+    for pname, db_meta in db_player_meta.items():
+        if pname in seen:
+            continue
+        out.append({
+            "id": len(out) + 1,
+            "player_name": pname,
+            "jersey_number": db_meta.get("jersey_number") or "",
+            "identity": db_meta.get("identity") or "本土",
+            "position": db_meta.get("position") or "",
+            "is_starter": False,
+            "games_played": int(db_meta.get("games_played") or 0),
+            "minutes": "00:00",
+            "seconds": 0,
+            "pts": 0.0, "fgm": 0.0, "fga": 0.0, "tpm": 0.0, "tpa": 0.0,
+            "ftm": 0.0, "fta": 0.0, "orb": 0.0, "drb": 0.0, "reb": 0.0,
+            "ast": 0.0, "stl": 0.0, "blk": 0.0, "tov": 0.0, "pf": 0.0,
+            "plus_minus": 0.0, "efg_pct": 0.0, "ts_pct": 0.0,
+            "usg_pct": 0.0, "gmsc": 0.0,
+            "ortg": None, "drtg": None, "netrtg": None,
+        })
+
+    return out
+
+
 def _fetch_team_players(team_name: str, stage: str):
     db_player_meta = {}
+    std_team = normalize_team_name(team_name)
     clean_team = team_name.strip()
     for kw in ["攻城獅", "夢想家", "雲豹", "海神", "特攻", "戰神", "國王"]:
         if kw in clean_team:
@@ -2139,7 +2345,8 @@ def _fetch_team_players(team_name: str, stage: str):
         with db_session() as conn:
             cur = conn.cursor()
             cur.execute("""
-                SELECT player_name, games_played, mpg, identity, position, jersey_number
+                SELECT player_name, games_played, mpg, ppg, rpg, apg, spg, bpg,
+                       efg_pct, ts_pct, usg_pct, gmsc, identity, position, jersey_number
                 FROM player_stats
                 WHERE team_name LIKE ? AND season_stage = ?
             """, (f"%{clean_team}%", stage))
@@ -2147,12 +2354,26 @@ def _fetch_team_players(team_name: str, stage: str):
                 db_player_meta[row["player_name"]] = {
                     "games_played": int(row["games_played"] or 0),
                     "mpg": max(0.0, clean_val_num(row["mpg"], 0.0)),
+                    "ppg": max(0.0, clean_val_num(row["ppg"], 0.0)),
+                    "rpg": max(0.0, clean_val_num(row["rpg"], 0.0)),
+                    "apg": max(0.0, clean_val_num(row["apg"], 0.0)),
+                    "spg": max(0.0, clean_val_num(row["spg"], 0.0)),
+                    "bpg": max(0.0, clean_val_num(row["bpg"], 0.0)),
+                    "efg_pct": normalize_pct(row["efg_pct"], 0.0, scale_to_100=True),
+                    "ts_pct": normalize_pct(row["ts_pct"], 0.0, scale_to_100=True),
+                    "usg_pct": normalize_pct(row["usg_pct"], 0.0, scale_to_100=True),
+                    "gmsc": round(clean_val_num(row["gmsc"], 0.0), 1),
                     "identity": row["identity"],
                     "position": row["position"],
                     "jersey_number": str(row["jersey_number"] or ""),
                 }
     except Exception:
         pass
+
+    # 優先從 raw_game_stats 彙總最新逐場 Box Score，避免 Excel 未即時更新導致場次落後或新球員遺漏
+    raw_players = _aggregate_team_players_from_raw(std_team, stage, db_player_meta)
+    if raw_players:
+        return raw_players
 
     season_folder = STAGE_FOLDER_MAP.get(stage, "season2026")
     team_excel = _find_team_excel_file(season_folder, team_name)
@@ -2504,7 +2725,11 @@ def get_team_pbp(
         _pbp_mtime = _pbp_json.stat().st_mtime if _pbp_json else 0
     except OSError:
         _pbp_mtime = 0
-    cache_key = (stage, team_name, exclude_garbage_time, _mtime, _pbp_mtime)
+    try:
+        _db_mtime = DB_PATH.stat().st_mtime if DB_PATH.exists() else 0
+    except OSError:
+        _db_mtime = 0
+    cache_key = (stage, team_name, exclude_garbage_time, _mtime, _pbp_mtime, _db_mtime)
     cached = _PBP_CACHE.get(cache_key)
     if cached is not None:
         return cached

@@ -289,7 +289,8 @@ function SmallSampleBadge() {
 }
 
 const staticJsonFetcher = async (url: string) => {
-  const res = await fetch(url);
+  const sep = url.includes('?') ? '&' : '?';
+  const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
   if (!res.ok) return null;
   return res.json();
 };
