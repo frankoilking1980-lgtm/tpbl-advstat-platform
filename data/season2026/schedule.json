@@ -212,5 +212,17 @@
     "home_score": 104,
     "sheet_name": "2026.12.02 G21 臺北台新戰神 vs 新北國王",
     "status": "FINAL"
+  },
+  {
+    "game_id": "G22",
+    "schedule_id": 27563,
+    "date": "2026.12.04",
+    "time": "00:00",
+    "away_team": "新北中信特攻",
+    "away_score": 79,
+    "home_team": "新北國王",
+    "home_score": 98,
+    "sheet_name": "2026.12.04 G22 新北中信特攻 vs 新北國王",
+    "status": "FINAL"
   }
 ]
