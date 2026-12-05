@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-2027 例行賽",
     "stage": "2026-2027 例行賽",
-    "total_games": 21
+    "total_games": 22
   },
   "teams": [
     {
@@ -40,68 +40,35 @@
     },
     {
       "team_name": "臺北台新戰神",
-      "games_played": 5,
-      "ppg": 102.4,
+      "games_played": 6,
+      "ppg": 100.7,
       "starter": {
-        "ppg": 73.0,
-        "share_pct": 71.3
+        "ppg": 68.7,
+        "share_pct": 68.2
       },
       "bench": {
-        "ppg": 29.4,
-        "share_pct": 28.7
+        "ppg": 32.0,
+        "share_pct": 31.8
       },
       "local": {
-        "ppg": 52.8,
-        "share_pct": 51.6
+        "ppg": 52.0,
+        "share_pct": 51.7
       },
       "import": {
-        "ppg": 49.6,
-        "share_pct": 48.4
+        "ppg": 48.7,
+        "share_pct": 48.3
       },
       "shot_distribution": {
-        "two_pt_fga_pg": 40.8,
-        "two_pt_share_pct": 50.9,
-        "three_pt_fga_pg": 39.4,
-        "three_pt_share_pct": 49.1
+        "two_pt_fga_pg": 41.3,
+        "two_pt_share_pct": 50.7,
+        "three_pt_fga_pg": 40.2,
+        "three_pt_share_pct": 49.3
       },
       "situations": {
-        "paint_ppg": 39.6,
-        "paint_share_pct": 38.7,
-        "fast_break_ppg": 5.8,
-        "fast_break_share_pct": 5.7
-      }
-    },
-    {
-      "team_name": "新竹御嵿攻城獅",
-      "games_played": 4,
-      "ppg": 100.5,
-      "starter": {
-        "ppg": 60.8,
-        "share_pct": 60.4
-      },
-      "bench": {
-        "ppg": 39.8,
-        "share_pct": 39.6
-      },
-      "local": {
-        "ppg": 50.5,
-        "share_pct": 50.2
-      },
-      "import": {
-        "ppg": 50.0,
-        "share_pct": 49.8
-      },
-      "shot_distribution": {
-        "two_pt_fga_pg": 59.2,
-        "two_pt_share_pct": 68.5,
-        "three_pt_fga_pg": 27.2,
-        "three_pt_share_pct": 31.5
-      },
-      "situations": {
-        "paint_ppg": 50.5,
-        "paint_share_pct": 50.2,
-        "fast_break_ppg": 9.2,
-        "fast_break_share_pct": 9.2
+        "paint_ppg": 38.0,
+        "paint_share_pct": 37.7,
+        "fast_break_ppg": 5.5,
+        "fast_break_share_pct": 5.5
       }
     },
     {
@@ -135,6 +102,39 @@
         "paint_share_pct": 43.9,
         "fast_break_ppg": 11.8,
         "fast_break_share_pct": 11.8
+      }
+    },
+    {
+      "team_name": "新竹御嵿攻城獅",
+      "games_played": 5,
+      "ppg": 99.6,
+      "starter": {
+        "ppg": 64.0,
+        "share_pct": 64.3
+      },
+      "bench": {
+        "ppg": 35.6,
+        "share_pct": 35.7
+      },
+      "local": {
+        "ppg": 50.0,
+        "share_pct": 50.2
+      },
+      "import": {
+        "ppg": 49.6,
+        "share_pct": 49.8
+      },
+      "shot_distribution": {
+        "two_pt_fga_pg": 58.4,
+        "two_pt_share_pct": 67.0,
+        "three_pt_fga_pg": 28.8,
+        "three_pt_share_pct": 33.0
+      },
+      "situations": {
+        "paint_ppg": 49.6,
+        "paint_share_pct": 49.8,
+        "fast_break_ppg": 9.6,
+        "fast_break_share_pct": 9.6
       }
     },
     {
@@ -242,7 +242,7 @@
       "meta": {
         "season": "2026-2027 例行賽",
         "stage": "2026-2027 例行賽",
-        "total_games": 21
+        "total_games": 22
       },
       "teams": [
         {
@@ -280,68 +280,35 @@
         },
         {
           "team_name": "臺北台新戰神",
-          "games_played": 5,
-          "ppg": 102.4,
+          "games_played": 6,
+          "ppg": 100.7,
           "starter": {
-            "ppg": 73.0,
-            "share_pct": 71.3
+            "ppg": 68.7,
+            "share_pct": 68.2
           },
           "bench": {
-            "ppg": 29.4,
-            "share_pct": 28.7
+            "ppg": 32.0,
+            "share_pct": 31.8
           },
           "local": {
-            "ppg": 52.8,
-            "share_pct": 51.6
+            "ppg": 52.0,
+            "share_pct": 51.7
           },
           "import": {
-            "ppg": 49.6,
-            "share_pct": 48.4
+            "ppg": 48.7,
+            "share_pct": 48.3
           },
           "shot_distribution": {
-            "two_pt_fga_pg": 40.8,
-            "two_pt_share_pct": 50.9,
-            "three_pt_fga_pg": 39.4,
-            "three_pt_share_pct": 49.1
+            "two_pt_fga_pg": 41.3,
+            "two_pt_share_pct": 50.7,
+            "three_pt_fga_pg": 40.2,
+            "three_pt_share_pct": 49.3
           },
           "situations": {
-            "paint_ppg": 39.6,
-            "paint_share_pct": 38.7,
-            "fast_break_ppg": 5.8,
-            "fast_break_share_pct": 5.7
-          }
-        },
-        {
-          "team_name": "新竹御嵿攻城獅",
-          "games_played": 4,
-          "ppg": 100.5,
-          "starter": {
-            "ppg": 60.8,
-            "share_pct": 60.4
-          },
-          "bench": {
-            "ppg": 39.8,
-            "share_pct": 39.6
-          },
-          "local": {
-            "ppg": 50.5,
-            "share_pct": 50.2
-          },
-          "import": {
-            "ppg": 50.0,
-            "share_pct": 49.8
-          },
-          "shot_distribution": {
-            "two_pt_fga_pg": 59.2,
-            "two_pt_share_pct": 68.5,
-            "three_pt_fga_pg": 27.2,
-            "three_pt_share_pct": 31.5
-          },
-          "situations": {
-            "paint_ppg": 50.5,
-            "paint_share_pct": 50.2,
-            "fast_break_ppg": 9.2,
-            "fast_break_share_pct": 9.2
+            "paint_ppg": 38.0,
+            "paint_share_pct": 37.7,
+            "fast_break_ppg": 5.5,
+            "fast_break_share_pct": 5.5
           }
         },
         {
@@ -375,6 +342,39 @@
             "paint_share_pct": 43.9,
             "fast_break_ppg": 11.8,
             "fast_break_share_pct": 11.8
+          }
+        },
+        {
+          "team_name": "新竹御嵿攻城獅",
+          "games_played": 5,
+          "ppg": 99.6,
+          "starter": {
+            "ppg": 64.0,
+            "share_pct": 64.3
+          },
+          "bench": {
+            "ppg": 35.6,
+            "share_pct": 35.7
+          },
+          "local": {
+            "ppg": 50.0,
+            "share_pct": 50.2
+          },
+          "import": {
+            "ppg": 49.6,
+            "share_pct": 49.8
+          },
+          "shot_distribution": {
+            "two_pt_fga_pg": 58.4,
+            "two_pt_share_pct": 67.0,
+            "three_pt_fga_pg": 28.8,
+            "three_pt_share_pct": 33.0
+          },
+          "situations": {
+            "paint_ppg": 49.6,
+            "paint_share_pct": 49.8,
+            "fast_break_ppg": 9.6,
+            "fast_break_share_pct": 9.6
           }
         },
         {
