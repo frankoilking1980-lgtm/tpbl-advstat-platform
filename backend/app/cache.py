@@ -1,7 +1,9 @@
 import gc
 import hashlib
+import json
 import os
 import threading
+from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 from fastapi import Response
@@ -17,6 +19,20 @@ _CACHE_LOCK = threading.RLock()
 _ADVANCED_PLAYERS_CACHE: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
 _PLAYER_CARD_CACHE: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
 _CLUTCH_LEADERBOARD_CACHE: Dict[Tuple[str, str, str, int, float, int, str], Dict[str, Any]] = {}
+
+DEFAULT_PBP_STAGE = "2026-2027 例行賽"
+STAGE_TO_PBP_KEY: Dict[str, str] = {
+    "2026-2027 例行賽": "season2026",
+    "2026-2027 熱身賽": "preseason2026",
+    "2025-2026 冠軍賽": "final20252026",
+    "2025-2026 季後賽": "playoff2025",
+    "2025-2026 季後挑戰賽": "playin2025",
+    "2025-2026 例行賽": "season2025",
+    "2024-2025 例行賽": "season2024",
+}
+MAX_HISTORICAL_PBP_CACHE = 1
+_CURRENT_SEASON_PBP_CACHE: Optional[Tuple[str, int, Dict[str, Any]]] = None
+_HISTORICAL_PBP_LRU_CACHE: "OrderedDict[str, Tuple[int, Dict[str, Any]]]" = OrderedDict()
 
 _EXTERNAL_CLEAR_CALLBACKS: List[Callable[[], None]] = []
 _WARMUP_CALLBACK: Optional[Callable[[], None]] = None
@@ -111,12 +127,97 @@ def set_cached_clutch_leaderboard(
         _CLUTCH_LEADERBOARD_CACHE[key] = data
 
 
+def _resolve_pbp_season_key(stage: str) -> Optional[str]:
+    clean_stage = (stage or DEFAULT_PBP_STAGE).strip()
+    if clean_stage in STAGE_TO_PBP_KEY:
+        return STAGE_TO_PBP_KEY[clean_stage]
+    if clean_stage in STAGE_TO_PBP_KEY.values():
+        return clean_stage
+    for base_dir in (BACKEND_DATA_DIR / "pbp", PROJECT_ROOT / "frontend" / "public" / "pbp"):
+        manifest_path = base_dir / "pbp_manifest.json"
+        if manifest_path.exists():
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                entry = (manifest.get("stages") or {}).get(clean_stage)
+                if isinstance(entry, dict) and entry.get("season_key"):
+                    return str(entry["season_key"])
+            except Exception:
+                pass
+    return None
+
+
+def get_pbp_stage_json_path(stage: str = DEFAULT_PBP_STAGE) -> Optional[Path]:
+    """依賽季階段取得對應的分季 PBP JSON 檔案路徑。"""
+    season_key = _resolve_pbp_season_key(stage)
+    if not season_key:
+        return None
+    filename = f"{season_key}.json"
+    for cand in (
+        BACKEND_DATA_DIR / "pbp" / filename,
+        PROJECT_ROOT / "frontend" / "public" / "pbp" / filename,
+    ):
+        if cand.exists():
+            return cand
+    return None
+
+
+def load_pbp_stage_data(stage: str = DEFAULT_PBP_STAGE) -> Dict[str, Any]:
+    """按需讀取指定賽季的分季 PBP JSON，並以 LRU 快取保護記憶體（當季常駐 + 最多 1 個歷史賽季）。"""
+    global _CURRENT_SEASON_PBP_CACHE
+    target_stage = (stage or DEFAULT_PBP_STAGE).strip() or DEFAULT_PBP_STAGE
+    p = get_pbp_stage_json_path(target_stage)
+    if not p:
+        return {}
+    try:
+        mtime_ns = p.stat().st_mtime_ns
+    except OSError:
+        return {}
+
+    with _CACHE_LOCK:
+        if target_stage == DEFAULT_PBP_STAGE:
+            if (
+                _CURRENT_SEASON_PBP_CACHE is not None
+                and _CURRENT_SEASON_PBP_CACHE[0] == target_stage
+                and _CURRENT_SEASON_PBP_CACHE[1] == mtime_ns
+            ):
+                return _CURRENT_SEASON_PBP_CACHE[2]
+        else:
+            cached_entry = _HISTORICAL_PBP_LRU_CACHE.get(target_stage)
+            if cached_entry is not None and cached_entry[0] == mtime_ns:
+                _HISTORICAL_PBP_LRU_CACHE.move_to_end(target_stage)
+                return cached_entry[1]
+
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return {}
+    except Exception:
+        return {}
+
+    evicted = False
+    with _CACHE_LOCK:
+        if target_stage == DEFAULT_PBP_STAGE:
+            _CURRENT_SEASON_PBP_CACHE = (target_stage, mtime_ns, data)
+        else:
+            _HISTORICAL_PBP_LRU_CACHE[target_stage] = (mtime_ns, data)
+            _HISTORICAL_PBP_LRU_CACHE.move_to_end(target_stage)
+            while len(_HISTORICAL_PBP_LRU_CACHE) > MAX_HISTORICAL_PBP_CACHE:
+                _HISTORICAL_PBP_LRU_CACHE.popitem(last=False)
+                evicted = True
+    if evicted:
+        gc.collect()
+    return data
+
+
 def clear_all_data_caches(re_warmup: bool = False) -> None:
     """清除所有記憶體快取；先強制 gc.collect() 釋放舊物件，再視需要於背景預熱最新資料。"""
+    global _CURRENT_SEASON_PBP_CACHE
     with _CACHE_LOCK:
         _ADVANCED_PLAYERS_CACHE.clear()
         _PLAYER_CARD_CACHE.clear()
         _CLUTCH_LEADERBOARD_CACHE.clear()
+        _CURRENT_SEASON_PBP_CACHE = None
+        _HISTORICAL_PBP_LRU_CACHE.clear()
     for cb in list(_EXTERNAL_CLEAR_CALLBACKS):
         try:
             cb()

@@ -17,12 +17,15 @@ import openpyxl
 
 from app.database import DB_PATH, get_db_connection, db_session
 from app.cache import (
+    DEFAULT_PBP_STAGE,
     apply_versioned_etag,
     clear_all_data_caches,
     get_cached_advanced_players,
     get_cached_clutch_leaderboard,
     get_cached_player_card,
     get_data_version_hash,
+    get_pbp_stage_json_path,
+    load_pbp_stage_data,
     register_clear_callback,
     register_warmup_callback,
     set_cached_advanced_players,
@@ -235,24 +238,12 @@ def _find_team_excel_file(season_folder: str, team_name: str) -> Optional[Path]:
     return None
 
 
-def _get_pbp_lineup_json_path() -> Optional[Path]:
-    for cand in (
-        BACKEND_DIR / "data" / "pbp_lineup_stats.json",
-        PROJECT_ROOT / "frontend" / "public" / "pbp_lineup_stats.json",
-    ):
-        if cand.exists():
-            return cand
-    return None
+def _get_pbp_lineup_json_path(stage: str = DEFAULT_PBP_STAGE) -> Optional[Path]:
+    return get_pbp_stage_json_path(stage)
 
 
-def _load_pbp_lineup_json() -> dict:
-    p = _get_pbp_lineup_json_path()
-    if not p:
-        return {}
-    try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
+def _load_pbp_lineup_json(stage: str = DEFAULT_PBP_STAGE) -> dict:
+    return load_pbp_stage_data(stage)
 
 
 def _get_pbp_stage_block(pbp_data: dict, stage: str) -> dict:
@@ -261,15 +252,14 @@ def _get_pbp_stage_block(pbp_data: dict, stage: str) -> dict:
     stages_map = pbp_data.get("stages")
     if isinstance(stages_map, dict) and stage in stages_map and isinstance(stages_map[stage], dict):
         return stages_map[stage]
-    root_stage = (pbp_data.get("meta") or {}).get("stage") or "2026-2027 例行賽"
-    if stage == root_stage:
+    root_stage = (pbp_data.get("meta") or {}).get("stage") or DEFAULT_PBP_STAGE
+    if stage == root_stage or "games" in pbp_data or "teams" in pbp_data:
         return pbp_data
     return {}
 
 
 def _find_pbp_game(stage: str, game_id: str, game_code: str, away_team: str, home_team: str) -> Optional[dict]:
-    pbp_data = _load_pbp_lineup_json()
-    stage_block = _get_pbp_stage_block(pbp_data, stage)
+    stage_block = load_pbp_stage_data(stage)
     games_map = stage_block.get("games", {})
     if str(game_id) in games_map:
         return games_map[str(game_id)]
@@ -283,7 +273,13 @@ def _find_pbp_game(stage: str, game_id: str, game_code: str, away_team: str, hom
     return None
 
 
-def _resolve_raw_stats_schedule_id(game_id: str, home_team: str = "", away_team: str = "", schedule_id: Optional[int] = None) -> Optional[str]:
+def _resolve_raw_stats_schedule_id(
+    game_id: str,
+    home_team: str = "",
+    away_team: str = "",
+    schedule_id: Optional[int] = None,
+    stage: str = DEFAULT_PBP_STAGE,
+) -> Optional[str]:
     """精準解析該場次對應的官網 schedule_id（避免誤抓賽季年份 '2026' 或同對戰組合的早期場次）"""
     if schedule_id:
         return str(schedule_id)
@@ -296,8 +292,8 @@ def _resolve_raw_stats_schedule_id(game_id: str, home_team: str = "", away_team:
     game_code = gcode_match.group(1).upper() if gcode_match else ""
 
     if game_code:
-        # 1. 優先從 pbp_lineup_stats.json 精準比對 game_id (Gxx)
-        pbp_data = _load_pbp_lineup_json()
+        # 1. 優先從對應賽季的分季 PBP JSON 精準比對 game_id (Gxx)
+        pbp_data = load_pbp_stage_data(stage)
         for sid_key, g_entry in (pbp_data.get("games") or {}).items():
             if str(g_entry.get("game_id", "")).upper() == game_code:
                 return str(g_entry.get("schedule_id") or sid_key)
@@ -1531,7 +1527,7 @@ def _find_db_game(cur, game_id: str):
         return g
 
     # 支援直接以官網 schedule_id (例如 27554, 27555) 查詢 2026-2027 例行賽
-    pbp_g = _load_pbp_lineup_json().get("games", {}).get(str(game_id).strip())
+    pbp_g = load_pbp_stage_data(DEFAULT_PBP_STAGE).get("games", {}).get(str(game_id).strip())
     if pbp_g and pbp_g.get("game_id"):
         cur.execute(
             "SELECT * FROM games WHERE stage = ? AND id LIKE ? LIMIT 1",
@@ -2237,8 +2233,7 @@ def _aggregate_team_players_from_raw(std_team: str, stage: str, db_player_meta: 
     # 補充 PBP On/Off 進階效率 (ORtg / DRtg / NetRtg)
     pbp_rtg_map: dict[str, dict] = {}
     try:
-        pbp_data = _load_pbp_lineup_json()
-        stage_block = _get_pbp_stage_block(pbp_data, stage)
+        stage_block = load_pbp_stage_data(stage)
         on_off_list = ((stage_block.get("teams") or {}).get(std_team) or {}).get("all", {}).get("on_off_players", [])
         for op in on_off_list:
             op_name = str(op.get("player_name") or "").split(" ")[0].split("(")[0].strip()
@@ -2694,12 +2689,15 @@ register_clear_callback(clear_pbp_cache)
 
 
 def warmup_player_caches() -> None:
-    """背景預熱各賽季階段的球員進階數據與關鍵時刻快取，確保 Cloud Run 啟動後即秒回。"""
-    for stage_name in STAGE_FOLDER_MAP.keys():
-        try:
-            _fetch_advanced_players(stage_name)
-        except Exception:
-            continue
+    """背景預熱當季 (2026-2027 例行賽) 的球員進階數據與 PBP 快取；歷史賽季採按需載入。"""
+    try:
+        _fetch_advanced_players(DEFAULT_PBP_STAGE)
+    except Exception:
+        pass
+    try:
+        load_pbp_stage_data(DEFAULT_PBP_STAGE)
+    except Exception:
+        pass
 
 
 register_warmup_callback(warmup_player_caches)
@@ -2720,7 +2718,7 @@ def get_team_pbp(
         _mtime = _xl.stat().st_mtime if _xl else 0
     except OSError:
         _mtime = 0
-    _pbp_json = _get_pbp_lineup_json_path()
+    _pbp_json = get_pbp_stage_json_path(stage)
     try:
         _pbp_mtime = _pbp_json.stat().st_mtime if _pbp_json else 0
     except OSError:
@@ -2742,8 +2740,7 @@ def _build_team_pbp(team_name: str, stage: str, exclude_garbage_time: bool = Fal
     players = _fetch_team_players(team_name, stage)
     std_team = normalize_team_name(team_name)
 
-    pbp_data = _load_pbp_lineup_json()
-    stage_block = _get_pbp_stage_block(pbp_data, stage)
+    stage_block = load_pbp_stage_data(stage)
     team_entry = stage_block.get("teams", {}).get(std_team)
     if team_entry:
         mode_key = "non_garbage" if exclude_garbage_time else "all"
@@ -3433,7 +3430,7 @@ def _get_recent_finished_games(limit: Optional[int] = None) -> List[Dict[str, An
     from app.services.playbook_generator import ensure_playbook_schema
     from app.services.scouting_generator import resolve_schedule_id_for_game
 
-    pbp_data = _load_pbp_lineup_json()
+    pbp_data = load_pbp_stage_data(DEFAULT_PBP_STAGE)
     with db_session() as conn:
         ensure_playbook_schema(conn)
         cur = conn.cursor()
@@ -3468,7 +3465,8 @@ def _get_recent_finished_games(limit: Optional[int] = None) -> List[Dict[str, An
 
     out: List[Dict[str, Any]] = []
     for r in rows:
-        sid = resolve_schedule_id_for_game(r, pbp_data)
+        pbp_for_row = pbp_data if (not r.get("stage") or r.get("stage") == DEFAULT_PBP_STAGE) else None
+        sid = resolve_schedule_id_for_game(r, pbp_for_row)
         gid_match = re.search(r"(G\d+)", str(r.get("id", "")), re.IGNORECASE)
         game_code = gid_match.group(1).upper() if gid_match else str(r.get("id", ""))
         pb_cnt = playbook_counts.get(str(r["id"]), 0)
@@ -3737,6 +3735,7 @@ def admin_pipeline_update_stats(
 
 
 def _clear_staging_dir() -> None:
+    import shutil
     staging_dir = BACKEND_DIR / "data" / "staging"
     if not staging_dir.exists():
         return
@@ -3744,6 +3743,8 @@ def _clear_staging_dir() -> None:
         try:
             if item.is_file():
                 item.unlink()
+            elif item.is_dir():
+                shutil.rmtree(item, ignore_errors=True)
         except Exception:
             pass
 
@@ -4042,12 +4043,13 @@ def admin_sync_game_youtube(
     )
     from app.services.scouting_generator import resolve_game_record, resolve_schedule_id_for_game
 
-    pbp_data = _load_pbp_lineup_json()
     with db_session() as conn:
         ensure_playbook_schema(conn)
         game_row = resolve_game_record(conn, game_id)
         if not game_row:
             raise HTTPException(status_code=404, detail=f"找不到場次 {game_id}")
+
+        pbp_data = load_pbp_stage_data(game_row.get("stage") or DEFAULT_PBP_STAGE)
 
         real_id = game_row["id"]
         clean_url = req.youtube_url.strip() if isinstance(req.youtube_url, str) and req.youtube_url.strip() else None

@@ -10,8 +10,8 @@ TPBL 真實逐球文字直播 (Broadcasts PBP) 陣容與 On/Off 精算引擎
   2. 全季各隊累積 On/Off 總榜、最佳五人陣容 (>= 10 分鐘)、雙洋將組合
 
 輸出至：
-  - backend/data/pbp_lineup_stats.json
-  - frontend/public/pbp_lineup_stats.json
+  - backend/data/pbp/{season_key}.json 與 pbp_manifest.json
+  - frontend/public/pbp/{season_key}.json 與 pbp_manifest.json
 """
 
 import argparse
@@ -29,8 +29,8 @@ RAW_DIR = CURRENT_DIR / "data" / "raw_game_stats"
 DB_PATH = Path(os.environ["TPBL_DB_PATH"]) if os.environ.get("TPBL_DB_PATH") else (CURRENT_DIR / "data" / "tpbl_stats.db")
 
 STAGING_OUT_DIR = Path(os.environ["TPBL_STAGING_OUT_DIR"]) if os.environ.get("TPBL_STAGING_OUT_DIR") else None
-OUT_BACKEND = (STAGING_OUT_DIR / "pbp_lineup_stats.json") if STAGING_OUT_DIR else (CURRENT_DIR / "data" / "pbp_lineup_stats.json")
-OUT_FRONTEND = None if STAGING_OUT_DIR else (PROJECT_ROOT / "frontend" / "public" / "pbp_lineup_stats.json")
+OUT_BACKEND_DIR = (STAGING_OUT_DIR / "pbp") if STAGING_OUT_DIR else (CURRENT_DIR / "data" / "pbp")
+OUT_FRONTEND_DIR = None if STAGING_OUT_DIR else (PROJECT_ROOT / "frontend" / "public" / "pbp")
 
 STAGE_MAPPING = {
     "season2024": "2024-2025 例行賽",
@@ -746,18 +746,25 @@ def calculate_season(season_folder: str, bcast_files: List[Path], verbose_verify
     }
 
 
-def _load_existing_payload() -> dict:
-    for cand in (OUT_BACKEND, OUT_FRONTEND):
-        if cand is not None and cand.exists():
+def _load_existing_manifest() -> dict:
+    candidates = [OUT_BACKEND_DIR / "pbp_manifest.json"]
+    if OUT_FRONTEND_DIR is not None:
+        candidates.append(OUT_FRONTEND_DIR / "pbp_manifest.json")
+    if STAGING_OUT_DIR is not None:
+        candidates.append(CURRENT_DIR / "data" / "pbp" / "pbp_manifest.json")
+    for cand in candidates:
+        if cand.exists():
             try:
-                return json.loads(cand.read_text(encoding="utf-8"))
+                data = json.loads(cand.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    return data
             except Exception:
                 pass
-    return {}
+    return {"default_stage": DEFAULT_STAGE, "stages": {}}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="TPBL 真實逐球文字直播陣容與 On/Off 精算引擎 (支援多賽季)")
+    parser = argparse.ArgumentParser(description="TPBL 真實逐球文字直播陣容與 On/Off 精算引擎 (支援多賽季分檔)")
     parser.add_argument("--season", type=str, default=None, help="指定賽季資料夾 (例如: season2024)")
     parser.add_argument("--all-seasons", action="store_true", help="遍歷所有具備 schedule.json 的賽季資料夾")
     args = parser.parse_args()
@@ -778,38 +785,47 @@ def main():
     else:
         target_seasons = ["season2026"]
 
-    existing = _load_existing_payload()
-    stages_dict = dict(existing.get("stages") or {})
-    if not stages_dict and existing.get("teams") is not None:
-        ex_stage = (existing.get("meta") or {}).get("stage") or DEFAULT_STAGE
-        stages_dict[ex_stage] = {
-            "meta": existing.get("meta", {}),
-            "games": existing.get("games", {}),
-            "teams": existing.get("teams", {}),
-        }
+    manifest = _load_existing_manifest()
+    manifest_stages = dict(manifest.get("stages") or {})
 
+    OUT_BACKEND_DIR.mkdir(parents=True, exist_ok=True)
+    if OUT_FRONTEND_DIR is not None:
+        OUT_FRONTEND_DIR.mkdir(parents=True, exist_ok=True)
+
+    updated_count = 0
     for sf in target_seasons:
         stage = STAGE_MAPPING.get(sf, sf)
         res = calculate_season(sf, bcast_files, verbose_verify=(sf == "season2026"))
-        if res is not None:
-            stages_dict[stage] = res
+        if res is None:
+            continue
 
-    root_data = stages_dict.get(DEFAULT_STAGE) or (
-        next(iter(stages_dict.values())) if stages_dict else {"meta": {}, "games": {}, "teams": {}}
-    )
-    payload = {
-        "meta": root_data.get("meta", {}),
-        "games": root_data.get("games", {}),
-        "teams": root_data.get("teams", {}),
-        "stages": stages_dict,
-    }
+        filename = f"{sf}.json"
+        raw_text = json.dumps(res, ensure_ascii=False, indent=2)
+        b_out = OUT_BACKEND_DIR / filename
+        b_out.write_text(raw_text, encoding="utf-8")
+        if OUT_FRONTEND_DIR is not None:
+            f_out = OUT_FRONTEND_DIR / filename
+            f_out.write_text(raw_text, encoding="utf-8")
 
-    OUT_BACKEND.parent.mkdir(parents=True, exist_ok=True)
-    OUT_BACKEND.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    if OUT_FRONTEND is not None:
-        OUT_FRONTEND.parent.mkdir(parents=True, exist_ok=True)
-        OUT_FRONTEND.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"🚀 已輸出多賽季 pbp_lineup_stats.json（涵蓋 {len(stages_dict)} 個賽季階段）至：{OUT_BACKEND}")
+        games_count = len(res.get("games") or {})
+        manifest_stages[stage] = {
+            "season_key": sf,
+            "file": filename,
+            "games_count": games_count,
+        }
+        updated_count += 1
+        print(f"📦 已寫入分季 PBP：{b_out} ({games_count} 場, {b_out.stat().st_size / (1024 * 1024):.2f} MB)")
+
+    if updated_count > 0 or not (OUT_BACKEND_DIR / "pbp_manifest.json").exists():
+        manifest_payload = {
+            "default_stage": DEFAULT_STAGE,
+            "stages": manifest_stages,
+        }
+        manifest_text = json.dumps(manifest_payload, ensure_ascii=False, indent=2)
+        (OUT_BACKEND_DIR / "pbp_manifest.json").write_text(manifest_text, encoding="utf-8")
+        if OUT_FRONTEND_DIR is not None:
+            (OUT_FRONTEND_DIR / "pbp_manifest.json").write_text(manifest_text, encoding="utf-8")
+        print(f"🚀 已更新 pbp_manifest.json（本次更新 {updated_count} 個賽季，總計登錄 {len(manifest_stages)} 個賽季）")
 
 
 if __name__ == "__main__":

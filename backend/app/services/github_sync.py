@@ -37,6 +37,7 @@ DATA_FIXED_PATHS = (
 DATA_GLOB_PATTERNS = (
     "*.json",
     "*/schedule.json",
+    "pbp/*.json",
     "raw_game_stats/*.json",
     "ai_tactical_boards/*.json",
     "weekly_previews/*.json",
@@ -44,6 +45,7 @@ DATA_GLOB_PATTERNS = (
 
 FRONTEND_GLOB_PATTERNS = (
     "*.json",
+    "pbp/*.json",
     "weekly_previews/*.json",
 )
 
@@ -99,11 +101,12 @@ def _collect_candidate_files(
             for matched in sorted(frontend_public_dir.glob(pattern)):
                 _add("frontend/public", frontend_public_dir, matched)
     else:
-        # Cloud Run 容器內不含 frontend/public 目錄，仍將 weekly_previews/*.json 鏡像同步至 GitHub 的 frontend/public/weekly_previews/
-        weekly_dir = data_dir / "weekly_previews"
-        if weekly_dir.is_dir():
-            for matched in sorted(weekly_dir.glob("*.json")):
-                _add("frontend/public/weekly_previews", weekly_dir, matched)
+        # Cloud Run 容器內不含 frontend/public 目錄，仍將 weekly_previews/*.json 與 pbp/*.json 鏡像同步至 GitHub 的 frontend/public/
+        for sub_name in ("weekly_previews", "pbp"):
+            sub_dir = data_dir / sub_name
+            if sub_dir.is_dir():
+                for matched in sorted(sub_dir.glob("*.json")):
+                    _add(f"frontend/public/{sub_name}", sub_dir, matched)
 
     return candidates
 

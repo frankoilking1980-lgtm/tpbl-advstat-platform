@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.cache import DEFAULT_PBP_STAGE, get_pbp_stage_json_path, load_pbp_stage_data
 from app.database import BACKEND_DIR, DATA_DIR, get_db_connection
 
 PROJECT_ROOT = BACKEND_DIR.parent
@@ -1739,14 +1740,8 @@ def _raw_game_stats_dir() -> Path:
     return DATA_DIR / "raw_game_stats"
 
 
-def _pbp_lineup_json_path() -> Optional[Path]:
-    for cand in (
-        DATA_DIR / "pbp_lineup_stats.json",
-        PROJECT_ROOT / "frontend" / "public" / "pbp_lineup_stats.json",
-    ):
-        if cand.exists():
-            return cand
-    return None
+def _pbp_lineup_json_path(stage: str = DEFAULT_PBP_STAGE) -> Optional[Path]:
+    return get_pbp_stage_json_path(stage)
 
 
 def _upcoming_schedule_json_path() -> Optional[Path]:
@@ -1775,14 +1770,7 @@ def resolve_schedule_id_for_game(
     game_code = m.group(1).upper() if m else ""
 
     if pbp_data is None:
-        pbp_path = _pbp_lineup_json_path()
-        if pbp_path:
-            try:
-                pbp_data = json.loads(pbp_path.read_text(encoding="utf-8"))
-            except Exception:
-                pbp_data = {}
-        else:
-            pbp_data = {}
+        pbp_data = load_pbp_stage_data(game_row.get("stage") or DEFAULT_PBP_STAGE)
 
     for sid_key, g_entry in (pbp_data.get("games") or {}).items():
         if game_code and str(g_entry.get("game_id", "")).upper() == game_code:
@@ -1821,17 +1809,12 @@ def resolve_game_record(conn: sqlite3.Connection, game_id: Union[int, str]) -> O
         if row:
             return dict(row)
 
-        # 從 pbp_lineup_stats.json 或 upcoming_schedule.json 反查 Gxx 代號
-        pbp_path = _pbp_lineup_json_path()
+        # 從分季 PBP JSON 或 upcoming_schedule.json 反查 Gxx 代號
         found_code = None
-        if pbp_path:
-            try:
-                pbp_data = json.loads(pbp_path.read_text(encoding="utf-8"))
-                entry = (pbp_data.get("games") or {}).get(target_str)
-                if entry and entry.get("game_id"):
-                    found_code = str(entry["game_id"]).upper()
-            except Exception:
-                pass
+        pbp_data = load_pbp_stage_data(DEFAULT_PBP_STAGE)
+        entry = (pbp_data.get("games") or {}).get(target_str)
+        if entry and entry.get("game_id"):
+            found_code = str(entry["game_id"]).upper()
         if not found_code:
             sched_path = _upcoming_schedule_json_path()
             if sched_path:
@@ -1957,15 +1940,14 @@ def _load_and_validate_post_game_inputs(game_id: Union[int, str]) -> Dict[str, A
         if not home_players:
             missing.append(f"資料庫 player_stats 缺少主隊「{home_team}」({stage}) 球員名單與數據")
 
-    pbp_path = _pbp_lineup_json_path()
+    pbp_path = _pbp_lineup_json_path(stage)
     pbp_data: Dict[str, Any] = {}
     if not pbp_path:
-        missing.append("缺少 pbp_lineup_stats.json，無法進行真實 PBP 對位與 On/Off 分析")
+        missing.append(f"缺少 {stage} 的分季 PBP JSON，無法進行真實 PBP 對位與 On/Off 分析")
     else:
-        try:
-            pbp_data = json.loads(pbp_path.read_text(encoding="utf-8"))
-        except Exception as e:
-            missing.append(f"pbp_lineup_stats.json 解析失敗：{e}")
+        pbp_data = load_pbp_stage_data(stage)
+        if not pbp_data:
+            missing.append(f"{pbp_path.name} 解析失敗或內容為空")
 
     schedule_id = resolve_schedule_id_for_game(game_row, pbp_data)
     if not schedule_id:
@@ -1999,7 +1981,7 @@ def _load_and_validate_post_game_inputs(game_id: Union[int, str]) -> Dict[str, A
     pbp_game_entry = (pbp_data.get("games") or {}).get(str(schedule_id))
     if pbp_path and not pbp_game_entry:
         missing.append(
-            f"pbp_lineup_stats.json 中尚未包含 schedule_id={schedule_id} ({game_code}) 的精算資料，請先執行硬數據同步重算"
+            f"{pbp_path.name} 中尚未包含 schedule_id={schedule_id} ({game_code}) 的精算資料，請先執行硬數據同步重算"
         )
 
     if missing:

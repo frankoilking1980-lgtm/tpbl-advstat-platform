@@ -282,8 +282,23 @@ const normalizeStageParam = (raw: string | null): string | null => {
   return STAGES.includes(normalized) ? normalized : null;
 };
 
+const STAGE_TO_PBP_KEY: Record<string, string> = {
+  '2026-2027 例行賽': 'season2026',
+  '2026-2027 熱身賽': 'preseason2026',
+  '2025-2026 冠軍賽': 'final20252026',
+  '2025-2026 季後賽': 'playoff2025',
+  '2025-2026 季後挑戰賽': 'playin2025',
+  '2025-2026 例行賽': 'season2025',
+  '2024-2025 例行賽': 'season2024',
+};
+
+const getPbpStageUrl = (stage: string, cacheBuster: number): string | null => {
+  const key = STAGE_TO_PBP_KEY[stage];
+  return key ? `/pbp/${key}.json?v=${cacheBuster}` : null;
+};
+
 const staticJsonFetcher = async (url: string) => {
-  const res = await fetch(url);
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) throw new Error(`載入失敗: ${res.status}`);
   return res.json();
 };
@@ -524,8 +539,13 @@ function PlayerCardsContent() {
   const swrStaticOptions = { revalidateOnFocus: false, dedupingInterval: 60000 };
   const swrApiOptions = { revalidateOnFocus: false, dedupingInterval: 30000 };
 
+  const pbpCacheBuster = useMemo(() => Date.now(), []);
+  const pbpUrlA = getPbpStageUrl(stageA, pbpCacheBuster);
+  const pbpUrlB = stageB !== stageA ? getPbpStageUrl(stageB, pbpCacheBuster) : null;
+
   const { data: prData } = useSWR<PRStatsResponse>('/player_pr_stats.json', staticJsonFetcher, swrStaticOptions);
-  const { data: pbpLineupData } = useSWR<any>('/pbp_lineup_stats.json', staticJsonFetcher, swrStaticOptions);
+  const { data: pbpLineupDataA } = useSWR<any>(pbpUrlA, staticJsonFetcher, swrStaticOptions);
+  const { data: pbpLineupDataB } = useSWR<any>(pbpUrlB, staticJsonFetcher, swrStaticOptions);
   const { data: situationsRaw, isLoading: situationsLoading } = useSWR<SituationsResponse>(
     '/player_situations_stats.json',
     staticJsonFetcher,
@@ -2439,7 +2459,7 @@ function PlayerCardsContent() {
       </section>
 
       {infoA && (() => {
-        const pbpBlockA = resolveStageBlock(pbpLineupData, stageA);
+        const pbpBlockA = resolveStageBlock(pbpLineupDataA, stageA);
         let singleOnOffDiff: number | null = null;
         if (pbpBlockA?.teams) {
           const teamEntry = pbpBlockA.teams[infoA.team_name]?.all?.on_off_players;
@@ -2501,7 +2521,8 @@ function PlayerCardsContent() {
 
       {playerB && infoA && infoB && (() => {
         const getOnOffDiff = (name: string, team: string, stage: string): number | null => {
-          const pbpBlock = resolveStageBlock(pbpLineupData, stage);
+          const rawPbp = stage === stageA ? pbpLineupDataA : (pbpLineupDataB ?? pbpLineupDataA);
+          const pbpBlock = resolveStageBlock(rawPbp, stage);
           if (!pbpBlock?.teams) return null;
           const teamEntry = pbpBlock.teams[team]?.all?.on_off_players;
           if (!Array.isArray(teamEntry)) return null;
