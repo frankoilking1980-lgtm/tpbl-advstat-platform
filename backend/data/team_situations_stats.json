@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-2027 例行賽",
     "stage": "2026-2027 例行賽",
-    "total_games": 23
+    "total_games": 24
   },
   "teams": [
     {
@@ -72,72 +72,6 @@
       }
     },
     {
-      "team_name": "新北中信特攻",
-      "games_played": 6,
-      "ppg": 100.2,
-      "starter": {
-        "ppg": 68.2,
-        "share_pct": 68.1
-      },
-      "bench": {
-        "ppg": 32.0,
-        "share_pct": 31.9
-      },
-      "local": {
-        "ppg": 50.0,
-        "share_pct": 49.9
-      },
-      "import": {
-        "ppg": 50.2,
-        "share_pct": 50.1
-      },
-      "shot_distribution": {
-        "two_pt_fga_pg": 46.7,
-        "two_pt_share_pct": 58.2,
-        "three_pt_fga_pg": 33.5,
-        "three_pt_share_pct": 41.8
-      },
-      "situations": {
-        "paint_ppg": 44.0,
-        "paint_share_pct": 43.9,
-        "fast_break_ppg": 11.8,
-        "fast_break_share_pct": 11.8
-      }
-    },
-    {
-      "team_name": "新竹御嵿攻城獅",
-      "games_played": 5,
-      "ppg": 99.6,
-      "starter": {
-        "ppg": 64.0,
-        "share_pct": 64.3
-      },
-      "bench": {
-        "ppg": 35.6,
-        "share_pct": 35.7
-      },
-      "local": {
-        "ppg": 50.0,
-        "share_pct": 50.2
-      },
-      "import": {
-        "ppg": 49.6,
-        "share_pct": 49.8
-      },
-      "shot_distribution": {
-        "two_pt_fga_pg": 58.4,
-        "two_pt_share_pct": 67.0,
-        "three_pt_fga_pg": 28.8,
-        "three_pt_share_pct": 33.0
-      },
-      "situations": {
-        "paint_ppg": 49.6,
-        "paint_share_pct": 49.8,
-        "fast_break_ppg": 9.6,
-        "fast_break_share_pct": 9.6
-      }
-    },
-    {
       "team_name": "福爾摩沙夢想家",
       "games_played": 8,
       "ppg": 99.2,
@@ -204,6 +138,72 @@
       }
     },
     {
+      "team_name": "新竹御嵿攻城獅",
+      "games_played": 6,
+      "ppg": 97.5,
+      "starter": {
+        "ppg": 60.8,
+        "share_pct": 62.4
+      },
+      "bench": {
+        "ppg": 36.7,
+        "share_pct": 37.6
+      },
+      "local": {
+        "ppg": 49.7,
+        "share_pct": 50.9
+      },
+      "import": {
+        "ppg": 47.8,
+        "share_pct": 49.1
+      },
+      "shot_distribution": {
+        "two_pt_fga_pg": 55.2,
+        "two_pt_share_pct": 65.3,
+        "three_pt_fga_pg": 29.3,
+        "three_pt_share_pct": 34.7
+      },
+      "situations": {
+        "paint_ppg": 48.3,
+        "paint_share_pct": 49.6,
+        "fast_break_ppg": 10.0,
+        "fast_break_share_pct": 10.3
+      }
+    },
+    {
+      "team_name": "新北中信特攻",
+      "games_played": 7,
+      "ppg": 97.0,
+      "starter": {
+        "ppg": 65.7,
+        "share_pct": 67.7
+      },
+      "bench": {
+        "ppg": 31.3,
+        "share_pct": 32.3
+      },
+      "local": {
+        "ppg": 47.3,
+        "share_pct": 48.7
+      },
+      "import": {
+        "ppg": 49.7,
+        "share_pct": 51.3
+      },
+      "shot_distribution": {
+        "two_pt_fga_pg": 46.7,
+        "two_pt_share_pct": 57.8,
+        "three_pt_fga_pg": 34.1,
+        "three_pt_share_pct": 42.2
+      },
+      "situations": {
+        "paint_ppg": 44.6,
+        "paint_share_pct": 45.9,
+        "fast_break_ppg": 13.3,
+        "fast_break_share_pct": 13.7
+      }
+    },
+    {
       "team_name": "桃園台啤永豐雲豹",
       "games_played": 6,
       "ppg": 97.0,
@@ -242,7 +242,7 @@
       "meta": {
         "season": "2026-2027 例行賽",
         "stage": "2026-2027 例行賽",
-        "total_games": 23
+        "total_games": 24
       },
       "teams": [
         {
@@ -312,72 +312,6 @@
           }
         },
         {
-          "team_name": "新北中信特攻",
-          "games_played": 6,
-          "ppg": 100.2,
-          "starter": {
-            "ppg": 68.2,
-            "share_pct": 68.1
-          },
-          "bench": {
-            "ppg": 32.0,
-            "share_pct": 31.9
-          },
-          "local": {
-            "ppg": 50.0,
-            "share_pct": 49.9
-          },
-          "import": {
-            "ppg": 50.2,
-            "share_pct": 50.1
-          },
-          "shot_distribution": {
-            "two_pt_fga_pg": 46.7,
-            "two_pt_share_pct": 58.2,
-            "three_pt_fga_pg": 33.5,
-            "three_pt_share_pct": 41.8
-          },
-          "situations": {
-            "paint_ppg": 44.0,
-            "paint_share_pct": 43.9,
-            "fast_break_ppg": 11.8,
-            "fast_break_share_pct": 11.8
-          }
-        },
-        {
-          "team_name": "新竹御嵿攻城獅",
-          "games_played": 5,
-          "ppg": 99.6,
-          "starter": {
-            "ppg": 64.0,
-            "share_pct": 64.3
-          },
-          "bench": {
-            "ppg": 35.6,
-            "share_pct": 35.7
-          },
-          "local": {
-            "ppg": 50.0,
-            "share_pct": 50.2
-          },
-          "import": {
-            "ppg": 49.6,
-            "share_pct": 49.8
-          },
-          "shot_distribution": {
-            "two_pt_fga_pg": 58.4,
-            "two_pt_share_pct": 67.0,
-            "three_pt_fga_pg": 28.8,
-            "three_pt_share_pct": 33.0
-          },
-          "situations": {
-            "paint_ppg": 49.6,
-            "paint_share_pct": 49.8,
-            "fast_break_ppg": 9.6,
-            "fast_break_share_pct": 9.6
-          }
-        },
-        {
           "team_name": "福爾摩沙夢想家",
           "games_played": 8,
           "ppg": 99.2,
@@ -441,6 +375,72 @@
             "paint_share_pct": 41.0,
             "fast_break_ppg": 12.3,
             "fast_break_share_pct": 12.5
+          }
+        },
+        {
+          "team_name": "新竹御嵿攻城獅",
+          "games_played": 6,
+          "ppg": 97.5,
+          "starter": {
+            "ppg": 60.8,
+            "share_pct": 62.4
+          },
+          "bench": {
+            "ppg": 36.7,
+            "share_pct": 37.6
+          },
+          "local": {
+            "ppg": 49.7,
+            "share_pct": 50.9
+          },
+          "import": {
+            "ppg": 47.8,
+            "share_pct": 49.1
+          },
+          "shot_distribution": {
+            "two_pt_fga_pg": 55.2,
+            "two_pt_share_pct": 65.3,
+            "three_pt_fga_pg": 29.3,
+            "three_pt_share_pct": 34.7
+          },
+          "situations": {
+            "paint_ppg": 48.3,
+            "paint_share_pct": 49.6,
+            "fast_break_ppg": 10.0,
+            "fast_break_share_pct": 10.3
+          }
+        },
+        {
+          "team_name": "新北中信特攻",
+          "games_played": 7,
+          "ppg": 97.0,
+          "starter": {
+            "ppg": 65.7,
+            "share_pct": 67.7
+          },
+          "bench": {
+            "ppg": 31.3,
+            "share_pct": 32.3
+          },
+          "local": {
+            "ppg": 47.3,
+            "share_pct": 48.7
+          },
+          "import": {
+            "ppg": 49.7,
+            "share_pct": 51.3
+          },
+          "shot_distribution": {
+            "two_pt_fga_pg": 46.7,
+            "two_pt_share_pct": 57.8,
+            "three_pt_fga_pg": 34.1,
+            "three_pt_share_pct": 42.2
+          },
+          "situations": {
+            "paint_ppg": 44.6,
+            "paint_share_pct": 45.9,
+            "fast_break_ppg": 13.3,
+            "fast_break_share_pct": 13.7
           }
         },
         {

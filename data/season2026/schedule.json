@@ -260,5 +260,17 @@
     "home_score": 109,
     "sheet_name": "2026.12.06 G25 福爾摩沙夢想家 vs 高雄全家海神",
     "status": "FINAL"
+  },
+  {
+    "game_id": "G26",
+    "schedule_id": 27567,
+    "date": "2026.12.06",
+    "time": "00:00",
+    "away_team": "新北中信特攻",
+    "away_score": 78,
+    "home_team": "新竹御嵿攻城獅",
+    "home_score": 87,
+    "sheet_name": "2026.12.06 G26 新北中信特攻 vs 新竹御嵿攻城獅",
+    "status": "FINAL"
   }
 ]
