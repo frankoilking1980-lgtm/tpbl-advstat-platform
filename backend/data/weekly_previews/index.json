@@ -1,1 +1,70 @@
-[]
+[
+  {
+    "slug": "2026-12-13-dreamers-vs-mars",
+    "game_date": "2026-12-13",
+    "game_label": "G30 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "福爾摩沙夢想家",
+    "away_team": "臺北台新戰神",
+    "headline": "數據假象大對決！失誤隱憂的快打夢想家，能否抵擋高淨效率戰神的萬箭齊發？",
+    "subheadline": "戰績同處後段班卻藏驚人反差：戰神 NetRtg -0.1 遠勝夢想家 -7.3，客場外線與二波籃板將正面撞擊主場快節奏",
+    "home_win_prob": 45.5,
+    "away_win_prob": 54.5,
+    "style_matchup_tags": [
+      "⚖️ 攻防節奏拉鋸"
+    ],
+    "generated_at": "2026-12-07T21:17:12",
+    "model_used": "gemini-4-hydrogen"
+  },
+  {
+    "slug": "2026-12-13-dea-vs-aquas",
+    "game_date": "2026-12-13",
+    "game_label": "G29 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "新北中信特攻",
+    "away_team": "高雄全家海神",
+    "headline": "矛與盾的節奏拉鋸戰！海神雙洋將火力網強襲新莊，中信特攻靠外線對位能守住主場嗎？",
+    "subheadline": "6勝2敗的高雄全家海神帶著聯盟頂尖進攻火力踢館，面對近期進攻當機卻擁有對位外線優勢的新北中信特攻，誰能主導比賽節奏將成勝負分水嶺。",
+    "home_win_prob": 43.5,
+    "away_win_prob": 56.5,
+    "style_matchup_tags": [
+      "🔥 外線火力克制"
+    ],
+    "generated_at": "2026-12-07T21:14:17",
+    "model_used": "gemini-4-hydrogen"
+  },
+  {
+    "slug": "2026-12-12-dreamers-vs-kings",
+    "game_date": "2026-12-12",
+    "game_label": "G28 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "福爾摩沙夢想家",
+    "away_team": "新北國王",
+    "headline": "矛與盾的節奏拉鋸！林書緯領軍傷兵隱憂國王，踢館主場失守危機的夢想家",
+    "subheadline": "Dreamers 97.3 高速失血遇上 Kings 98.4 鐵血防線，四大主力帶傷出賽成 G28 最大變數",
+    "home_win_prob": 36.9,
+    "away_win_prob": 63.1,
+    "style_matchup_tags": [
+      "🔥 外線火力克制"
+    ],
+    "generated_at": "2026-12-07T21:12:11",
+    "model_used": "gemini-4-hydrogen"
+  },
+  {
+    "slug": "2026-12-12-dea-vs-leopards",
+    "game_date": "2026-12-12",
+    "game_label": "G27 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "新北中信特攻",
+    "away_team": "桃園台啤永豐雲豹",
+    "headline": "防守體系對決火力假象：新北中信特攻主場鎖定桃園台啤永豐雲豹軟肋",
+    "subheadline": "淨效率值 +1.8 與 -9.7 的真實鴻溝，雲豹失血防線恐成阿巴西與法拉帝的提款機",
+    "home_win_prob": 63.2,
+    "away_win_prob": 36.8,
+    "style_matchup_tags": [
+      "💪 禁區二次進攻優勢"
+    ],
+    "generated_at": "2026-12-07T21:08:47",
+    "model_used": "gemini-4-hydrogen"
+  }
+]
