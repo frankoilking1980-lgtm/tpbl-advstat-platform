@@ -272,5 +272,29 @@
     "home_score": 87,
     "sheet_name": "2026.12.06 G26 新北中信特攻 vs 新竹御嵿攻城獅",
     "status": "FINAL"
+  },
+  {
+    "game_id": "G27",
+    "schedule_id": 27568,
+    "date": "2026.12.12",
+    "time": "00:00",
+    "away_team": "桃園台啤永豐雲豹",
+    "away_score": 105,
+    "home_team": "新北中信特攻",
+    "home_score": 112,
+    "sheet_name": "2026.12.12 G27 桃園台啤永豐雲豹 vs 新北中信特攻",
+    "status": "FINAL"
+  },
+  {
+    "game_id": "G28",
+    "schedule_id": 27569,
+    "date": "2026.12.12",
+    "time": "00:00",
+    "away_team": "新北國王",
+    "away_score": 111,
+    "home_team": "福爾摩沙夢想家",
+    "home_score": 103,
+    "sheet_name": "2026.12.12 G28 新北國王 vs 福爾摩沙夢想家",
+    "status": "FINAL"
   }
 ]
