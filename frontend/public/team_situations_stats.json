@@ -2,73 +2,40 @@
   "meta": {
     "season": "2026-2027 例行賽",
     "stage": "2026-2027 例行賽",
-    "total_games": 26
+    "total_games": 28
   },
   "teams": [
     {
       "team_name": "高雄全家海神",
-      "games_played": 8,
-      "ppg": 117.9,
+      "games_played": 9,
+      "ppg": 116.8,
       "starter": {
-        "ppg": 75.2,
-        "share_pct": 63.8
+        "ppg": 74.1,
+        "share_pct": 63.5
       },
       "bench": {
-        "ppg": 42.6,
-        "share_pct": 36.2
+        "ppg": 42.7,
+        "share_pct": 36.5
       },
       "local": {
-        "ppg": 51.9,
-        "share_pct": 44.0
+        "ppg": 50.6,
+        "share_pct": 43.3
       },
       "import": {
-        "ppg": 66.0,
-        "share_pct": 56.0
+        "ppg": 66.2,
+        "share_pct": 56.7
       },
       "shot_distribution": {
-        "two_pt_fga_pg": 44.4,
-        "two_pt_share_pct": 50.4,
-        "three_pt_fga_pg": 43.6,
-        "three_pt_share_pct": 49.6
+        "two_pt_fga_pg": 43.9,
+        "two_pt_share_pct": 50.5,
+        "three_pt_fga_pg": 43.0,
+        "three_pt_share_pct": 49.5
       },
       "situations": {
-        "paint_ppg": 44.0,
-        "paint_share_pct": 37.3,
-        "fast_break_ppg": 18.2,
-        "fast_break_share_pct": 15.5
-      }
-    },
-    {
-      "team_name": "臺北台新戰神",
-      "games_played": 6,
-      "ppg": 100.7,
-      "starter": {
-        "ppg": 68.7,
-        "share_pct": 68.2
-      },
-      "bench": {
-        "ppg": 32.0,
-        "share_pct": 31.8
-      },
-      "local": {
-        "ppg": 52.0,
-        "share_pct": 51.7
-      },
-      "import": {
-        "ppg": 48.7,
-        "share_pct": 48.3
-      },
-      "shot_distribution": {
-        "two_pt_fga_pg": 41.3,
-        "two_pt_share_pct": 50.7,
-        "three_pt_fga_pg": 40.2,
-        "three_pt_share_pct": 49.3
-      },
-      "situations": {
-        "paint_ppg": 38.0,
-        "paint_share_pct": 37.7,
-        "fast_break_ppg": 5.5,
-        "fast_break_share_pct": 5.5
+        "paint_ppg": 44.7,
+        "paint_share_pct": 38.2,
+        "fast_break_ppg": 18.0,
+        "fast_break_share_pct": 15.4
       }
     },
     {
@@ -105,69 +72,102 @@
       }
     },
     {
-      "team_name": "福爾摩沙夢想家",
+      "team_name": "新北中信特攻",
       "games_played": 9,
-      "ppg": 99.7,
+      "ppg": 99.3,
       "starter": {
-        "ppg": 61.2,
-        "share_pct": 61.4
+        "ppg": 68.7,
+        "share_pct": 69.1
       },
       "bench": {
-        "ppg": 38.4,
-        "share_pct": 38.6
+        "ppg": 30.7,
+        "share_pct": 30.9
       },
       "local": {
-        "ppg": 70.6,
-        "share_pct": 70.8
+        "ppg": 48.2,
+        "share_pct": 48.5
       },
       "import": {
-        "ppg": 29.1,
-        "share_pct": 29.2
+        "ppg": 51.1,
+        "share_pct": 51.5
       },
       "shot_distribution": {
-        "two_pt_fga_pg": 49.8,
-        "two_pt_share_pct": 60.6,
-        "three_pt_fga_pg": 32.3,
-        "three_pt_share_pct": 39.4
+        "two_pt_fga_pg": 48.1,
+        "two_pt_share_pct": 59.6,
+        "three_pt_fga_pg": 32.7,
+        "three_pt_share_pct": 40.4
       },
       "situations": {
-        "paint_ppg": 42.4,
-        "paint_share_pct": 42.6,
-        "fast_break_ppg": 10.3,
-        "fast_break_share_pct": 10.4
+        "paint_ppg": 45.8,
+        "paint_share_pct": 46.1,
+        "fast_break_ppg": 13.4,
+        "fast_break_share_pct": 13.5
       }
     },
     {
-      "team_name": "新北中信特攻",
-      "games_played": 8,
-      "ppg": 98.9,
+      "team_name": "臺北台新戰神",
+      "games_played": 7,
+      "ppg": 99.0,
       "starter": {
-        "ppg": 69.5,
-        "share_pct": 70.3
+        "ppg": 68.0,
+        "share_pct": 68.7
       },
       "bench": {
-        "ppg": 29.4,
-        "share_pct": 29.7
+        "ppg": 31.0,
+        "share_pct": 31.3
       },
       "local": {
-        "ppg": 49.0,
-        "share_pct": 49.6
+        "ppg": 51.1,
+        "share_pct": 51.7
       },
       "import": {
-        "ppg": 49.9,
-        "share_pct": 50.4
+        "ppg": 47.9,
+        "share_pct": 48.3
       },
       "shot_distribution": {
-        "two_pt_fga_pg": 47.0,
-        "two_pt_share_pct": 58.6,
-        "three_pt_fga_pg": 33.2,
-        "three_pt_share_pct": 41.4
+        "two_pt_fga_pg": 40.1,
+        "two_pt_share_pct": 49.9,
+        "three_pt_fga_pg": 40.3,
+        "three_pt_share_pct": 50.1
       },
       "situations": {
-        "paint_ppg": 45.5,
-        "paint_share_pct": 46.0,
-        "fast_break_ppg": 13.8,
-        "fast_break_share_pct": 13.9
+        "paint_ppg": 37.4,
+        "paint_share_pct": 37.8,
+        "fast_break_ppg": 5.3,
+        "fast_break_share_pct": 5.3
+      }
+    },
+    {
+      "team_name": "福爾摩沙夢想家",
+      "games_played": 10,
+      "ppg": 98.5,
+      "starter": {
+        "ppg": 61.1,
+        "share_pct": 62.0
+      },
+      "bench": {
+        "ppg": 37.4,
+        "share_pct": 38.0
+      },
+      "local": {
+        "ppg": 69.3,
+        "share_pct": 70.4
+      },
+      "import": {
+        "ppg": 29.2,
+        "share_pct": 29.6
+      },
+      "shot_distribution": {
+        "two_pt_fga_pg": 48.3,
+        "two_pt_share_pct": 59.9,
+        "three_pt_fga_pg": 32.3,
+        "three_pt_share_pct": 40.1
+      },
+      "situations": {
+        "paint_ppg": 41.4,
+        "paint_share_pct": 42.0,
+        "fast_break_ppg": 9.5,
+        "fast_break_share_pct": 9.6
       }
     },
     {
@@ -242,73 +242,40 @@
       "meta": {
         "season": "2026-2027 例行賽",
         "stage": "2026-2027 例行賽",
-        "total_games": 26
+        "total_games": 28
       },
       "teams": [
         {
           "team_name": "高雄全家海神",
-          "games_played": 8,
-          "ppg": 117.9,
+          "games_played": 9,
+          "ppg": 116.8,
           "starter": {
-            "ppg": 75.2,
-            "share_pct": 63.8
+            "ppg": 74.1,
+            "share_pct": 63.5
           },
           "bench": {
-            "ppg": 42.6,
-            "share_pct": 36.2
+            "ppg": 42.7,
+            "share_pct": 36.5
           },
           "local": {
-            "ppg": 51.9,
-            "share_pct": 44.0
+            "ppg": 50.6,
+            "share_pct": 43.3
           },
           "import": {
-            "ppg": 66.0,
-            "share_pct": 56.0
+            "ppg": 66.2,
+            "share_pct": 56.7
           },
           "shot_distribution": {
-            "two_pt_fga_pg": 44.4,
-            "two_pt_share_pct": 50.4,
-            "three_pt_fga_pg": 43.6,
-            "three_pt_share_pct": 49.6
+            "two_pt_fga_pg": 43.9,
+            "two_pt_share_pct": 50.5,
+            "three_pt_fga_pg": 43.0,
+            "three_pt_share_pct": 49.5
           },
           "situations": {
-            "paint_ppg": 44.0,
-            "paint_share_pct": 37.3,
-            "fast_break_ppg": 18.2,
-            "fast_break_share_pct": 15.5
-          }
-        },
-        {
-          "team_name": "臺北台新戰神",
-          "games_played": 6,
-          "ppg": 100.7,
-          "starter": {
-            "ppg": 68.7,
-            "share_pct": 68.2
-          },
-          "bench": {
-            "ppg": 32.0,
-            "share_pct": 31.8
-          },
-          "local": {
-            "ppg": 52.0,
-            "share_pct": 51.7
-          },
-          "import": {
-            "ppg": 48.7,
-            "share_pct": 48.3
-          },
-          "shot_distribution": {
-            "two_pt_fga_pg": 41.3,
-            "two_pt_share_pct": 50.7,
-            "three_pt_fga_pg": 40.2,
-            "three_pt_share_pct": 49.3
-          },
-          "situations": {
-            "paint_ppg": 38.0,
-            "paint_share_pct": 37.7,
-            "fast_break_ppg": 5.5,
-            "fast_break_share_pct": 5.5
+            "paint_ppg": 44.7,
+            "paint_share_pct": 38.2,
+            "fast_break_ppg": 18.0,
+            "fast_break_share_pct": 15.4
           }
         },
         {
@@ -345,69 +312,102 @@
           }
         },
         {
-          "team_name": "福爾摩沙夢想家",
+          "team_name": "新北中信特攻",
           "games_played": 9,
-          "ppg": 99.7,
+          "ppg": 99.3,
           "starter": {
-            "ppg": 61.2,
-            "share_pct": 61.4
+            "ppg": 68.7,
+            "share_pct": 69.1
           },
           "bench": {
-            "ppg": 38.4,
-            "share_pct": 38.6
+            "ppg": 30.7,
+            "share_pct": 30.9
           },
           "local": {
-            "ppg": 70.6,
-            "share_pct": 70.8
+            "ppg": 48.2,
+            "share_pct": 48.5
           },
           "import": {
-            "ppg": 29.1,
-            "share_pct": 29.2
+            "ppg": 51.1,
+            "share_pct": 51.5
           },
           "shot_distribution": {
-            "two_pt_fga_pg": 49.8,
-            "two_pt_share_pct": 60.6,
-            "three_pt_fga_pg": 32.3,
-            "three_pt_share_pct": 39.4
+            "two_pt_fga_pg": 48.1,
+            "two_pt_share_pct": 59.6,
+            "three_pt_fga_pg": 32.7,
+            "three_pt_share_pct": 40.4
           },
           "situations": {
-            "paint_ppg": 42.4,
-            "paint_share_pct": 42.6,
-            "fast_break_ppg": 10.3,
-            "fast_break_share_pct": 10.4
+            "paint_ppg": 45.8,
+            "paint_share_pct": 46.1,
+            "fast_break_ppg": 13.4,
+            "fast_break_share_pct": 13.5
           }
         },
         {
-          "team_name": "新北中信特攻",
-          "games_played": 8,
-          "ppg": 98.9,
+          "team_name": "臺北台新戰神",
+          "games_played": 7,
+          "ppg": 99.0,
           "starter": {
-            "ppg": 69.5,
-            "share_pct": 70.3
+            "ppg": 68.0,
+            "share_pct": 68.7
           },
           "bench": {
-            "ppg": 29.4,
-            "share_pct": 29.7
+            "ppg": 31.0,
+            "share_pct": 31.3
           },
           "local": {
-            "ppg": 49.0,
-            "share_pct": 49.6
+            "ppg": 51.1,
+            "share_pct": 51.7
           },
           "import": {
-            "ppg": 49.9,
-            "share_pct": 50.4
+            "ppg": 47.9,
+            "share_pct": 48.3
           },
           "shot_distribution": {
-            "two_pt_fga_pg": 47.0,
-            "two_pt_share_pct": 58.6,
-            "three_pt_fga_pg": 33.2,
-            "three_pt_share_pct": 41.4
+            "two_pt_fga_pg": 40.1,
+            "two_pt_share_pct": 49.9,
+            "three_pt_fga_pg": 40.3,
+            "three_pt_share_pct": 50.1
           },
           "situations": {
-            "paint_ppg": 45.5,
-            "paint_share_pct": 46.0,
-            "fast_break_ppg": 13.8,
-            "fast_break_share_pct": 13.9
+            "paint_ppg": 37.4,
+            "paint_share_pct": 37.8,
+            "fast_break_ppg": 5.3,
+            "fast_break_share_pct": 5.3
+          }
+        },
+        {
+          "team_name": "福爾摩沙夢想家",
+          "games_played": 10,
+          "ppg": 98.5,
+          "starter": {
+            "ppg": 61.1,
+            "share_pct": 62.0
+          },
+          "bench": {
+            "ppg": 37.4,
+            "share_pct": 38.0
+          },
+          "local": {
+            "ppg": 69.3,
+            "share_pct": 70.4
+          },
+          "import": {
+            "ppg": 29.2,
+            "share_pct": 29.6
+          },
+          "shot_distribution": {
+            "two_pt_fga_pg": 48.3,
+            "two_pt_share_pct": 59.9,
+            "three_pt_fga_pg": 32.3,
+            "three_pt_share_pct": 40.1
+          },
+          "situations": {
+            "paint_ppg": 41.4,
+            "paint_share_pct": 42.0,
+            "fast_break_ppg": 9.5,
+            "fast_break_share_pct": 9.6
           }
         },
         {

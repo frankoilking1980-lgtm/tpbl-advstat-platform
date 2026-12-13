@@ -2,47 +2,47 @@
   "meta": {
     "season": "2026-2027 例行賽",
     "stage": "2026-2027 例行賽",
-    "total_games": 26
+    "total_games": 28
   },
   "players": {
     "陳振傑": {
       "team": "福爾摩沙夢想家",
       "number": "0",
       "position": "ShootingGuard",
-      "games_played": 9,
-      "mpg": 23.0,
-      "ppg": 7.8,
+      "games_played": 10,
+      "mpg": 24.1,
+      "ppg": 8.1,
       "point_composition": {
-        "paint_pct": 31.4,
+        "paint_pct": 29.6,
         "paint_ppg": 2.4,
-        "three_pt_pct": 42.9,
-        "three_pt_ppg": 3.3,
-        "mid_range_pct": 11.4,
-        "mid_range_ppg": 0.9,
-        "free_throw_pct": 14.3,
-        "free_throw_ppg": 1.1
+        "three_pt_pct": 48.1,
+        "three_pt_ppg": 3.9,
+        "mid_range_pct": 9.9,
+        "mid_range_ppg": 0.8,
+        "free_throw_pct": 12.3,
+        "free_throw_ppg": 1.0
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 1.2,
-          "share_pct": 15.7,
+          "ppg": 1.1,
+          "share_pct": 13.6,
           "fg_pct": 100.0
         },
         "second_chance": {
           "ppg": 0.2,
-          "share_pct": 2.9,
+          "share_pct": 2.5,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 1.2,
-          "share_pct": 15.7
+          "ppg": 1.1,
+          "share_pct": 13.6
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 36,
-          "fgm": 12,
-          "fg_pct": 33.3
+          "fga": 43,
+          "fgm": 15,
+          "fg_pct": 34.9
         },
         "two_jump_shot": {
           "fga": 8,
@@ -50,14 +50,14 @@
           "fg_pct": 25.0
         },
         "three_jump_shot": {
-          "fga": 28,
-          "fgm": 10,
-          "fg_pct": 35.7
+          "fga": 35,
+          "fgm": 13,
+          "fg_pct": 37.1
         },
         "layup": {
-          "fga": 14,
-          "fgm": 7,
-          "fg_pct": 50.0
+          "fga": 15,
+          "fgm": 8,
+          "fg_pct": 53.3
         },
         "dunk": {
           "fga": 0,
@@ -65,19 +65,19 @@
           "fg_pct": 0.0
         },
         "self_created": {
-          "fga": 2,
-          "fgm": 0,
-          "fg_pct": 0.0
+          "fga": 3,
+          "fgm": 1,
+          "fg_pct": 33.3
         }
       },
       "q4_crunch_time": {
-        "q4_games": 8,
-        "q4_mpg": 6.1,
-        "q4_ppg": 0.8,
-        "q4_fg_pct": 28.6,
-        "q4_ts_pct": 38.1,
+        "q4_games": 9,
+        "q4_mpg": 6.3,
+        "q4_ppg": 1.0,
+        "q4_fg_pct": 30.0,
+        "q4_ts_pct": 41.4,
         "q4_tov_pg": 0.2,
-        "q4_plus_minus_pg": 1.0
+        "q4_plus_minus_pg": 0.8
       }
     },
     "馬建豪": {
@@ -159,45 +159,45 @@
       "team": "福爾摩沙夢想家",
       "number": "3",
       "position": "ShootingGuard",
-      "games_played": 9,
-      "mpg": 25.2,
-      "ppg": 9.9,
+      "games_played": 10,
+      "mpg": 26.1,
+      "ppg": 10.3,
       "point_composition": {
-        "paint_pct": 69.7,
-        "paint_ppg": 6.9,
-        "three_pt_pct": 6.7,
-        "three_pt_ppg": 0.7,
-        "mid_range_pct": 20.2,
-        "mid_range_ppg": 2.0,
-        "free_throw_pct": 3.4,
-        "free_throw_ppg": 0.3
+        "paint_pct": 71.8,
+        "paint_ppg": 7.4,
+        "three_pt_pct": 5.8,
+        "three_pt_ppg": 0.6,
+        "mid_range_pct": 17.5,
+        "mid_range_ppg": 1.8,
+        "free_throw_pct": 4.9,
+        "free_throw_ppg": 0.5
       },
       "tactical_situations": {
         "fast_break": {
           "ppg": 2.3,
-          "share_pct": 23.6,
+          "share_pct": 22.3,
           "fg_pct": 100.0
         },
         "second_chance": {
           "ppg": 0.4,
-          "share_pct": 4.5,
+          "share_pct": 3.9,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 0.7,
-          "share_pct": 6.7
+          "ppg": 0.8,
+          "share_pct": 7.8
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 49,
+          "fga": 50,
           "fgm": 13,
-          "fg_pct": 26.5
+          "fg_pct": 26.0
         },
         "two_jump_shot": {
-          "fga": 36,
+          "fga": 37,
           "fgm": 11,
-          "fg_pct": 30.6
+          "fg_pct": 29.7
         },
         "three_jump_shot": {
           "fga": 13,
@@ -205,9 +205,9 @@
           "fg_pct": 15.4
         },
         "layup": {
-          "fga": 29,
-          "fgm": 22,
-          "fg_pct": 75.9
+          "fga": 33,
+          "fgm": 25,
+          "fg_pct": 75.8
         },
         "dunk": {
           "fga": 0,
@@ -221,13 +221,13 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 7,
-        "q4_mpg": 5.2,
-        "q4_ppg": 2.0,
-        "q4_fg_pct": 50.0,
-        "q4_ts_pct": 50.0,
-        "q4_tov_pg": 0.3,
-        "q4_plus_minus_pg": -1.3
+        "q4_games": 8,
+        "q4_mpg": 5.7,
+        "q4_ppg": 2.2,
+        "q4_fg_pct": 56.2,
+        "q4_ts_pct": 56.2,
+        "q4_tov_pg": 0.2,
+        "q4_plus_minus_pg": -1.0
       }
     },
     "基德": {
@@ -309,28 +309,28 @@
       "team": "福爾摩沙夢想家",
       "number": "11",
       "position": "PointGuard",
-      "games_played": 9,
-      "mpg": 24.8,
-      "ppg": 14.4,
+      "games_played": 10,
+      "mpg": 24.0,
+      "ppg": 13.7,
       "point_composition": {
-        "paint_pct": 29.2,
-        "paint_ppg": 4.2,
-        "three_pt_pct": 32.3,
-        "three_pt_ppg": 4.7,
-        "mid_range_pct": 12.3,
-        "mid_range_ppg": 1.8,
-        "free_throw_pct": 26.2,
-        "free_throw_ppg": 3.8
+        "paint_pct": 27.7,
+        "paint_ppg": 3.8,
+        "three_pt_pct": 35.0,
+        "three_pt_ppg": 4.8,
+        "mid_range_pct": 11.7,
+        "mid_range_ppg": 1.6,
+        "free_throw_pct": 25.5,
+        "free_throw_ppg": 3.5
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 0.7,
-          "share_pct": 4.6,
+          "ppg": 0.6,
+          "share_pct": 4.4,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 1.1,
-          "share_pct": 7.7,
+          "ppg": 1.0,
+          "share_pct": 7.3,
           "fg_pct": 100.0
         },
         "points_off_tov": {
@@ -340,9 +340,9 @@
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 70,
-          "fgm": 29,
-          "fg_pct": 41.4
+          "fga": 74,
+          "fgm": 31,
+          "fg_pct": 41.9
         },
         "two_jump_shot": {
           "fga": 29,
@@ -350,9 +350,9 @@
           "fg_pct": 51.7
         },
         "three_jump_shot": {
-          "fga": 41,
-          "fgm": 14,
-          "fg_pct": 34.1
+          "fga": 45,
+          "fgm": 16,
+          "fg_pct": 35.6
         },
         "layup": {
           "fga": 12,
@@ -371,13 +371,13 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 9,
-        "q4_mpg": 8.1,
-        "q4_ppg": 5.0,
+        "q4_games": 10,
+        "q4_mpg": 7.7,
+        "q4_ppg": 4.5,
         "q4_fg_pct": 48.3,
         "q4_ts_pct": 64.8,
-        "q4_tov_pg": 1.0,
-        "q4_plus_minus_pg": 0.7
+        "q4_tov_pg": 0.9,
+        "q4_plus_minus_pg": 0.9
       }
     },
     "李德威": {
@@ -459,33 +459,33 @@
       "team": "福爾摩沙夢想家",
       "number": "34",
       "position": "Center",
-      "games_played": 9,
-      "mpg": 32.9,
-      "ppg": 11.8,
+      "games_played": 10,
+      "mpg": 32.5,
+      "ppg": 12.0,
       "point_composition": {
-        "paint_pct": 67.9,
-        "paint_ppg": 8.0,
-        "three_pt_pct": 2.8,
+        "paint_pct": 68.3,
+        "paint_ppg": 8.2,
+        "three_pt_pct": 2.5,
         "three_pt_ppg": 0.3,
-        "mid_range_pct": 5.7,
-        "mid_range_ppg": 0.7,
-        "free_throw_pct": 23.6,
-        "free_throw_ppg": 2.8
+        "mid_range_pct": 5.0,
+        "mid_range_ppg": 0.6,
+        "free_throw_pct": 24.2,
+        "free_throw_ppg": 2.9
       },
       "tactical_situations": {
         "fast_break": {
           "ppg": 0.4,
-          "share_pct": 3.8,
+          "share_pct": 3.3,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 2.1,
-          "share_pct": 17.9,
+          "ppg": 1.9,
+          "share_pct": 15.8,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 0.2,
-          "share_pct": 1.9
+          "ppg": 0.4,
+          "share_pct": 3.3
         }
       },
       "finishing_breakdown": {
@@ -505,14 +505,14 @@
           "fg_pct": 50.0
         },
         "layup": {
-          "fga": 13,
-          "fgm": 8,
-          "fg_pct": 61.5
+          "fga": 16,
+          "fgm": 11,
+          "fg_pct": 68.8
         },
         "dunk": {
-          "fga": 13,
+          "fga": 14,
           "fgm": 11,
-          "fg_pct": 84.6
+          "fg_pct": 78.6
         },
         "self_created": {
           "fga": 0,
@@ -521,68 +521,68 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 9,
-        "q4_mpg": 8.2,
-        "q4_ppg": 2.8,
-        "q4_fg_pct": 57.1,
-        "q4_ts_pct": 64.8,
-        "q4_tov_pg": 0.8,
-        "q4_plus_minus_pg": -1.0
+        "q4_games": 10,
+        "q4_mpg": 7.8,
+        "q4_ppg": 3.2,
+        "q4_fg_pct": 64.7,
+        "q4_ts_pct": 70.4,
+        "q4_tov_pg": 0.7,
+        "q4_plus_minus_pg": -1.4
       }
     },
     "霍爾曼": {
       "team": "福爾摩沙夢想家",
       "number": "35",
       "position": "PowerForward",
-      "games_played": 7,
-      "mpg": 29.7,
-      "ppg": 14.0,
+      "games_played": 8,
+      "mpg": 30.1,
+      "ppg": 13.1,
       "point_composition": {
-        "paint_pct": 46.9,
-        "paint_ppg": 6.6,
-        "three_pt_pct": 30.6,
-        "three_pt_ppg": 4.3,
-        "mid_range_pct": 4.1,
-        "mid_range_ppg": 0.6,
-        "free_throw_pct": 18.4,
-        "free_throw_ppg": 2.6
+        "paint_pct": 47.6,
+        "paint_ppg": 6.2,
+        "three_pt_pct": 31.4,
+        "three_pt_ppg": 4.1,
+        "mid_range_pct": 3.8,
+        "mid_range_ppg": 0.5,
+        "free_throw_pct": 17.1,
+        "free_throw_ppg": 2.2
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 2.3,
-          "share_pct": 16.3,
+          "ppg": 2.0,
+          "share_pct": 15.2,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 1.1,
-          "share_pct": 8.2,
+          "ppg": 1.0,
+          "share_pct": 7.6,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 2.1,
-          "share_pct": 15.3
+          "ppg": 1.9,
+          "share_pct": 14.3
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 67,
-          "fgm": 20,
-          "fg_pct": 29.9
+          "fga": 75,
+          "fgm": 21,
+          "fg_pct": 28.0
         },
         "two_jump_shot": {
-          "fga": 26,
+          "fga": 28,
           "fgm": 10,
-          "fg_pct": 38.5
+          "fg_pct": 35.7
         },
         "three_jump_shot": {
-          "fga": 41,
-          "fgm": 10,
-          "fg_pct": 24.4
+          "fga": 47,
+          "fgm": 11,
+          "fg_pct": 23.4
         },
         "layup": {
-          "fga": 11,
-          "fgm": 5,
-          "fg_pct": 45.5
+          "fga": 14,
+          "fgm": 7,
+          "fg_pct": 50.0
         },
         "dunk": {
           "fga": 7,
@@ -596,68 +596,68 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 7,
+        "q4_games": 8,
         "q4_mpg": 7.7,
-        "q4_ppg": 3.7,
-        "q4_fg_pct": 34.8,
-        "q4_ts_pct": 49.0,
-        "q4_tov_pg": 0.4,
-        "q4_plus_minus_pg": 0.3
+        "q4_ppg": 3.6,
+        "q4_fg_pct": 34.6,
+        "q4_ts_pct": 49.1,
+        "q4_tov_pg": 0.5,
+        "q4_plus_minus_pg": 1.1
       }
     },
     "蔣淯安": {
       "team": "福爾摩沙夢想家",
       "number": "41",
       "position": "PointGuard",
-      "games_played": 9,
+      "games_played": 10,
       "mpg": 32.2,
-      "ppg": 12.6,
+      "ppg": 12.2,
       "point_composition": {
-        "paint_pct": 26.5,
-        "paint_ppg": 3.3,
-        "three_pt_pct": 47.8,
-        "three_pt_ppg": 6.0,
-        "mid_range_pct": 5.3,
-        "mid_range_ppg": 0.7,
-        "free_throw_pct": 20.4,
-        "free_throw_ppg": 2.6
+        "paint_pct": 26.2,
+        "paint_ppg": 3.2,
+        "three_pt_pct": 46.7,
+        "three_pt_ppg": 5.7,
+        "mid_range_pct": 6.6,
+        "mid_range_ppg": 0.8,
+        "free_throw_pct": 20.5,
+        "free_throw_ppg": 2.5
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 2.0,
-          "share_pct": 15.9,
+          "ppg": 1.8,
+          "share_pct": 14.8,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 0.6,
-          "share_pct": 4.4,
+          "ppg": 0.7,
+          "share_pct": 5.7,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 1.3,
-          "share_pct": 10.6
+          "ppg": 1.2,
+          "share_pct": 9.8
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 52,
-          "fgm": 23,
-          "fg_pct": 44.2
+          "fga": 57,
+          "fgm": 25,
+          "fg_pct": 43.9
         },
         "two_jump_shot": {
-          "fga": 17,
-          "fgm": 5,
-          "fg_pct": 29.4
+          "fga": 18,
+          "fgm": 6,
+          "fg_pct": 33.3
         },
         "three_jump_shot": {
-          "fga": 35,
-          "fgm": 18,
-          "fg_pct": 51.4
+          "fga": 39,
+          "fgm": 19,
+          "fg_pct": 48.7
         },
         "layup": {
-          "fga": 21,
-          "fgm": 13,
-          "fg_pct": 61.9
+          "fga": 23,
+          "fgm": 14,
+          "fg_pct": 60.9
         },
         "dunk": {
           "fga": 0,
@@ -671,31 +671,31 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 9,
-        "q4_mpg": 9.6,
-        "q4_ppg": 3.7,
-        "q4_fg_pct": 45.5,
-        "q4_ts_pct": 61.5,
-        "q4_tov_pg": 0.7,
-        "q4_plus_minus_pg": 0.1
+        "q4_games": 10,
+        "q4_mpg": 9.4,
+        "q4_ppg": 3.3,
+        "q4_fg_pct": 43.5,
+        "q4_ts_pct": 59.3,
+        "q4_tov_pg": 0.6,
+        "q4_plus_minus_pg": 0.0
       }
     },
     "忻沃克": {
       "team": "福爾摩沙夢想家",
       "number": "42",
       "position": "SmallForward",
-      "games_played": 8,
-      "mpg": 26.2,
-      "ppg": 8.5,
+      "games_played": 9,
+      "mpg": 26.5,
+      "ppg": 7.9,
       "point_composition": {
-        "paint_pct": 35.3,
-        "paint_ppg": 3.0,
-        "three_pt_pct": 44.1,
-        "three_pt_ppg": 3.8,
-        "mid_range_pct": 2.9,
+        "paint_pct": 33.8,
+        "paint_ppg": 2.7,
+        "three_pt_pct": 42.3,
+        "three_pt_ppg": 3.3,
+        "mid_range_pct": 2.8,
         "mid_range_ppg": 0.2,
-        "free_throw_pct": 17.6,
-        "free_throw_ppg": 1.5
+        "free_throw_pct": 21.1,
+        "free_throw_ppg": 1.7
       },
       "tactical_situations": {
         "fast_break": {
@@ -704,20 +704,20 @@
           "fg_pct": 0.0
         },
         "second_chance": {
-          "ppg": 1.5,
-          "share_pct": 17.6,
+          "ppg": 1.3,
+          "share_pct": 16.9,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 0.4,
-          "share_pct": 4.4
+          "ppg": 0.3,
+          "share_pct": 4.2
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 39,
+          "fga": 44,
           "fgm": 13,
-          "fg_pct": 33.3
+          "fg_pct": 29.5
         },
         "two_jump_shot": {
           "fga": 8,
@@ -725,9 +725,9 @@
           "fg_pct": 37.5
         },
         "three_jump_shot": {
-          "fga": 31,
+          "fga": 36,
           "fgm": 10,
-          "fg_pct": 32.3
+          "fg_pct": 27.8
         },
         "layup": {
           "fga": 11,
@@ -746,13 +746,13 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 8,
-        "q4_mpg": 6.1,
+        "q4_games": 9,
+        "q4_mpg": 6.2,
         "q4_ppg": 0.6,
         "q4_fg_pct": 0.0,
-        "q4_ts_pct": 24.5,
+        "q4_ts_pct": 22.3,
         "q4_tov_pg": 0.2,
-        "q4_plus_minus_pg": -1.2
+        "q4_plus_minus_pg": -0.7
       }
     },
     "林書緯": {
@@ -1809,40 +1809,40 @@
       "team": "高雄全家海神",
       "number": "00",
       "position": "Center",
-      "games_played": 6,
-      "mpg": 34.8,
-      "ppg": 24.7,
+      "games_played": 7,
+      "mpg": 33.8,
+      "ppg": 22.4,
       "point_composition": {
-        "paint_pct": 39.2,
-        "paint_ppg": 9.7,
-        "three_pt_pct": 40.5,
-        "three_pt_ppg": 10.0,
-        "mid_range_pct": 2.7,
-        "mid_range_ppg": 0.7,
-        "free_throw_pct": 17.6,
-        "free_throw_ppg": 4.3
+        "paint_pct": 39.5,
+        "paint_ppg": 8.9,
+        "three_pt_pct": 40.1,
+        "three_pt_ppg": 9.0,
+        "mid_range_pct": 2.5,
+        "mid_range_ppg": 0.6,
+        "free_throw_pct": 17.8,
+        "free_throw_ppg": 4.0
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 2.8,
-          "share_pct": 11.5,
+          "ppg": 2.7,
+          "share_pct": 12.1,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 3.7,
-          "share_pct": 14.9,
+          "ppg": 3.4,
+          "share_pct": 15.3,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 2.0,
-          "share_pct": 8.1
+          "ppg": 1.7,
+          "share_pct": 7.6
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 58,
-          "fgm": 22,
-          "fg_pct": 37.9
+          "fga": 66,
+          "fgm": 23,
+          "fg_pct": 34.8
         },
         "two_jump_shot": {
           "fga": 6,
@@ -1850,18 +1850,18 @@
           "fg_pct": 33.3
         },
         "three_jump_shot": {
-          "fga": 52,
-          "fgm": 20,
-          "fg_pct": 38.5
+          "fga": 60,
+          "fgm": 21,
+          "fg_pct": 35.0
         },
         "layup": {
-          "fga": 25,
-          "fgm": 16,
-          "fg_pct": 64.0
+          "fga": 26,
+          "fgm": 17,
+          "fg_pct": 65.4
         },
         "dunk": {
-          "fga": 6,
-          "fgm": 6,
+          "fga": 7,
+          "fgm": 7,
           "fg_pct": 100.0
         },
         "self_created": {
@@ -1871,67 +1871,67 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 5,
-        "q4_mpg": 8.3,
-        "q4_ppg": 7.4,
-        "q4_fg_pct": 63.6,
-        "q4_ts_pct": 71.3,
-        "q4_tov_pg": 1.4,
-        "q4_plus_minus_pg": -1.4
+        "q4_games": 6,
+        "q4_mpg": 7.5,
+        "q4_ppg": 6.2,
+        "q4_fg_pct": 58.3,
+        "q4_ts_pct": 66.2,
+        "q4_tov_pg": 1.2,
+        "q4_plus_minus_pg": -2.2
       }
     },
     "賀丹": {
       "team": "高雄全家海神",
       "number": "3",
       "position": "ShootingGuardAndSmallForward",
-      "games_played": 7,
-      "mpg": 22.9,
-      "ppg": 13.1,
+      "games_played": 8,
+      "mpg": 23.3,
+      "ppg": 12.4,
       "point_composition": {
-        "paint_pct": 32.6,
-        "paint_ppg": 4.3,
-        "three_pt_pct": 52.2,
-        "three_pt_ppg": 6.9,
-        "mid_range_pct": 0.0,
-        "mid_range_ppg": 0.0,
-        "free_throw_pct": 15.2,
-        "free_throw_ppg": 2.0
+        "paint_pct": 32.3,
+        "paint_ppg": 4.0,
+        "three_pt_pct": 51.5,
+        "three_pt_ppg": 6.4,
+        "mid_range_pct": 2.0,
+        "mid_range_ppg": 0.2,
+        "free_throw_pct": 14.1,
+        "free_throw_ppg": 1.8
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 2.9,
-          "share_pct": 21.7,
+          "ppg": 2.5,
+          "share_pct": 20.2,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 0.9,
-          "share_pct": 6.5,
+          "ppg": 1.0,
+          "share_pct": 8.1,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 2.7,
-          "share_pct": 20.7
+          "ppg": 2.4,
+          "share_pct": 19.2
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 45,
-          "fgm": 16,
-          "fg_pct": 35.6
+          "fga": 50,
+          "fgm": 18,
+          "fg_pct": 36.0
         },
         "two_jump_shot": {
-          "fga": 5,
-          "fgm": 0,
-          "fg_pct": 0.0
+          "fga": 7,
+          "fgm": 1,
+          "fg_pct": 14.3
         },
         "three_jump_shot": {
-          "fga": 40,
-          "fgm": 16,
-          "fg_pct": 40.0
+          "fga": 43,
+          "fgm": 17,
+          "fg_pct": 39.5
         },
         "layup": {
-          "fga": 24,
-          "fgm": 12,
+          "fga": 26,
+          "fgm": 13,
           "fg_pct": 50.0
         },
         "dunk": {
@@ -1940,59 +1940,59 @@
           "fg_pct": 100.0
         },
         "self_created": {
-          "fga": 4,
-          "fgm": 0,
-          "fg_pct": 0.0
+          "fga": 5,
+          "fgm": 1,
+          "fg_pct": 20.0
         }
       },
       "q4_crunch_time": {
-        "q4_games": 5,
-        "q4_mpg": 5.4,
-        "q4_ppg": 2.4,
-        "q4_fg_pct": 23.1,
-        "q4_ts_pct": 39.5,
-        "q4_tov_pg": 0.8,
-        "q4_plus_minus_pg": 0.8
+        "q4_games": 6,
+        "q4_mpg": 6.3,
+        "q4_ppg": 2.0,
+        "q4_fg_pct": 20.0,
+        "q4_ts_pct": 34.9,
+        "q4_tov_pg": 0.7,
+        "q4_plus_minus_pg": 1.3
       }
     },
     "于煥亞": {
       "team": "高雄全家海神",
       "number": "7",
       "position": "PointGuardAndShootingGuard",
-      "games_played": 8,
-      "mpg": 30.4,
-      "ppg": 12.4,
+      "games_played": 9,
+      "mpg": 30.3,
+      "ppg": 12.2,
       "point_composition": {
-        "paint_pct": 20.2,
-        "paint_ppg": 2.5,
-        "three_pt_pct": 72.7,
-        "three_pt_ppg": 9.0,
+        "paint_pct": 25.5,
+        "paint_ppg": 3.1,
+        "three_pt_pct": 68.2,
+        "three_pt_ppg": 8.3,
         "mid_range_pct": 0.0,
         "mid_range_ppg": 0.0,
-        "free_throw_pct": 7.1,
-        "free_throw_ppg": 0.9
+        "free_throw_pct": 6.4,
+        "free_throw_ppg": 0.8
       },
       "tactical_situations": {
         "fast_break": {
           "ppg": 1.8,
-          "share_pct": 14.1,
+          "share_pct": 14.5,
           "fg_pct": 100.0
         },
         "second_chance": {
           "ppg": 2.1,
-          "share_pct": 17.2,
+          "share_pct": 17.3,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 1.2,
-          "share_pct": 10.1
+          "ppg": 1.1,
+          "share_pct": 9.1
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 55,
-          "fgm": 24,
-          "fg_pct": 43.6
+          "fga": 60,
+          "fgm": 25,
+          "fg_pct": 41.7
         },
         "two_jump_shot": {
           "fga": 0,
@@ -2000,14 +2000,14 @@
           "fg_pct": 0.0
         },
         "three_jump_shot": {
-          "fga": 55,
-          "fgm": 24,
-          "fg_pct": 43.6
+          "fga": 60,
+          "fgm": 25,
+          "fg_pct": 41.7
         },
         "layup": {
-          "fga": 15,
-          "fgm": 9,
-          "fg_pct": 60.0
+          "fga": 20,
+          "fgm": 13,
+          "fg_pct": 65.0
         },
         "dunk": {
           "fga": 0,
@@ -2021,53 +2021,53 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 7,
-        "q4_mpg": 8.4,
-        "q4_ppg": 2.0,
-        "q4_fg_pct": 41.7,
-        "q4_ts_pct": 45.1,
-        "q4_tov_pg": 0.3,
-        "q4_plus_minus_pg": 3.9
+        "q4_games": 8,
+        "q4_mpg": 8.5,
+        "q4_ppg": 2.9,
+        "q4_fg_pct": 56.2,
+        "q4_ts_pct": 58.9,
+        "q4_tov_pg": 0.4,
+        "q4_plus_minus_pg": 4.8
       }
     },
     "胡瓏貿": {
       "team": "高雄全家海神",
       "number": "10",
       "position": "PowerForward",
-      "games_played": 6,
-      "mpg": 15.1,
-      "ppg": 4.8,
+      "games_played": 7,
+      "mpg": 13.8,
+      "ppg": 4.1,
       "point_composition": {
         "paint_pct": 34.5,
-        "paint_ppg": 1.7,
+        "paint_ppg": 1.4,
         "three_pt_pct": 20.7,
-        "three_pt_ppg": 1.0,
+        "three_pt_ppg": 0.9,
         "mid_range_pct": 0.0,
         "mid_range_ppg": 0.0,
         "free_throw_pct": 44.8,
-        "free_throw_ppg": 2.2
+        "free_throw_ppg": 1.9
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 0.8,
+          "ppg": 0.7,
           "share_pct": 17.2,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 1.0,
+          "ppg": 0.9,
           "share_pct": 20.7,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 0.5,
+          "ppg": 0.4,
           "share_pct": 10.3
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 4,
+          "fga": 5,
           "fgm": 2,
-          "fg_pct": 50.0
+          "fg_pct": 40.0
         },
         "two_jump_shot": {
           "fga": 1,
@@ -2075,14 +2075,14 @@
           "fg_pct": 0.0
         },
         "three_jump_shot": {
-          "fga": 3,
+          "fga": 4,
           "fgm": 2,
-          "fg_pct": 66.7
+          "fg_pct": 50.0
         },
         "layup": {
-          "fga": 7,
+          "fga": 8,
           "fgm": 5,
-          "fg_pct": 71.4
+          "fg_pct": 62.5
         },
         "dunk": {
           "fga": 0,
@@ -2096,53 +2096,53 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 5,
-        "q4_mpg": 7.1,
-        "q4_ppg": 2.0,
-        "q4_fg_pct": 100.0,
-        "q4_ts_pct": 78.1,
-        "q4_tov_pg": 0.8,
-        "q4_plus_minus_pg": 1.4
+        "q4_games": 6,
+        "q4_mpg": 6.3,
+        "q4_ppg": 1.7,
+        "q4_fg_pct": 50.0,
+        "q4_ts_pct": 59.5,
+        "q4_tov_pg": 0.7,
+        "q4_plus_minus_pg": -0.7
       }
     },
     "施晉堯": {
       "team": "高雄全家海神",
       "number": "11",
       "position": "ShootingGuardAndSmallForward",
-      "games_played": 8,
-      "mpg": 16.3,
+      "games_played": 9,
+      "mpg": 16.0,
       "ppg": 3.2,
       "point_composition": {
-        "paint_pct": 38.5,
-        "paint_ppg": 1.2,
-        "three_pt_pct": 57.7,
-        "three_pt_ppg": 1.9,
+        "paint_pct": 34.5,
+        "paint_ppg": 1.1,
+        "three_pt_pct": 62.1,
+        "three_pt_ppg": 2.0,
         "mid_range_pct": 0.0,
         "mid_range_ppg": 0.0,
-        "free_throw_pct": 3.8,
+        "free_throw_pct": 3.4,
         "free_throw_ppg": 0.1
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 0.0,
-          "share_pct": 0.0,
-          "fg_pct": 0.0
+          "ppg": 0.3,
+          "share_pct": 10.3,
+          "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 0.8,
-          "share_pct": 23.1,
+          "ppg": 0.7,
+          "share_pct": 20.7,
           "fg_pct": 100.0
         },
         "points_off_tov": {
           "ppg": 0.2,
-          "share_pct": 7.7
+          "share_pct": 6.9
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 22,
-          "fgm": 5,
-          "fg_pct": 22.7
+          "fga": 25,
+          "fgm": 6,
+          "fg_pct": 24.0
         },
         "two_jump_shot": {
           "fga": 2,
@@ -2150,9 +2150,9 @@
           "fg_pct": 0.0
         },
         "three_jump_shot": {
-          "fga": 20,
-          "fgm": 5,
-          "fg_pct": 25.0
+          "fga": 23,
+          "fgm": 6,
+          "fg_pct": 26.1
         },
         "layup": {
           "fga": 6,
@@ -2171,31 +2171,31 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 6,
-        "q4_mpg": 5.6,
-        "q4_ppg": 1.5,
+        "q4_games": 7,
+        "q4_mpg": 5.1,
+        "q4_ppg": 1.3,
         "q4_fg_pct": 37.5,
         "q4_ts_pct": 50.7,
-        "q4_tov_pg": 0.5,
-        "q4_plus_minus_pg": 0.5
+        "q4_tov_pg": 0.4,
+        "q4_plus_minus_pg": -0.7
       }
     },
     "呂威霆": {
       "team": "高雄全家海神",
       "number": "21",
       "position": "PowerForwardAndCenter",
-      "games_played": 8,
-      "mpg": 12.4,
-      "ppg": 4.8,
+      "games_played": 9,
+      "mpg": 11.9,
+      "ppg": 4.6,
       "point_composition": {
-        "paint_pct": 15.8,
-        "paint_ppg": 0.8,
-        "three_pt_pct": 63.2,
+        "paint_pct": 14.6,
+        "paint_ppg": 0.7,
+        "three_pt_pct": 65.9,
         "three_pt_ppg": 3.0,
-        "mid_range_pct": 5.3,
+        "mid_range_pct": 4.9,
         "mid_range_ppg": 0.2,
-        "free_throw_pct": 15.8,
-        "free_throw_ppg": 0.8
+        "free_throw_pct": 14.6,
+        "free_throw_ppg": 0.7
       },
       "tactical_situations": {
         "fast_break": {
@@ -2205,19 +2205,19 @@
         },
         "second_chance": {
           "ppg": 0.2,
-          "share_pct": 5.3,
+          "share_pct": 4.9,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 0.2,
-          "share_pct": 5.3
+          "ppg": 0.6,
+          "share_pct": 12.2
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 16,
-          "fgm": 8,
-          "fg_pct": 50.0
+          "fga": 17,
+          "fgm": 9,
+          "fg_pct": 52.9
         },
         "two_jump_shot": {
           "fga": 0,
@@ -2225,9 +2225,9 @@
           "fg_pct": 0.0
         },
         "three_jump_shot": {
-          "fga": 16,
-          "fgm": 8,
-          "fg_pct": 50.0
+          "fga": 17,
+          "fgm": 9,
+          "fg_pct": 52.9
         },
         "layup": {
           "fga": 6,
@@ -2259,55 +2259,55 @@
       "team": "高雄全家海神",
       "number": "25",
       "position": "PowerForwardAndCenter",
-      "games_played": 8,
-      "mpg": 32.8,
-      "ppg": 25.6,
+      "games_played": 9,
+      "mpg": 33.5,
+      "ppg": 26.3,
       "point_composition": {
         "paint_pct": 38.0,
-        "paint_ppg": 9.8,
-        "three_pt_pct": 27.8,
-        "three_pt_ppg": 7.1,
-        "mid_range_pct": 2.9,
-        "mid_range_ppg": 0.8,
-        "free_throw_pct": 31.2,
-        "free_throw_ppg": 8.0
+        "paint_ppg": 10.0,
+        "three_pt_pct": 26.6,
+        "three_pt_ppg": 7.0,
+        "mid_range_pct": 2.5,
+        "mid_range_ppg": 0.7,
+        "free_throw_pct": 32.9,
+        "free_throw_ppg": 8.7
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 5.8,
-          "share_pct": 22.4,
+          "ppg": 5.6,
+          "share_pct": 21.1,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 3.6,
-          "share_pct": 14.1,
+          "ppg": 3.2,
+          "share_pct": 12.2,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 4.6,
-          "share_pct": 18.0
+          "ppg": 4.3,
+          "share_pct": 16.5
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 53,
-          "fgm": 22,
-          "fg_pct": 41.5
+          "fga": 58,
+          "fgm": 24,
+          "fg_pct": 41.4
         },
         "two_jump_shot": {
-          "fga": 16,
+          "fga": 17,
           "fgm": 3,
-          "fg_pct": 18.8
+          "fg_pct": 17.6
         },
         "three_jump_shot": {
-          "fga": 37,
-          "fgm": 19,
-          "fg_pct": 51.4
+          "fga": 41,
+          "fgm": 21,
+          "fg_pct": 51.2
         },
         "layup": {
-          "fga": 50,
-          "fgm": 27,
-          "fg_pct": 54.0
+          "fga": 56,
+          "fgm": 32,
+          "fg_pct": 57.1
         },
         "dunk": {
           "fga": 6,
@@ -2321,53 +2321,53 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 6,
-        "q4_mpg": 9.0,
-        "q4_ppg": 7.5,
-        "q4_fg_pct": 51.7,
-        "q4_ts_pct": 65.6,
-        "q4_tov_pg": 1.2,
-        "q4_plus_minus_pg": 2.5
+        "q4_games": 7,
+        "q4_mpg": 9.4,
+        "q4_ppg": 8.0,
+        "q4_fg_pct": 50.0,
+        "q4_ts_pct": 66.8,
+        "q4_tov_pg": 1.1,
+        "q4_plus_minus_pg": 2.0
       }
     },
     "余純安": {
       "team": "高雄全家海神",
       "number": "28",
       "position": "ShootingGuardAndSmallForward",
-      "games_played": 6,
-      "mpg": 7.9,
-      "ppg": 3.3,
+      "games_played": 7,
+      "mpg": 8.4,
+      "ppg": 3.6,
       "point_composition": {
-        "paint_pct": 30.0,
-        "paint_ppg": 1.0,
-        "three_pt_pct": 60.0,
-        "three_pt_ppg": 2.0,
+        "paint_pct": 40.0,
+        "paint_ppg": 1.4,
+        "three_pt_pct": 48.0,
+        "three_pt_ppg": 1.7,
         "mid_range_pct": 0.0,
         "mid_range_ppg": 0.0,
-        "free_throw_pct": 10.0,
-        "free_throw_ppg": 0.3
+        "free_throw_pct": 12.0,
+        "free_throw_ppg": 0.4
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 0.0,
-          "share_pct": 0.0,
-          "fg_pct": 0.0
+          "ppg": 0.3,
+          "share_pct": 8.0,
+          "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 1.0,
-          "share_pct": 30.0,
+          "ppg": 0.9,
+          "share_pct": 24.0,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 0.0,
-          "share_pct": 0.0
+          "ppg": 0.4,
+          "share_pct": 12.0
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 12,
+          "fga": 13,
           "fgm": 4,
-          "fg_pct": 33.3
+          "fg_pct": 30.8
         },
         "two_jump_shot": {
           "fga": 0,
@@ -2375,14 +2375,14 @@
           "fg_pct": 0.0
         },
         "three_jump_shot": {
-          "fga": 12,
+          "fga": 13,
           "fgm": 4,
-          "fg_pct": 33.3
+          "fg_pct": 30.8
         },
         "layup": {
-          "fga": 5,
-          "fgm": 2,
-          "fg_pct": 40.0
+          "fga": 8,
+          "fgm": 4,
+          "fg_pct": 50.0
         },
         "dunk": {
           "fga": 0,
@@ -2396,13 +2396,13 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 4,
-        "q4_mpg": 7.2,
-        "q4_ppg": 2.2,
+        "q4_games": 5,
+        "q4_mpg": 5.8,
+        "q4_ppg": 1.8,
         "q4_fg_pct": 30.0,
         "q4_ts_pct": 41.4,
-        "q4_tov_pg": 0.5,
-        "q4_plus_minus_pg": -1.5
+        "q4_tov_pg": 0.6,
+        "q4_plus_minus_pg": -2.0
       }
     },
     "加爾文": {
@@ -2484,22 +2484,22 @@
       "team": "高雄全家海神",
       "number": "57",
       "position": "SmallForward",
-      "games_played": 8,
-      "mpg": 10.6,
-      "ppg": 1.4,
+      "games_played": 9,
+      "mpg": 9.7,
+      "ppg": 1.2,
       "point_composition": {
         "paint_pct": 72.7,
-        "paint_ppg": 1.0,
+        "paint_ppg": 0.9,
         "three_pt_pct": 0.0,
         "three_pt_ppg": 0.0,
         "mid_range_pct": 0.0,
         "mid_range_ppg": 0.0,
         "free_throw_pct": 27.3,
-        "free_throw_ppg": 0.4
+        "free_throw_ppg": 0.3
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 0.4,
+          "ppg": 0.3,
           "share_pct": 27.3,
           "fg_pct": 100.0
         },
@@ -2509,7 +2509,7 @@
           "fg_pct": 0.0
         },
         "points_off_tov": {
-          "ppg": 0.4,
+          "ppg": 0.3,
           "share_pct": 27.3
         }
       },
@@ -3384,40 +3384,40 @@
       "team": "高雄全家海神",
       "number": "24",
       "position": "ShootingGuardAndSmallForward",
-      "games_played": 7,
-      "mpg": 27.8,
+      "games_played": 8,
+      "mpg": 28.1,
       "ppg": 9.9,
       "point_composition": {
-        "paint_pct": 23.2,
-        "paint_ppg": 2.3,
-        "three_pt_pct": 60.9,
+        "paint_pct": 25.3,
+        "paint_ppg": 2.5,
+        "three_pt_pct": 60.8,
         "three_pt_ppg": 6.0,
-        "mid_range_pct": 2.9,
-        "mid_range_ppg": 0.3,
-        "free_throw_pct": 13.0,
-        "free_throw_ppg": 1.3
+        "mid_range_pct": 2.5,
+        "mid_range_ppg": 0.2,
+        "free_throw_pct": 11.4,
+        "free_throw_ppg": 1.1
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 1.7,
-          "share_pct": 17.4,
+          "ppg": 1.5,
+          "share_pct": 15.2,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 0.3,
-          "share_pct": 2.9,
+          "ppg": 0.2,
+          "share_pct": 2.5,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 1.3,
-          "share_pct": 13.0
+          "ppg": 1.5,
+          "share_pct": 15.2
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 46,
-          "fgm": 17,
-          "fg_pct": 37.0
+          "fga": 51,
+          "fgm": 19,
+          "fg_pct": 37.3
         },
         "two_jump_shot": {
           "fga": 9,
@@ -3425,14 +3425,14 @@
           "fg_pct": 33.3
         },
         "three_jump_shot": {
-          "fga": 37,
-          "fgm": 14,
-          "fg_pct": 37.8
+          "fga": 42,
+          "fgm": 16,
+          "fg_pct": 38.1
         },
         "layup": {
-          "fga": 11,
-          "fgm": 4,
-          "fg_pct": 36.4
+          "fga": 15,
+          "fgm": 6,
+          "fg_pct": 40.0
         },
         "dunk": {
           "fga": 0,
@@ -3446,53 +3446,53 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 5,
-        "q4_mpg": 8.2,
-        "q4_ppg": 1.4,
-        "q4_fg_pct": 33.3,
-        "q4_ts_pct": 38.9,
-        "q4_tov_pg": 0.4,
-        "q4_plus_minus_pg": 4.4
+        "q4_games": 6,
+        "q4_mpg": 8.3,
+        "q4_ppg": 1.8,
+        "q4_fg_pct": 45.5,
+        "q4_ts_pct": 50.0,
+        "q4_tov_pg": 0.3,
+        "q4_plus_minus_pg": 5.3
       }
     },
     "阿巴西": {
       "team": "新北中信特攻",
       "number": "0",
       "position": "SmallForwardAndPowerForward",
-      "games_played": 8,
+      "games_played": 9,
       "mpg": 33.6,
-      "ppg": 19.0,
+      "ppg": 18.4,
       "point_composition": {
-        "paint_pct": 53.9,
-        "paint_ppg": 10.2,
-        "three_pt_pct": 29.6,
-        "three_pt_ppg": 5.6,
-        "mid_range_pct": 2.6,
-        "mid_range_ppg": 0.5,
-        "free_throw_pct": 13.8,
-        "free_throw_ppg": 2.6
+        "paint_pct": 54.2,
+        "paint_ppg": 10.0,
+        "three_pt_pct": 28.9,
+        "three_pt_ppg": 5.3,
+        "mid_range_pct": 2.4,
+        "mid_range_ppg": 0.4,
+        "free_throw_pct": 14.5,
+        "free_throw_ppg": 2.7
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 3.2,
-          "share_pct": 17.1,
+          "ppg": 3.3,
+          "share_pct": 18.1,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 2.4,
-          "share_pct": 12.5,
+          "ppg": 2.1,
+          "share_pct": 11.4,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 5.1,
-          "share_pct": 27.0
+          "ppg": 4.6,
+          "share_pct": 24.7
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 45,
-          "fgm": 16,
-          "fg_pct": 35.6
+          "fga": 52,
+          "fgm": 17,
+          "fg_pct": 32.7
         },
         "two_jump_shot": {
           "fga": 2,
@@ -3500,14 +3500,14 @@
           "fg_pct": 50.0
         },
         "three_jump_shot": {
-          "fga": 43,
-          "fgm": 15,
-          "fg_pct": 34.9
+          "fga": 50,
+          "fgm": 16,
+          "fg_pct": 32.0
         },
         "layup": {
-          "fga": 38,
-          "fgm": 29,
-          "fg_pct": 76.3
+          "fga": 44,
+          "fgm": 33,
+          "fg_pct": 75.0
         },
         "dunk": {
           "fga": 3,
@@ -3515,42 +3515,42 @@
           "fg_pct": 100.0
         },
         "self_created": {
-          "fga": 3,
+          "fga": 4,
           "fgm": 2,
-          "fg_pct": 66.7
+          "fg_pct": 50.0
         }
       },
       "q4_crunch_time": {
-        "q4_games": 7,
-        "q4_mpg": 8.8,
-        "q4_ppg": 3.6,
-        "q4_fg_pct": 42.9,
-        "q4_ts_pct": 56.0,
+        "q4_games": 8,
+        "q4_mpg": 9.0,
+        "q4_ppg": 3.8,
+        "q4_fg_pct": 40.7,
+        "q4_ts_pct": 52.2,
         "q4_tov_pg": 1.0,
-        "q4_plus_minus_pg": 0.3
+        "q4_plus_minus_pg": -0.2
       }
     },
     "魏嘉豪": {
       "team": "新北中信特攻",
       "number": "7",
       "position": "PointGuardAndShootingGuard",
-      "games_played": 7,
-      "mpg": 22.7,
-      "ppg": 7.3,
+      "games_played": 8,
+      "mpg": 22.5,
+      "ppg": 6.8,
       "point_composition": {
         "paint_pct": 66.7,
-        "paint_ppg": 4.9,
-        "three_pt_pct": 17.6,
-        "three_pt_ppg": 1.3,
-        "mid_range_pct": 7.8,
-        "mid_range_ppg": 0.6,
-        "free_throw_pct": 7.8,
+        "paint_ppg": 4.5,
+        "three_pt_pct": 16.7,
+        "three_pt_ppg": 1.1,
+        "mid_range_pct": 7.4,
+        "mid_range_ppg": 0.5,
+        "free_throw_pct": 9.3,
         "free_throw_ppg": 0.6
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 2.0,
-          "share_pct": 27.5,
+          "ppg": 1.8,
+          "share_pct": 25.9,
           "fg_pct": 100.0
         },
         "second_chance": {
@@ -3559,20 +3559,20 @@
           "fg_pct": 0.0
         },
         "points_off_tov": {
-          "ppg": 2.6,
-          "share_pct": 35.3
+          "ppg": 2.2,
+          "share_pct": 33.3
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 26,
+          "fga": 27,
           "fgm": 5,
-          "fg_pct": 19.2
+          "fg_pct": 18.5
         },
         "two_jump_shot": {
-          "fga": 9,
+          "fga": 10,
           "fgm": 2,
-          "fg_pct": 22.2
+          "fg_pct": 20.0
         },
         "three_jump_shot": {
           "fga": 17,
@@ -3580,9 +3580,9 @@
           "fg_pct": 17.6
         },
         "layup": {
-          "fga": 22,
-          "fgm": 16,
-          "fg_pct": 72.7
+          "fga": 25,
+          "fgm": 17,
+          "fg_pct": 68.0
         },
         "dunk": {
           "fga": 0,
@@ -3596,63 +3596,63 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 6,
+        "q4_games": 7,
         "q4_mpg": 6.8,
-        "q4_ppg": 1.0,
-        "q4_fg_pct": 27.3,
-        "q4_ts_pct": 27.3,
+        "q4_ppg": 1.3,
+        "q4_fg_pct": 30.8,
+        "q4_ts_pct": 32.4,
         "q4_tov_pg": 0.3,
-        "q4_plus_minus_pg": 0.5
+        "q4_plus_minus_pg": 1.1
       }
     },
     "謝亞軒": {
       "team": "新北中信特攻",
       "number": "10",
       "position": "PointGuardAndShootingGuard",
-      "games_played": 8,
-      "mpg": 25.7,
-      "ppg": 5.9,
+      "games_played": 9,
+      "mpg": 25.9,
+      "ppg": 5.7,
       "point_composition": {
-        "paint_pct": 25.5,
-        "paint_ppg": 1.5,
-        "three_pt_pct": 63.8,
-        "three_pt_ppg": 3.8,
-        "mid_range_pct": 4.3,
+        "paint_pct": 23.5,
+        "paint_ppg": 1.3,
+        "three_pt_pct": 64.7,
+        "three_pt_ppg": 3.7,
+        "mid_range_pct": 3.9,
         "mid_range_ppg": 0.2,
-        "free_throw_pct": 6.4,
+        "free_throw_pct": 7.8,
         "free_throw_ppg": 0.4
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 0.9,
-          "share_pct": 14.9,
+          "ppg": 1.1,
+          "share_pct": 19.6,
           "fg_pct": 100.0
         },
         "second_chance": {
           "ppg": 0.6,
-          "share_pct": 10.6,
+          "share_pct": 9.8,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 1.6,
-          "share_pct": 27.7
+          "ppg": 1.8,
+          "share_pct": 31.4
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
+          "fga": 44,
+          "fgm": 12,
+          "fg_pct": 27.3
+        },
+        "two_jump_shot": {
+          "fga": 5,
+          "fgm": 1,
+          "fg_pct": 20.0
+        },
+        "three_jump_shot": {
           "fga": 39,
           "fgm": 11,
           "fg_pct": 28.2
-        },
-        "two_jump_shot": {
-          "fga": 4,
-          "fgm": 1,
-          "fg_pct": 25.0
-        },
-        "three_jump_shot": {
-          "fga": 35,
-          "fgm": 10,
-          "fg_pct": 28.6
         },
         "layup": {
           "fga": 8,
@@ -3671,53 +3671,53 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 8,
-        "q4_mpg": 6.7,
+        "q4_games": 9,
+        "q4_mpg": 6.9,
         "q4_ppg": 0.6,
         "q4_fg_pct": 16.7,
         "q4_ts_pct": 20.8,
         "q4_tov_pg": 0.1,
-        "q4_plus_minus_pg": -0.2
+        "q4_plus_minus_pg": -0.8
       }
     },
     "林任鴻": {
       "team": "新北中信特攻",
       "number": "12",
       "position": "SmallForwardAndPowerForward",
-      "games_played": 6,
-      "mpg": 9.1,
-      "ppg": 3.5,
+      "games_played": 7,
+      "mpg": 9.7,
+      "ppg": 4.1,
       "point_composition": {
-        "paint_pct": 66.7,
+        "paint_pct": 55.2,
         "paint_ppg": 2.3,
-        "three_pt_pct": 0.0,
-        "three_pt_ppg": 0.0,
+        "three_pt_pct": 20.7,
+        "three_pt_ppg": 0.9,
         "mid_range_pct": 0.0,
         "mid_range_ppg": 0.0,
-        "free_throw_pct": 33.3,
-        "free_throw_ppg": 1.2
+        "free_throw_pct": 24.1,
+        "free_throw_ppg": 1.0
       },
       "tactical_situations": {
         "fast_break": {
           "ppg": 0.3,
-          "share_pct": 9.5,
+          "share_pct": 6.9,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 1.7,
-          "share_pct": 47.6,
+          "ppg": 1.4,
+          "share_pct": 34.5,
           "fg_pct": 100.0
         },
         "points_off_tov": {
           "ppg": 0.3,
-          "share_pct": 9.5
+          "share_pct": 6.9
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 2,
-          "fgm": 1,
-          "fg_pct": 50.0
+          "fga": 4,
+          "fgm": 3,
+          "fg_pct": 75.0
         },
         "two_jump_shot": {
           "fga": 1,
@@ -3725,9 +3725,9 @@
           "fg_pct": 100.0
         },
         "three_jump_shot": {
-          "fga": 1,
-          "fgm": 0,
-          "fg_pct": 0.0
+          "fga": 3,
+          "fgm": 2,
+          "fg_pct": 66.7
         },
         "layup": {
           "fga": 8,
@@ -3746,31 +3746,31 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 3,
-        "q4_mpg": 5.3,
-        "q4_ppg": 1.3,
+        "q4_games": 4,
+        "q4_mpg": 4.4,
+        "q4_ppg": 1.0,
         "q4_fg_pct": 50.0,
         "q4_ts_pct": 50.0,
         "q4_tov_pg": 0.0,
-        "q4_plus_minus_pg": 3.0
+        "q4_plus_minus_pg": 3.5
       }
     },
     "林韋翰": {
       "team": "新北中信特攻",
       "number": "16",
       "position": "PointGuardAndShootingGuard",
-      "games_played": 7,
-      "mpg": 19.1,
-      "ppg": 7.3,
+      "games_played": 8,
+      "mpg": 20.1,
+      "ppg": 7.4,
       "point_composition": {
-        "paint_pct": 3.9,
-        "paint_ppg": 0.3,
-        "three_pt_pct": 76.5,
-        "three_pt_ppg": 5.6,
-        "mid_range_pct": 3.9,
-        "mid_range_ppg": 0.3,
-        "free_throw_pct": 15.7,
-        "free_throw_ppg": 1.1
+        "paint_pct": 10.2,
+        "paint_ppg": 0.8,
+        "three_pt_pct": 66.1,
+        "three_pt_ppg": 4.9,
+        "mid_range_pct": 3.4,
+        "mid_range_ppg": 0.2,
+        "free_throw_pct": 20.3,
+        "free_throw_ppg": 1.5
       },
       "tactical_situations": {
         "fast_break": {
@@ -3779,34 +3779,34 @@
           "fg_pct": 0.0
         },
         "second_chance": {
-          "ppg": 0.0,
-          "share_pct": 0.0,
+          "ppg": 0.2,
+          "share_pct": 3.4,
           "fg_pct": 0.0
         },
         "points_off_tov": {
-          "ppg": 0.9,
-          "share_pct": 11.8
+          "ppg": 1.0,
+          "share_pct": 13.6
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 25,
-          "fgm": 14,
-          "fg_pct": 56.0
+          "fga": 31,
+          "fgm": 15,
+          "fg_pct": 48.4
         },
         "two_jump_shot": {
-          "fga": 3,
-          "fgm": 1,
+          "fga": 6,
+          "fgm": 2,
           "fg_pct": 33.3
         },
         "three_jump_shot": {
-          "fga": 22,
+          "fga": 25,
           "fgm": 13,
-          "fg_pct": 59.1
+          "fg_pct": 52.0
         },
         "layup": {
-          "fga": 1,
-          "fgm": 1,
+          "fga": 2,
+          "fgm": 2,
           "fg_pct": 100.0
         },
         "dunk": {
@@ -3815,79 +3815,154 @@
           "fg_pct": 0.0
         },
         "self_created": {
-          "fga": 6,
-          "fgm": 2,
-          "fg_pct": 33.3
+          "fga": 10,
+          "fgm": 3,
+          "fg_pct": 30.0
         }
       },
       "q4_crunch_time": {
-        "q4_games": 4,
-        "q4_mpg": 4.7,
+        "q4_games": 5,
+        "q4_mpg": 5.0,
         "q4_ppg": 1.8,
-        "q4_fg_pct": 33.3,
-        "q4_ts_pct": 73.5,
-        "q4_tov_pg": 0.2,
-        "q4_plus_minus_pg": -4.0
+        "q4_fg_pct": 20.0,
+        "q4_ts_pct": 55.7,
+        "q4_tov_pg": 0.4,
+        "q4_plus_minus_pg": -3.0
       }
     },
     "強斯": {
       "team": "新北中信特攻",
       "number": "17",
       "position": "PowerForwardAndCenter",
-      "games_played": 7,
-      "mpg": 27.3,
-      "ppg": 12.7,
+      "games_played": 8,
+      "mpg": 27.0,
+      "ppg": 13.6,
       "point_composition": {
-        "paint_pct": 51.7,
-        "paint_ppg": 6.6,
-        "three_pt_pct": 20.2,
+        "paint_pct": 51.4,
+        "paint_ppg": 7.0,
+        "three_pt_pct": 19.3,
         "three_pt_ppg": 2.6,
-        "mid_range_pct": 6.7,
-        "mid_range_ppg": 0.9,
-        "free_throw_pct": 21.3,
-        "free_throw_ppg": 2.7
+        "mid_range_pct": 5.5,
+        "mid_range_ppg": 0.8,
+        "free_throw_pct": 23.9,
+        "free_throw_ppg": 3.2
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 1.1,
-          "share_pct": 9.0,
+          "ppg": 1.0,
+          "share_pct": 7.3,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 1.6,
-          "share_pct": 12.4,
+          "ppg": 1.9,
+          "share_pct": 13.8,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 1.4,
-          "share_pct": 11.2
+          "ppg": 1.5,
+          "share_pct": 11.0
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 28,
-          "fgm": 12,
-          "fg_pct": 42.9
+          "fga": 33,
+          "fgm": 14,
+          "fg_pct": 42.4
         },
         "two_jump_shot": {
-          "fga": 15,
-          "fgm": 6,
-          "fg_pct": 40.0
+          "fga": 18,
+          "fgm": 7,
+          "fg_pct": 38.9
         },
         "three_jump_shot": {
-          "fga": 13,
-          "fgm": 6,
-          "fg_pct": 46.2
-        },
-        "layup": {
           "fga": 15,
           "fgm": 7,
           "fg_pct": 46.7
+        },
+        "layup": {
+          "fga": 21,
+          "fgm": 10,
+          "fg_pct": 47.6
         },
         "dunk": {
           "fga": 5,
           "fgm": 5,
           "fg_pct": 100.0
+        },
+        "self_created": {
+          "fga": 0,
+          "fgm": 0,
+          "fg_pct": 0.0
+        }
+      },
+      "q4_crunch_time": {
+        "q4_games": 8,
+        "q4_mpg": 5.4,
+        "q4_ppg": 2.9,
+        "q4_fg_pct": 46.7,
+        "q4_ts_pct": 60.7,
+        "q4_tov_pg": 0.1,
+        "q4_plus_minus_pg": -0.5
+      }
+    },
+    "法拉帝": {
+      "team": "新北中信特攻",
+      "number": "20",
+      "position": "PowerForwardAndCenter",
+      "games_played": 7,
+      "mpg": 35.6,
+      "ppg": 21.9,
+      "point_composition": {
+        "paint_pct": 58.8,
+        "paint_ppg": 12.9,
+        "three_pt_pct": 13.7,
+        "three_pt_ppg": 3.0,
+        "mid_range_pct": 1.3,
+        "mid_range_ppg": 0.3,
+        "free_throw_pct": 26.1,
+        "free_throw_ppg": 5.7
+      },
+      "tactical_situations": {
+        "fast_break": {
+          "ppg": 3.1,
+          "share_pct": 14.4,
+          "fg_pct": 100.0
+        },
+        "second_chance": {
+          "ppg": 3.1,
+          "share_pct": 14.4,
+          "fg_pct": 100.0
+        },
+        "points_off_tov": {
+          "ppg": 3.3,
+          "share_pct": 15.0
+        }
+      },
+      "finishing_breakdown": {
+        "jump_shot_total": {
+          "fga": 31,
+          "fgm": 7,
+          "fg_pct": 22.6
+        },
+        "two_jump_shot": {
+          "fga": 5,
+          "fgm": 0,
+          "fg_pct": 0.0
+        },
+        "three_jump_shot": {
+          "fga": 26,
+          "fgm": 7,
+          "fg_pct": 26.9
+        },
+        "layup": {
+          "fga": 35,
+          "fgm": 24,
+          "fg_pct": 68.6
+        },
+        "dunk": {
+          "fga": 8,
+          "fgm": 7,
+          "fg_pct": 87.5
         },
         "self_created": {
           "fga": 0,
@@ -3897,86 +3972,11 @@
       },
       "q4_crunch_time": {
         "q4_games": 7,
-        "q4_mpg": 5.5,
-        "q4_ppg": 2.7,
-        "q4_fg_pct": 42.9,
-        "q4_ts_pct": 55.6,
+        "q4_mpg": 8.8,
+        "q4_ppg": 5.3,
+        "q4_fg_pct": 43.5,
+        "q4_ts_pct": 55.9,
         "q4_tov_pg": 0.1,
-        "q4_plus_minus_pg": -1.0
-      }
-    },
-    "法拉帝": {
-      "team": "新北中信特攻",
-      "number": "20",
-      "position": "PowerForwardAndCenter",
-      "games_played": 6,
-      "mpg": 35.1,
-      "ppg": 22.0,
-      "point_composition": {
-        "paint_pct": 62.1,
-        "paint_ppg": 13.7,
-        "three_pt_pct": 11.4,
-        "three_pt_ppg": 2.5,
-        "mid_range_pct": 0.0,
-        "mid_range_ppg": 0.0,
-        "free_throw_pct": 26.5,
-        "free_throw_ppg": 5.8
-      },
-      "tactical_situations": {
-        "fast_break": {
-          "ppg": 3.7,
-          "share_pct": 16.7,
-          "fg_pct": 100.0
-        },
-        "second_chance": {
-          "ppg": 3.2,
-          "share_pct": 14.4,
-          "fg_pct": 100.0
-        },
-        "points_off_tov": {
-          "ppg": 3.8,
-          "share_pct": 17.4
-        }
-      },
-      "finishing_breakdown": {
-        "jump_shot_total": {
-          "fga": 29,
-          "fgm": 5,
-          "fg_pct": 17.2
-        },
-        "two_jump_shot": {
-          "fga": 5,
-          "fgm": 0,
-          "fg_pct": 0.0
-        },
-        "three_jump_shot": {
-          "fga": 24,
-          "fgm": 5,
-          "fg_pct": 20.8
-        },
-        "layup": {
-          "fga": 30,
-          "fgm": 22,
-          "fg_pct": 73.3
-        },
-        "dunk": {
-          "fga": 7,
-          "fgm": 7,
-          "fg_pct": 100.0
-        },
-        "self_created": {
-          "fga": 0,
-          "fgm": 0,
-          "fg_pct": 0.0
-        }
-      },
-      "q4_crunch_time": {
-        "q4_games": 6,
-        "q4_mpg": 8.7,
-        "q4_ppg": 4.7,
-        "q4_fg_pct": 40.0,
-        "q4_ts_pct": 51.8,
-        "q4_tov_pg": 0.0,
         "q4_plus_minus_pg": -0.7
       }
     },
@@ -3984,14 +3984,14 @@
       "team": "新北中信特攻",
       "number": "24",
       "position": "PointGuardAndShootingGuard",
-      "games_played": 8,
-      "mpg": 19.2,
-      "ppg": 4.9,
+      "games_played": 9,
+      "mpg": 18.2,
+      "ppg": 4.3,
       "point_composition": {
         "paint_pct": 10.3,
-        "paint_ppg": 0.5,
+        "paint_ppg": 0.4,
         "three_pt_pct": 84.6,
-        "three_pt_ppg": 4.1,
+        "three_pt_ppg": 3.7,
         "mid_range_pct": 5.1,
         "mid_range_ppg": 0.2,
         "free_throw_pct": 0.0,
@@ -3999,35 +3999,35 @@
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 0.4,
+          "ppg": 0.3,
           "share_pct": 7.7,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 0.4,
+          "ppg": 0.3,
           "share_pct": 7.7,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 0.9,
+          "ppg": 0.8,
           "share_pct": 17.9
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 34,
+          "fga": 37,
           "fgm": 12,
-          "fg_pct": 35.3
+          "fg_pct": 32.4
         },
         "two_jump_shot": {
-          "fga": 8,
+          "fga": 10,
           "fgm": 1,
-          "fg_pct": 12.5
+          "fg_pct": 10.0
         },
         "three_jump_shot": {
-          "fga": 26,
+          "fga": 27,
           "fgm": 11,
-          "fg_pct": 42.3
+          "fg_pct": 40.7
         },
         "layup": {
           "fga": 3,
@@ -4059,55 +4059,55 @@
       "team": "新北中信特攻",
       "number": "61",
       "position": "PowerForward",
-      "games_played": 8,
-      "mpg": 33.2,
-      "ppg": 17.1,
+      "games_played": 9,
+      "mpg": 33.1,
+      "ppg": 17.4,
       "point_composition": {
-        "paint_pct": 46.7,
-        "paint_ppg": 8.0,
-        "three_pt_pct": 26.3,
-        "three_pt_ppg": 4.5,
-        "mid_range_pct": 14.6,
-        "mid_range_ppg": 2.5,
-        "free_throw_pct": 12.4,
-        "free_throw_ppg": 2.1
+        "paint_pct": 48.4,
+        "paint_ppg": 8.4,
+        "three_pt_pct": 24.8,
+        "three_pt_ppg": 4.3,
+        "mid_range_pct": 12.7,
+        "mid_range_ppg": 2.2,
+        "free_throw_pct": 14.0,
+        "free_throw_ppg": 2.4
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 3.0,
-          "share_pct": 17.5,
+          "ppg": 3.1,
+          "share_pct": 17.8,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 3.4,
-          "share_pct": 19.7,
+          "ppg": 3.3,
+          "share_pct": 19.1,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 3.2,
-          "share_pct": 19.0
+          "ppg": 3.3,
+          "share_pct": 19.1
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 71,
-          "fgm": 23,
-          "fg_pct": 32.4
+          "fga": 81,
+          "fgm": 26,
+          "fg_pct": 32.1
         },
         "two_jump_shot": {
-          "fga": 22,
-          "fgm": 11,
-          "fg_pct": 50.0
+          "fga": 28,
+          "fgm": 13,
+          "fg_pct": 46.4
         },
         "three_jump_shot": {
-          "fga": 49,
-          "fgm": 12,
+          "fga": 53,
+          "fgm": 13,
           "fg_pct": 24.5
         },
         "layup": {
-          "fga": 41,
-          "fgm": 23,
-          "fg_pct": 56.1
+          "fga": 44,
+          "fgm": 25,
+          "fg_pct": 56.8
         },
         "dunk": {
           "fga": 2,
@@ -4115,19 +4115,19 @@
           "fg_pct": 100.0
         },
         "self_created": {
-          "fga": 8,
-          "fgm": 6,
-          "fg_pct": 75.0
+          "fga": 10,
+          "fgm": 7,
+          "fg_pct": 70.0
         }
       },
       "q4_crunch_time": {
-        "q4_games": 8,
+        "q4_games": 9,
         "q4_mpg": 9.1,
-        "q4_ppg": 6.0,
-        "q4_fg_pct": 38.1,
-        "q4_ts_pct": 48.9,
-        "q4_tov_pg": 0.4,
-        "q4_plus_minus_pg": -0.4
+        "q4_ppg": 5.6,
+        "q4_fg_pct": 37.8,
+        "q4_ts_pct": 48.0,
+        "q4_tov_pg": 0.3,
+        "q4_plus_minus_pg": -0.9
       }
     },
     "曾文鼎": {
@@ -4209,15 +4209,15 @@
       "team": "新北中信特攻",
       "number": "77",
       "position": "PointGuardAndShootingGuard",
-      "games_played": 6,
-      "mpg": 11.1,
-      "ppg": 2.2,
+      "games_played": 7,
+      "mpg": 11.2,
+      "ppg": 2.6,
       "point_composition": {
-        "paint_pct": 15.4,
-        "paint_ppg": 0.3,
-        "three_pt_pct": 69.2,
-        "three_pt_ppg": 1.5,
-        "mid_range_pct": 15.4,
+        "paint_pct": 22.2,
+        "paint_ppg": 0.6,
+        "three_pt_pct": 66.7,
+        "three_pt_ppg": 1.7,
+        "mid_range_pct": 11.1,
         "mid_range_ppg": 0.3,
         "free_throw_pct": 0.0,
         "free_throw_ppg": 0.0
@@ -4234,30 +4234,30 @@
           "fg_pct": 0.0
         },
         "points_off_tov": {
-          "ppg": 0.5,
-          "share_pct": 23.1
+          "ppg": 0.7,
+          "share_pct": 27.8
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 15,
-          "fgm": 4,
-          "fg_pct": 26.7
+          "fga": 19,
+          "fgm": 5,
+          "fg_pct": 26.3
         },
         "two_jump_shot": {
-          "fga": 1,
+          "fga": 2,
           "fgm": 1,
-          "fg_pct": 100.0
+          "fg_pct": 50.0
         },
         "three_jump_shot": {
-          "fga": 14,
-          "fgm": 3,
-          "fg_pct": 21.4
+          "fga": 17,
+          "fgm": 4,
+          "fg_pct": 23.5
         },
         "layup": {
-          "fga": 3,
-          "fgm": 1,
-          "fg_pct": 33.3
+          "fga": 4,
+          "fgm": 2,
+          "fg_pct": 50.0
         },
         "dunk": {
           "fga": 0,
@@ -4265,19 +4265,19 @@
           "fg_pct": 0.0
         },
         "self_created": {
-          "fga": 1,
+          "fga": 2,
           "fgm": 1,
-          "fg_pct": 100.0
+          "fg_pct": 50.0
         }
       },
       "q4_crunch_time": {
-        "q4_games": 3,
-        "q4_mpg": 2.8,
-        "q4_ppg": 1.7,
-        "q4_fg_pct": 50.0,
-        "q4_ts_pct": 62.5,
+        "q4_games": 4,
+        "q4_mpg": 3.1,
+        "q4_ppg": 2.0,
+        "q4_fg_pct": 60.0,
+        "q4_ts_pct": 80.0,
         "q4_tov_pg": 0.0,
-        "q4_plus_minus_pg": -6.0
+        "q4_plus_minus_pg": -3.0
       }
     },
     "喬納森": {
@@ -5259,17 +5259,17 @@
       "team": "高雄全家海神",
       "number": "8",
       "position": "ShootingGuardAndSmallForward",
-      "games_played": 3,
-      "mpg": 19.5,
-      "ppg": 4.7,
+      "games_played": 4,
+      "mpg": 18.8,
+      "ppg": 3.8,
       "point_composition": {
-        "paint_pct": 14.3,
-        "paint_ppg": 0.7,
-        "three_pt_pct": 64.3,
-        "three_pt_ppg": 3.0,
+        "paint_pct": 13.3,
+        "paint_ppg": 0.5,
+        "three_pt_pct": 60.0,
+        "three_pt_ppg": 2.2,
         "mid_range_pct": 0.0,
         "mid_range_ppg": 0.0,
-        "free_throw_pct": 21.4,
+        "free_throw_pct": 26.7,
         "free_throw_ppg": 1.0
       },
       "tactical_situations": {
@@ -5279,20 +5279,20 @@
           "fg_pct": 0.0
         },
         "second_chance": {
-          "ppg": 2.0,
-          "share_pct": 42.9,
+          "ppg": 1.5,
+          "share_pct": 40.0,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 1.0,
-          "share_pct": 21.4
+          "ppg": 0.8,
+          "share_pct": 20.0
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 8,
+          "fga": 10,
           "fgm": 3,
-          "fg_pct": 37.5
+          "fg_pct": 30.0
         },
         "two_jump_shot": {
           "fga": 0,
@@ -5300,14 +5300,14 @@
           "fg_pct": 0.0
         },
         "three_jump_shot": {
-          "fga": 8,
+          "fga": 10,
           "fgm": 3,
-          "fg_pct": 37.5
+          "fg_pct": 30.0
         },
         "layup": {
-          "fga": 5,
+          "fga": 7,
           "fgm": 1,
-          "fg_pct": 20.0
+          "fg_pct": 14.3
         },
         "dunk": {
           "fga": 0,
@@ -5321,68 +5321,68 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 3,
-        "q4_mpg": 5.7,
+        "q4_games": 4,
+        "q4_mpg": 4.8,
         "q4_ppg": 0.0,
         "q4_fg_pct": 0.0,
         "q4_ts_pct": 0.0,
-        "q4_tov_pg": 0.3,
-        "q4_plus_minus_pg": 1.0
+        "q4_tov_pg": 0.2,
+        "q4_plus_minus_pg": -0.5
       }
     },
     "林庭謙": {
       "team": "臺北台新戰神",
       "number": "0",
       "position": "ShootingGuard",
-      "games_played": 6,
-      "mpg": 39.2,
-      "ppg": 19.5,
+      "games_played": 7,
+      "mpg": 39.8,
+      "ppg": 19.1,
       "point_composition": {
-        "paint_pct": 29.1,
-        "paint_ppg": 5.7,
-        "three_pt_pct": 46.2,
+        "paint_pct": 26.9,
+        "paint_ppg": 5.1,
+        "three_pt_pct": 47.0,
         "three_pt_ppg": 9.0,
-        "mid_range_pct": 5.1,
-        "mid_range_ppg": 1.0,
-        "free_throw_pct": 19.7,
-        "free_throw_ppg": 3.8
+        "mid_range_pct": 6.0,
+        "mid_range_ppg": 1.1,
+        "free_throw_pct": 20.1,
+        "free_throw_ppg": 3.9
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 1.2,
-          "share_pct": 6.0,
+          "ppg": 1.0,
+          "share_pct": 5.2,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 1.3,
-          "share_pct": 6.8,
+          "ppg": 1.4,
+          "share_pct": 7.5,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 1.5,
-          "share_pct": 7.7
+          "ppg": 1.3,
+          "share_pct": 6.7
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 66,
-          "fgm": 23,
-          "fg_pct": 34.8
+          "fga": 80,
+          "fgm": 27,
+          "fg_pct": 33.8
         },
         "two_jump_shot": {
-          "fga": 15,
-          "fgm": 5,
+          "fga": 18,
+          "fgm": 6,
           "fg_pct": 33.3
         },
         "three_jump_shot": {
-          "fga": 51,
-          "fgm": 18,
-          "fg_pct": 35.3
+          "fga": 62,
+          "fgm": 21,
+          "fg_pct": 33.9
         },
         "layup": {
-          "fga": 22,
-          "fgm": 14,
-          "fg_pct": 63.6
+          "fga": 23,
+          "fgm": 15,
+          "fg_pct": 65.2
         },
         "dunk": {
           "fga": 0,
@@ -5390,37 +5390,37 @@
           "fg_pct": 0.0
         },
         "self_created": {
-          "fga": 23,
-          "fgm": 7,
-          "fg_pct": 30.4
+          "fga": 28,
+          "fgm": 8,
+          "fg_pct": 28.6
         }
       },
       "q4_crunch_time": {
-        "q4_games": 6,
-        "q4_mpg": 8.5,
+        "q4_games": 7,
+        "q4_mpg": 9.0,
         "q4_ppg": 3.3,
-        "q4_fg_pct": 37.5,
-        "q4_ts_pct": 56.3,
+        "q4_fg_pct": 35.0,
+        "q4_ts_pct": 52.8,
         "q4_tov_pg": 0.0,
-        "q4_plus_minus_pg": 0.5
+        "q4_plus_minus_pg": 0.1
       }
     },
     "丁聖儒": {
       "team": "臺北台新戰神",
       "number": "2",
       "position": "PointGuard",
-      "games_played": 6,
-      "mpg": 28.5,
-      "ppg": 8.2,
+      "games_played": 7,
+      "mpg": 27.1,
+      "ppg": 7.7,
       "point_composition": {
-        "paint_pct": 8.2,
-        "paint_ppg": 0.7,
-        "three_pt_pct": 67.3,
-        "three_pt_ppg": 5.5,
-        "mid_range_pct": 8.2,
-        "mid_range_ppg": 0.7,
-        "free_throw_pct": 16.3,
-        "free_throw_ppg": 1.3
+        "paint_pct": 11.1,
+        "paint_ppg": 0.9,
+        "three_pt_pct": 66.7,
+        "three_pt_ppg": 5.1,
+        "mid_range_pct": 7.4,
+        "mid_range_ppg": 0.6,
+        "free_throw_pct": 14.8,
+        "free_throw_ppg": 1.1
       },
       "tactical_situations": {
         "fast_break": {
@@ -5429,20 +5429,20 @@
           "fg_pct": 0.0
         },
         "second_chance": {
-          "ppg": 0.8,
-          "share_pct": 10.2,
+          "ppg": 0.7,
+          "share_pct": 9.3,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 0.8,
-          "share_pct": 10.2
+          "ppg": 1.0,
+          "share_pct": 13.0
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 28,
-          "fgm": 13,
-          "fg_pct": 46.4
+          "fga": 32,
+          "fgm": 14,
+          "fg_pct": 43.8
         },
         "two_jump_shot": {
           "fga": 5,
@@ -5450,14 +5450,14 @@
           "fg_pct": 40.0
         },
         "three_jump_shot": {
-          "fga": 23,
-          "fgm": 11,
-          "fg_pct": 47.8
+          "fga": 27,
+          "fgm": 12,
+          "fg_pct": 44.4
         },
         "layup": {
-          "fga": 4,
-          "fgm": 2,
-          "fg_pct": 50.0
+          "fga": 5,
+          "fgm": 3,
+          "fg_pct": 60.0
         },
         "dunk": {
           "fga": 0,
@@ -5465,33 +5465,33 @@
           "fg_pct": 0.0
         },
         "self_created": {
-          "fga": 10,
+          "fga": 12,
           "fgm": 6,
-          "fg_pct": 60.0
+          "fg_pct": 50.0
         }
       },
       "q4_crunch_time": {
-        "q4_games": 6,
-        "q4_mpg": 7.8,
-        "q4_ppg": 2.0,
-        "q4_fg_pct": 66.7,
-        "q4_ts_pct": 87.2,
-        "q4_tov_pg": 0.5,
-        "q4_plus_minus_pg": -2.3
+        "q4_games": 7,
+        "q4_mpg": 7.6,
+        "q4_ppg": 2.1,
+        "q4_fg_pct": 62.5,
+        "q4_ts_pct": 84.5,
+        "q4_tov_pg": 0.4,
+        "q4_plus_minus_pg": -2.7
       }
     },
     "江均": {
       "team": "臺北台新戰神",
       "number": "6",
       "position": "SmallForward",
-      "games_played": 4,
-      "mpg": 5.8,
-      "ppg": 0.8,
+      "games_played": 5,
+      "mpg": 5.0,
+      "ppg": 0.6,
       "point_composition": {
         "paint_pct": 0.0,
         "paint_ppg": 0.0,
         "three_pt_pct": 100.0,
-        "three_pt_ppg": 0.8,
+        "three_pt_ppg": 0.6,
         "mid_range_pct": 0.0,
         "mid_range_ppg": 0.0,
         "free_throw_pct": 0.0,
@@ -5559,18 +5559,18 @@
       "team": "臺北台新戰神",
       "number": "7",
       "position": "PowerForward",
-      "games_played": 6,
+      "games_played": 7,
       "mpg": 8.0,
-      "ppg": 2.5,
+      "ppg": 2.1,
       "point_composition": {
         "paint_pct": 40.0,
-        "paint_ppg": 1.0,
+        "paint_ppg": 0.9,
         "three_pt_pct": 40.0,
-        "three_pt_ppg": 1.0,
+        "three_pt_ppg": 0.9,
         "mid_range_pct": 13.3,
         "mid_range_ppg": 0.3,
         "free_throw_pct": 6.7,
-        "free_throw_ppg": 0.2
+        "free_throw_ppg": 0.1
       },
       "tactical_situations": {
         "fast_break": {
@@ -5579,7 +5579,7 @@
           "fg_pct": 0.0
         },
         "second_chance": {
-          "ppg": 1.0,
+          "ppg": 0.9,
           "share_pct": 40.0,
           "fg_pct": 100.0
         },
@@ -5590,9 +5590,9 @@
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 12,
+          "fga": 14,
           "fgm": 4,
-          "fg_pct": 33.3
+          "fg_pct": 28.6
         },
         "two_jump_shot": {
           "fga": 4,
@@ -5600,9 +5600,9 @@
           "fg_pct": 50.0
         },
         "three_jump_shot": {
-          "fga": 8,
+          "fga": 10,
           "fgm": 2,
-          "fg_pct": 25.0
+          "fg_pct": 20.0
         },
         "layup": {
           "fga": 2,
@@ -5709,14 +5709,14 @@
       "team": "臺北台新戰神",
       "number": "14",
       "position": "ShootingGuard",
-      "games_played": 2,
-      "mpg": 23.4,
-      "ppg": 7.5,
+      "games_played": 3,
+      "mpg": 18.7,
+      "ppg": 6.0,
       "point_composition": {
         "paint_pct": 0.0,
         "paint_ppg": 0.0,
         "three_pt_pct": 100.0,
-        "three_pt_ppg": 7.5,
+        "three_pt_ppg": 6.0,
         "mid_range_pct": 0.0,
         "mid_range_ppg": 0.0,
         "free_throw_pct": 0.0,
@@ -5734,15 +5734,15 @@
           "fg_pct": 0.0
         },
         "points_off_tov": {
-          "ppg": 1.5,
-          "share_pct": 20.0
+          "ppg": 1.0,
+          "share_pct": 16.7
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 11,
-          "fgm": 5,
-          "fg_pct": 45.5
+          "fga": 13,
+          "fgm": 6,
+          "fg_pct": 46.2
         },
         "two_jump_shot": {
           "fga": 0,
@@ -5750,9 +5750,9 @@
           "fg_pct": 0.0
         },
         "three_jump_shot": {
-          "fga": 11,
-          "fgm": 5,
-          "fg_pct": 45.5
+          "fga": 13,
+          "fgm": 6,
+          "fg_pct": 46.2
         },
         "layup": {
           "fga": 0,
@@ -5859,40 +5859,40 @@
       "team": "臺北台新戰神",
       "number": "25",
       "position": "PointGuard",
-      "games_played": 4,
-      "mpg": 37.6,
-      "ppg": 17.5,
+      "games_played": 5,
+      "mpg": 38.2,
+      "ppg": 18.2,
       "point_composition": {
-        "paint_pct": 40.0,
-        "paint_ppg": 7.0,
-        "three_pt_pct": 51.4,
+        "paint_pct": 39.6,
+        "paint_ppg": 7.2,
+        "three_pt_pct": 49.5,
         "three_pt_ppg": 9.0,
-        "mid_range_pct": 2.9,
-        "mid_range_ppg": 0.5,
-        "free_throw_pct": 5.7,
-        "free_throw_ppg": 1.0
+        "mid_range_pct": 2.2,
+        "mid_range_ppg": 0.4,
+        "free_throw_pct": 8.8,
+        "free_throw_ppg": 1.6
       },
       "tactical_situations": {
         "fast_break": {
           "ppg": 1.8,
-          "share_pct": 10.0,
+          "share_pct": 9.9,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 1.0,
-          "share_pct": 5.7,
+          "ppg": 1.4,
+          "share_pct": 7.7,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 1.2,
-          "share_pct": 7.1
+          "ppg": 1.0,
+          "share_pct": 5.5
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 27,
-          "fgm": 13,
-          "fg_pct": 48.1
+          "fga": 33,
+          "fgm": 16,
+          "fg_pct": 48.5
         },
         "two_jump_shot": {
           "fga": 3,
@@ -5900,14 +5900,14 @@
           "fg_pct": 33.3
         },
         "three_jump_shot": {
-          "fga": 24,
-          "fgm": 12,
+          "fga": 30,
+          "fgm": 15,
           "fg_pct": 50.0
         },
         "layup": {
-          "fga": 16,
-          "fgm": 13,
-          "fg_pct": 81.2
+          "fga": 21,
+          "fgm": 15,
+          "fg_pct": 71.4
         },
         "dunk": {
           "fga": 0,
@@ -5915,18 +5915,18 @@
           "fg_pct": 0.0
         },
         "self_created": {
-          "fga": 9,
-          "fgm": 7,
-          "fg_pct": 77.8
+          "fga": 11,
+          "fgm": 8,
+          "fg_pct": 72.7
         }
       },
       "q4_crunch_time": {
-        "q4_games": 4,
-        "q4_mpg": 9.7,
-        "q4_ppg": 6.5,
+        "q4_games": 5,
+        "q4_mpg": 9.4,
+        "q4_ppg": 6.2,
         "q4_fg_pct": 66.7,
-        "q4_ts_pct": 81.9,
-        "q4_tov_pg": 1.2,
+        "q4_ts_pct": 80.2,
+        "q4_tov_pg": 1.0,
         "q4_plus_minus_pg": 0.8
       }
     },
@@ -5934,40 +5934,40 @@
       "team": "臺北台新戰神",
       "number": "33",
       "position": "SmallForward",
-      "games_played": 6,
-      "mpg": 38.6,
-      "ppg": 14.7,
+      "games_played": 7,
+      "mpg": 38.9,
+      "ppg": 14.6,
       "point_composition": {
-        "paint_pct": 38.6,
-        "paint_ppg": 5.7,
-        "three_pt_pct": 44.3,
-        "three_pt_ppg": 6.5,
-        "mid_range_pct": 4.5,
-        "mid_range_ppg": 0.7,
-        "free_throw_pct": 12.5,
-        "free_throw_ppg": 1.8
+        "paint_pct": 41.2,
+        "paint_ppg": 6.0,
+        "three_pt_pct": 41.2,
+        "three_pt_ppg": 6.0,
+        "mid_range_pct": 3.9,
+        "mid_range_ppg": 0.6,
+        "free_throw_pct": 13.7,
+        "free_throw_ppg": 2.0
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 1.5,
-          "share_pct": 10.2,
+          "ppg": 1.3,
+          "share_pct": 8.8,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 2.8,
-          "share_pct": 19.3,
+          "ppg": 2.4,
+          "share_pct": 16.7,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 2.0,
-          "share_pct": 13.6
+          "ppg": 1.7,
+          "share_pct": 11.8
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 48,
-          "fgm": 16,
-          "fg_pct": 33.3
+          "fga": 54,
+          "fgm": 17,
+          "fg_pct": 31.5
         },
         "two_jump_shot": {
           "fga": 12,
@@ -5975,14 +5975,14 @@
           "fg_pct": 25.0
         },
         "three_jump_shot": {
-          "fga": 36,
-          "fgm": 13,
-          "fg_pct": 36.1
+          "fga": 42,
+          "fgm": 14,
+          "fg_pct": 33.3
         },
         "layup": {
-          "fga": 17,
-          "fgm": 9,
-          "fg_pct": 52.9
+          "fga": 20,
+          "fgm": 11,
+          "fg_pct": 55.0
         },
         "dunk": {
           "fga": 6,
@@ -5996,68 +5996,68 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 6,
-        "q4_mpg": 9.2,
-        "q4_ppg": 5.0,
-        "q4_fg_pct": 52.6,
-        "q4_ts_pct": 66.6,
-        "q4_tov_pg": 1.2,
-        "q4_plus_minus_pg": 0.7
+        "q4_games": 7,
+        "q4_mpg": 9.6,
+        "q4_ppg": 4.7,
+        "q4_fg_pct": 52.4,
+        "q4_ts_pct": 65.0,
+        "q4_tov_pg": 1.3,
+        "q4_plus_minus_pg": 0.3
       }
     },
     "馬利": {
       "team": "臺北台新戰神",
       "number": "34",
       "position": "Center",
-      "games_played": 6,
-      "mpg": 31.9,
-      "ppg": 19.5,
+      "games_played": 7,
+      "mpg": 31.4,
+      "ppg": 18.4,
       "point_composition": {
-        "paint_pct": 49.6,
-        "paint_ppg": 9.7,
-        "three_pt_pct": 30.8,
+        "paint_pct": 46.5,
+        "paint_ppg": 8.6,
+        "three_pt_pct": 32.6,
         "three_pt_ppg": 6.0,
-        "mid_range_pct": 3.4,
-        "mid_range_ppg": 0.7,
-        "free_throw_pct": 16.2,
-        "free_throw_ppg": 3.2
+        "mid_range_pct": 4.7,
+        "mid_range_ppg": 0.9,
+        "free_throw_pct": 16.3,
+        "free_throw_ppg": 3.0
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 0.7,
-          "share_pct": 3.4,
+          "ppg": 0.6,
+          "share_pct": 3.1,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 4.2,
-          "share_pct": 21.4,
+          "ppg": 3.6,
+          "share_pct": 19.4,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 1.3,
-          "share_pct": 6.8
+          "ppg": 1.1,
+          "share_pct": 6.2
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 49,
-          "fgm": 20,
-          "fg_pct": 40.8
+          "fga": 56,
+          "fgm": 23,
+          "fg_pct": 41.1
         },
         "two_jump_shot": {
-          "fga": 19,
-          "fgm": 8,
-          "fg_pct": 42.1
+          "fga": 22,
+          "fgm": 9,
+          "fg_pct": 40.9
         },
         "three_jump_shot": {
-          "fga": 30,
-          "fgm": 12,
-          "fg_pct": 40.0
+          "fga": 34,
+          "fgm": 14,
+          "fg_pct": 41.2
         },
         "layup": {
-          "fga": 32,
-          "fgm": 14,
-          "fg_pct": 43.8
+          "fga": 35,
+          "fgm": 15,
+          "fg_pct": 42.9
         },
         "dunk": {
           "fga": 1,
@@ -6071,13 +6071,13 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 6,
-        "q4_mpg": 8.7,
-        "q4_ppg": 6.7,
-        "q4_fg_pct": 59.3,
-        "q4_ts_pct": 71.7,
-        "q4_tov_pg": 0.3,
-        "q4_plus_minus_pg": 3.2
+        "q4_games": 7,
+        "q4_mpg": 8.9,
+        "q4_ppg": 6.3,
+        "q4_fg_pct": 58.1,
+        "q4_ts_pct": 69.0,
+        "q4_tov_pg": 0.4,
+        "q4_plus_minus_pg": 2.7
       }
     },
     "傅友": {
@@ -6609,45 +6609,45 @@
       "team": "臺北台新戰神",
       "number": "10",
       "position": "PowerForward",
-      "games_played": 4,
-      "mpg": 25.1,
-      "ppg": 14.0,
+      "games_played": 5,
+      "mpg": 25.2,
+      "ppg": 13.2,
       "point_composition": {
-        "paint_pct": 75.0,
-        "paint_ppg": 10.5,
-        "three_pt_pct": 5.4,
-        "three_pt_ppg": 0.8,
-        "mid_range_pct": 0.0,
-        "mid_range_ppg": 0.0,
-        "free_throw_pct": 19.6,
-        "free_throw_ppg": 2.8
+        "paint_pct": 75.8,
+        "paint_ppg": 10.0,
+        "three_pt_pct": 4.5,
+        "three_pt_ppg": 0.6,
+        "mid_range_pct": 3.0,
+        "mid_range_ppg": 0.4,
+        "free_throw_pct": 16.7,
+        "free_throw_ppg": 2.2
       },
       "tactical_situations": {
         "fast_break": {
-          "ppg": 1.5,
-          "share_pct": 10.7,
+          "ppg": 1.6,
+          "share_pct": 12.1,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 4.5,
-          "share_pct": 32.1,
+          "ppg": 4.4,
+          "share_pct": 33.3,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 2.5,
-          "share_pct": 17.9
+          "ppg": 2.4,
+          "share_pct": 18.2
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 9,
-          "fgm": 2,
-          "fg_pct": 22.2
+          "fga": 10,
+          "fgm": 3,
+          "fg_pct": 30.0
         },
         "two_jump_shot": {
-          "fga": 4,
-          "fgm": 1,
-          "fg_pct": 25.0
+          "fga": 5,
+          "fgm": 2,
+          "fg_pct": 40.0
         },
         "three_jump_shot": {
           "fga": 5,
@@ -6660,24 +6660,24 @@
           "fg_pct": 50.0
         },
         "dunk": {
-          "fga": 9,
-          "fgm": 7,
-          "fg_pct": 77.8
+          "fga": 12,
+          "fgm": 10,
+          "fg_pct": 83.3
         },
         "self_created": {
-          "fga": 1,
-          "fgm": 1,
+          "fga": 2,
+          "fgm": 2,
           "fg_pct": 100.0
         }
       },
       "q4_crunch_time": {
-        "q4_games": 4,
-        "q4_mpg": 4.8,
-        "q4_ppg": 1.5,
+        "q4_games": 5,
+        "q4_mpg": 4.9,
+        "q4_ppg": 1.2,
         "q4_fg_pct": 37.5,
         "q4_ts_pct": 37.5,
-        "q4_tov_pg": 0.5,
-        "q4_plus_minus_pg": -1.2
+        "q4_tov_pg": 0.4,
+        "q4_plus_minus_pg": -2.0
       }
     },
     "王晟霖": {
@@ -6834,16 +6834,16 @@
       "team": "臺北台新戰神",
       "number": "62",
       "position": "Center",
-      "games_played": 3,
-      "mpg": 8.9,
-      "ppg": 3.7,
+      "games_played": 4,
+      "mpg": 11.5,
+      "ppg": 4.5,
       "point_composition": {
-        "paint_pct": 0.0,
-        "paint_ppg": 0.0,
-        "three_pt_pct": 81.8,
+        "paint_pct": 22.2,
+        "paint_ppg": 1.0,
+        "three_pt_pct": 66.7,
         "three_pt_ppg": 3.0,
-        "mid_range_pct": 18.2,
-        "mid_range_ppg": 0.7,
+        "mid_range_pct": 11.1,
+        "mid_range_ppg": 0.5,
         "free_throw_pct": 0.0,
         "free_throw_ppg": 0.0
       },
@@ -6854,9 +6854,9 @@
           "fg_pct": 0.0
         },
         "second_chance": {
-          "ppg": 0.0,
-          "share_pct": 0.0,
-          "fg_pct": 0.0
+          "ppg": 0.5,
+          "share_pct": 11.1,
+          "fg_pct": 100.0
         },
         "points_off_tov": {
           "ppg": 0.0,
@@ -6865,9 +6865,9 @@
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 9,
-          "fgm": 4,
-          "fg_pct": 44.4
+          "fga": 14,
+          "fgm": 5,
+          "fg_pct": 35.7
         },
         "two_jump_shot": {
           "fga": 1,
@@ -6875,14 +6875,14 @@
           "fg_pct": 100.0
         },
         "three_jump_shot": {
-          "fga": 8,
-          "fgm": 3,
-          "fg_pct": 37.5
+          "fga": 13,
+          "fgm": 4,
+          "fg_pct": 30.8
         },
         "layup": {
-          "fga": 0,
-          "fgm": 0,
-          "fg_pct": 0.0
+          "fga": 1,
+          "fgm": 1,
+          "fg_pct": 100.0
         },
         "dunk": {
           "fga": 0,
@@ -6896,13 +6896,13 @@
         }
       },
       "q4_crunch_time": {
-        "q4_games": 1,
-        "q4_mpg": 3.7,
-        "q4_ppg": 2.0,
-        "q4_fg_pct": 50.0,
-        "q4_ts_pct": 50.0,
+        "q4_games": 2,
+        "q4_mpg": 4.7,
+        "q4_ppg": 2.5,
+        "q4_fg_pct": 66.7,
+        "q4_ts_pct": 83.3,
         "q4_tov_pg": 0.0,
-        "q4_plus_minus_pg": 1.0
+        "q4_plus_minus_pg": 2.0
       }
     },
     "吳家駿": {
@@ -7059,55 +7059,55 @@
       "team": "高雄全家海神",
       "number": "12",
       "position": "PointGuardAndShootingGuard",
-      "games_played": 4,
-      "mpg": 31.4,
-      "ppg": 19.8,
+      "games_played": 5,
+      "mpg": 31.0,
+      "ppg": 21.2,
       "point_composition": {
-        "paint_pct": 38.0,
-        "paint_ppg": 7.5,
-        "three_pt_pct": 30.4,
-        "three_pt_ppg": 6.0,
-        "mid_range_pct": 7.6,
-        "mid_range_ppg": 1.5,
-        "free_throw_pct": 24.1,
-        "free_throw_ppg": 4.8
+        "paint_pct": 43.4,
+        "paint_ppg": 9.2,
+        "three_pt_pct": 25.5,
+        "three_pt_ppg": 5.4,
+        "mid_range_pct": 5.7,
+        "mid_range_ppg": 1.2,
+        "free_throw_pct": 25.5,
+        "free_throw_ppg": 5.4
       },
       "tactical_situations": {
         "fast_break": {
           "ppg": 3.2,
-          "share_pct": 16.5,
+          "share_pct": 15.1,
           "fg_pct": 100.0
         },
         "second_chance": {
-          "ppg": 2.0,
-          "share_pct": 10.1,
+          "ppg": 1.6,
+          "share_pct": 7.5,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 4.2,
-          "share_pct": 21.5
+          "ppg": 4.0,
+          "share_pct": 18.9
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 34,
-          "fgm": 11,
-          "fg_pct": 32.4
+          "fga": 40,
+          "fgm": 13,
+          "fg_pct": 32.5
         },
         "two_jump_shot": {
-          "fga": 5,
-          "fgm": 3,
-          "fg_pct": 60.0
+          "fga": 6,
+          "fgm": 4,
+          "fg_pct": 66.7
         },
         "three_jump_shot": {
-          "fga": 29,
-          "fgm": 8,
-          "fg_pct": 27.6
+          "fga": 34,
+          "fgm": 9,
+          "fg_pct": 26.5
         },
         "layup": {
-          "fga": 26,
-          "fgm": 13,
-          "fg_pct": 50.0
+          "fga": 34,
+          "fgm": 20,
+          "fg_pct": 58.8
         },
         "dunk": {
           "fga": 4,
@@ -7115,19 +7115,19 @@
           "fg_pct": 50.0
         },
         "self_created": {
-          "fga": 7,
-          "fgm": 3,
-          "fg_pct": 42.9
+          "fga": 8,
+          "fgm": 4,
+          "fg_pct": 50.0
         }
       },
       "q4_crunch_time": {
-        "q4_games": 4,
+        "q4_games": 5,
         "q4_mpg": 8.4,
-        "q4_ppg": 3.8,
-        "q4_fg_pct": 33.3,
-        "q4_ts_pct": 42.5,
-        "q4_tov_pg": 0.5,
-        "q4_plus_minus_pg": 0.8
+        "q4_ppg": 3.6,
+        "q4_fg_pct": 35.3,
+        "q4_ts_pct": 43.9,
+        "q4_tov_pg": 0.4,
+        "q4_plus_minus_pg": 1.6
       }
     },
     "徐宏瑋": {
@@ -7884,14 +7884,14 @@
       "team": "臺北台新戰神",
       "number": "15",
       "position": "ShootingGuard",
-      "games_played": 1,
-      "mpg": 12.7,
-      "ppg": 3.0,
+      "games_played": 2,
+      "mpg": 8.4,
+      "ppg": 1.5,
       "point_composition": {
         "paint_pct": 0.0,
         "paint_ppg": 0.0,
         "three_pt_pct": 100.0,
-        "three_pt_ppg": 3.0,
+        "three_pt_ppg": 1.5,
         "mid_range_pct": 0.0,
         "mid_range_ppg": 0.0,
         "free_throw_pct": 0.0,
@@ -7915,9 +7915,9 @@
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 3,
+          "fga": 4,
           "fgm": 1,
-          "fg_pct": 33.3
+          "fg_pct": 25.0
         },
         "two_jump_shot": {
           "fga": 0,
@@ -7925,9 +7925,9 @@
           "fg_pct": 0.0
         },
         "three_jump_shot": {
-          "fga": 3,
+          "fga": 4,
           "fgm": 1,
-          "fg_pct": 33.3
+          "fg_pct": 25.0
         },
         "layup": {
           "fga": 0,
@@ -8184,18 +8184,18 @@
       "team": "福爾摩沙夢想家",
       "number": "50",
       "position": "PowerForward",
-      "games_played": 1,
+      "games_played": 2,
       "mpg": 29.7,
       "ppg": 23.0,
       "point_composition": {
-        "paint_pct": 34.8,
-        "paint_ppg": 8.0,
-        "three_pt_pct": 26.1,
-        "three_pt_ppg": 6.0,
-        "mid_range_pct": 8.7,
-        "mid_range_ppg": 2.0,
-        "free_throw_pct": 30.4,
-        "free_throw_ppg": 7.0
+        "paint_pct": 21.7,
+        "paint_ppg": 5.0,
+        "three_pt_pct": 32.6,
+        "three_pt_ppg": 7.5,
+        "mid_range_pct": 13.0,
+        "mid_range_ppg": 3.0,
+        "free_throw_pct": 32.6,
+        "free_throw_ppg": 7.5
       },
       "tactical_situations": {
         "fast_break": {
@@ -8204,30 +8204,30 @@
           "fg_pct": 0.0
         },
         "second_chance": {
-          "ppg": 5.0,
-          "share_pct": 21.7,
+          "ppg": 3.5,
+          "share_pct": 15.2,
           "fg_pct": 100.0
         },
         "points_off_tov": {
-          "ppg": 0.0,
-          "share_pct": 0.0
+          "ppg": 1.0,
+          "share_pct": 4.3
         }
       },
       "finishing_breakdown": {
         "jump_shot_total": {
-          "fga": 6,
-          "fgm": 3,
-          "fg_pct": 50.0
+          "fga": 18,
+          "fgm": 8,
+          "fg_pct": 44.4
         },
         "two_jump_shot": {
-          "fga": 3,
-          "fgm": 1,
+          "fga": 9,
+          "fgm": 3,
           "fg_pct": 33.3
         },
         "three_jump_shot": {
-          "fga": 3,
-          "fgm": 2,
-          "fg_pct": 66.7
+          "fga": 9,
+          "fgm": 5,
+          "fg_pct": 55.6
         },
         "layup": {
           "fga": 5,
@@ -8240,19 +8240,19 @@
           "fg_pct": 0.0
         },
         "self_created": {
-          "fga": 1,
-          "fgm": 0,
-          "fg_pct": 0.0
+          "fga": 4,
+          "fgm": 1,
+          "fg_pct": 25.0
         }
       },
       "q4_crunch_time": {
-        "q4_games": 1,
-        "q4_mpg": 10.5,
-        "q4_ppg": 13.0,
-        "q4_fg_pct": 40.0,
-        "q4_ts_pct": 53.3,
-        "q4_tov_pg": 0.0,
-        "q4_plus_minus_pg": 9.0
+        "q4_games": 2,
+        "q4_mpg": 11.2,
+        "q4_ppg": 9.5,
+        "q4_fg_pct": 42.9,
+        "q4_ts_pct": 57.1,
+        "q4_tov_pg": 0.5,
+        "q4_plus_minus_pg": 5.5
       }
     }
   },
@@ -8261,47 +8261,47 @@
       "meta": {
         "season": "2026-2027 例行賽",
         "stage": "2026-2027 例行賽",
-        "total_games": 26
+        "total_games": 28
       },
       "players": {
         "陳振傑": {
           "team": "福爾摩沙夢想家",
           "number": "0",
           "position": "ShootingGuard",
-          "games_played": 9,
-          "mpg": 23.0,
-          "ppg": 7.8,
+          "games_played": 10,
+          "mpg": 24.1,
+          "ppg": 8.1,
           "point_composition": {
-            "paint_pct": 31.4,
+            "paint_pct": 29.6,
             "paint_ppg": 2.4,
-            "three_pt_pct": 42.9,
-            "three_pt_ppg": 3.3,
-            "mid_range_pct": 11.4,
-            "mid_range_ppg": 0.9,
-            "free_throw_pct": 14.3,
-            "free_throw_ppg": 1.1
+            "three_pt_pct": 48.1,
+            "three_pt_ppg": 3.9,
+            "mid_range_pct": 9.9,
+            "mid_range_ppg": 0.8,
+            "free_throw_pct": 12.3,
+            "free_throw_ppg": 1.0
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 1.2,
-              "share_pct": 15.7,
+              "ppg": 1.1,
+              "share_pct": 13.6,
               "fg_pct": 100.0
             },
             "second_chance": {
               "ppg": 0.2,
-              "share_pct": 2.9,
+              "share_pct": 2.5,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 1.2,
-              "share_pct": 15.7
+              "ppg": 1.1,
+              "share_pct": 13.6
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 36,
-              "fgm": 12,
-              "fg_pct": 33.3
+              "fga": 43,
+              "fgm": 15,
+              "fg_pct": 34.9
             },
             "two_jump_shot": {
               "fga": 8,
@@ -8309,14 +8309,14 @@
               "fg_pct": 25.0
             },
             "three_jump_shot": {
-              "fga": 28,
-              "fgm": 10,
-              "fg_pct": 35.7
+              "fga": 35,
+              "fgm": 13,
+              "fg_pct": 37.1
             },
             "layup": {
-              "fga": 14,
-              "fgm": 7,
-              "fg_pct": 50.0
+              "fga": 15,
+              "fgm": 8,
+              "fg_pct": 53.3
             },
             "dunk": {
               "fga": 0,
@@ -8324,19 +8324,19 @@
               "fg_pct": 0.0
             },
             "self_created": {
-              "fga": 2,
-              "fgm": 0,
-              "fg_pct": 0.0
+              "fga": 3,
+              "fgm": 1,
+              "fg_pct": 33.3
             }
           },
           "q4_crunch_time": {
-            "q4_games": 8,
-            "q4_mpg": 6.1,
-            "q4_ppg": 0.8,
-            "q4_fg_pct": 28.6,
-            "q4_ts_pct": 38.1,
+            "q4_games": 9,
+            "q4_mpg": 6.3,
+            "q4_ppg": 1.0,
+            "q4_fg_pct": 30.0,
+            "q4_ts_pct": 41.4,
             "q4_tov_pg": 0.2,
-            "q4_plus_minus_pg": 1.0
+            "q4_plus_minus_pg": 0.8
           }
         },
         "馬建豪": {
@@ -8418,45 +8418,45 @@
           "team": "福爾摩沙夢想家",
           "number": "3",
           "position": "ShootingGuard",
-          "games_played": 9,
-          "mpg": 25.2,
-          "ppg": 9.9,
+          "games_played": 10,
+          "mpg": 26.1,
+          "ppg": 10.3,
           "point_composition": {
-            "paint_pct": 69.7,
-            "paint_ppg": 6.9,
-            "three_pt_pct": 6.7,
-            "three_pt_ppg": 0.7,
-            "mid_range_pct": 20.2,
-            "mid_range_ppg": 2.0,
-            "free_throw_pct": 3.4,
-            "free_throw_ppg": 0.3
+            "paint_pct": 71.8,
+            "paint_ppg": 7.4,
+            "three_pt_pct": 5.8,
+            "three_pt_ppg": 0.6,
+            "mid_range_pct": 17.5,
+            "mid_range_ppg": 1.8,
+            "free_throw_pct": 4.9,
+            "free_throw_ppg": 0.5
           },
           "tactical_situations": {
             "fast_break": {
               "ppg": 2.3,
-              "share_pct": 23.6,
+              "share_pct": 22.3,
               "fg_pct": 100.0
             },
             "second_chance": {
               "ppg": 0.4,
-              "share_pct": 4.5,
+              "share_pct": 3.9,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 0.7,
-              "share_pct": 6.7
+              "ppg": 0.8,
+              "share_pct": 7.8
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 49,
+              "fga": 50,
               "fgm": 13,
-              "fg_pct": 26.5
+              "fg_pct": 26.0
             },
             "two_jump_shot": {
-              "fga": 36,
+              "fga": 37,
               "fgm": 11,
-              "fg_pct": 30.6
+              "fg_pct": 29.7
             },
             "three_jump_shot": {
               "fga": 13,
@@ -8464,9 +8464,9 @@
               "fg_pct": 15.4
             },
             "layup": {
-              "fga": 29,
-              "fgm": 22,
-              "fg_pct": 75.9
+              "fga": 33,
+              "fgm": 25,
+              "fg_pct": 75.8
             },
             "dunk": {
               "fga": 0,
@@ -8480,13 +8480,13 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 7,
-            "q4_mpg": 5.2,
-            "q4_ppg": 2.0,
-            "q4_fg_pct": 50.0,
-            "q4_ts_pct": 50.0,
-            "q4_tov_pg": 0.3,
-            "q4_plus_minus_pg": -1.3
+            "q4_games": 8,
+            "q4_mpg": 5.7,
+            "q4_ppg": 2.2,
+            "q4_fg_pct": 56.2,
+            "q4_ts_pct": 56.2,
+            "q4_tov_pg": 0.2,
+            "q4_plus_minus_pg": -1.0
           }
         },
         "基德": {
@@ -8568,28 +8568,28 @@
           "team": "福爾摩沙夢想家",
           "number": "11",
           "position": "PointGuard",
-          "games_played": 9,
-          "mpg": 24.8,
-          "ppg": 14.4,
+          "games_played": 10,
+          "mpg": 24.0,
+          "ppg": 13.7,
           "point_composition": {
-            "paint_pct": 29.2,
-            "paint_ppg": 4.2,
-            "three_pt_pct": 32.3,
-            "three_pt_ppg": 4.7,
-            "mid_range_pct": 12.3,
-            "mid_range_ppg": 1.8,
-            "free_throw_pct": 26.2,
-            "free_throw_ppg": 3.8
+            "paint_pct": 27.7,
+            "paint_ppg": 3.8,
+            "three_pt_pct": 35.0,
+            "three_pt_ppg": 4.8,
+            "mid_range_pct": 11.7,
+            "mid_range_ppg": 1.6,
+            "free_throw_pct": 25.5,
+            "free_throw_ppg": 3.5
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 0.7,
-              "share_pct": 4.6,
+              "ppg": 0.6,
+              "share_pct": 4.4,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 1.1,
-              "share_pct": 7.7,
+              "ppg": 1.0,
+              "share_pct": 7.3,
               "fg_pct": 100.0
             },
             "points_off_tov": {
@@ -8599,9 +8599,9 @@
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 70,
-              "fgm": 29,
-              "fg_pct": 41.4
+              "fga": 74,
+              "fgm": 31,
+              "fg_pct": 41.9
             },
             "two_jump_shot": {
               "fga": 29,
@@ -8609,9 +8609,9 @@
               "fg_pct": 51.7
             },
             "three_jump_shot": {
-              "fga": 41,
-              "fgm": 14,
-              "fg_pct": 34.1
+              "fga": 45,
+              "fgm": 16,
+              "fg_pct": 35.6
             },
             "layup": {
               "fga": 12,
@@ -8630,13 +8630,13 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 9,
-            "q4_mpg": 8.1,
-            "q4_ppg": 5.0,
+            "q4_games": 10,
+            "q4_mpg": 7.7,
+            "q4_ppg": 4.5,
             "q4_fg_pct": 48.3,
             "q4_ts_pct": 64.8,
-            "q4_tov_pg": 1.0,
-            "q4_plus_minus_pg": 0.7
+            "q4_tov_pg": 0.9,
+            "q4_plus_minus_pg": 0.9
           }
         },
         "李德威": {
@@ -8718,33 +8718,33 @@
           "team": "福爾摩沙夢想家",
           "number": "34",
           "position": "Center",
-          "games_played": 9,
-          "mpg": 32.9,
-          "ppg": 11.8,
+          "games_played": 10,
+          "mpg": 32.5,
+          "ppg": 12.0,
           "point_composition": {
-            "paint_pct": 67.9,
-            "paint_ppg": 8.0,
-            "three_pt_pct": 2.8,
+            "paint_pct": 68.3,
+            "paint_ppg": 8.2,
+            "three_pt_pct": 2.5,
             "three_pt_ppg": 0.3,
-            "mid_range_pct": 5.7,
-            "mid_range_ppg": 0.7,
-            "free_throw_pct": 23.6,
-            "free_throw_ppg": 2.8
+            "mid_range_pct": 5.0,
+            "mid_range_ppg": 0.6,
+            "free_throw_pct": 24.2,
+            "free_throw_ppg": 2.9
           },
           "tactical_situations": {
             "fast_break": {
               "ppg": 0.4,
-              "share_pct": 3.8,
+              "share_pct": 3.3,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 2.1,
-              "share_pct": 17.9,
+              "ppg": 1.9,
+              "share_pct": 15.8,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 0.2,
-              "share_pct": 1.9
+              "ppg": 0.4,
+              "share_pct": 3.3
             }
           },
           "finishing_breakdown": {
@@ -8764,14 +8764,14 @@
               "fg_pct": 50.0
             },
             "layup": {
-              "fga": 13,
-              "fgm": 8,
-              "fg_pct": 61.5
+              "fga": 16,
+              "fgm": 11,
+              "fg_pct": 68.8
             },
             "dunk": {
-              "fga": 13,
+              "fga": 14,
               "fgm": 11,
-              "fg_pct": 84.6
+              "fg_pct": 78.6
             },
             "self_created": {
               "fga": 0,
@@ -8780,68 +8780,68 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 9,
-            "q4_mpg": 8.2,
-            "q4_ppg": 2.8,
-            "q4_fg_pct": 57.1,
-            "q4_ts_pct": 64.8,
-            "q4_tov_pg": 0.8,
-            "q4_plus_minus_pg": -1.0
+            "q4_games": 10,
+            "q4_mpg": 7.8,
+            "q4_ppg": 3.2,
+            "q4_fg_pct": 64.7,
+            "q4_ts_pct": 70.4,
+            "q4_tov_pg": 0.7,
+            "q4_plus_minus_pg": -1.4
           }
         },
         "霍爾曼": {
           "team": "福爾摩沙夢想家",
           "number": "35",
           "position": "PowerForward",
-          "games_played": 7,
-          "mpg": 29.7,
-          "ppg": 14.0,
+          "games_played": 8,
+          "mpg": 30.1,
+          "ppg": 13.1,
           "point_composition": {
-            "paint_pct": 46.9,
-            "paint_ppg": 6.6,
-            "three_pt_pct": 30.6,
-            "three_pt_ppg": 4.3,
-            "mid_range_pct": 4.1,
-            "mid_range_ppg": 0.6,
-            "free_throw_pct": 18.4,
-            "free_throw_ppg": 2.6
+            "paint_pct": 47.6,
+            "paint_ppg": 6.2,
+            "three_pt_pct": 31.4,
+            "three_pt_ppg": 4.1,
+            "mid_range_pct": 3.8,
+            "mid_range_ppg": 0.5,
+            "free_throw_pct": 17.1,
+            "free_throw_ppg": 2.2
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 2.3,
-              "share_pct": 16.3,
+              "ppg": 2.0,
+              "share_pct": 15.2,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 1.1,
-              "share_pct": 8.2,
+              "ppg": 1.0,
+              "share_pct": 7.6,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 2.1,
-              "share_pct": 15.3
+              "ppg": 1.9,
+              "share_pct": 14.3
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 67,
-              "fgm": 20,
-              "fg_pct": 29.9
+              "fga": 75,
+              "fgm": 21,
+              "fg_pct": 28.0
             },
             "two_jump_shot": {
-              "fga": 26,
+              "fga": 28,
               "fgm": 10,
-              "fg_pct": 38.5
+              "fg_pct": 35.7
             },
             "three_jump_shot": {
-              "fga": 41,
-              "fgm": 10,
-              "fg_pct": 24.4
+              "fga": 47,
+              "fgm": 11,
+              "fg_pct": 23.4
             },
             "layup": {
-              "fga": 11,
-              "fgm": 5,
-              "fg_pct": 45.5
+              "fga": 14,
+              "fgm": 7,
+              "fg_pct": 50.0
             },
             "dunk": {
               "fga": 7,
@@ -8855,68 +8855,68 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 7,
+            "q4_games": 8,
             "q4_mpg": 7.7,
-            "q4_ppg": 3.7,
-            "q4_fg_pct": 34.8,
-            "q4_ts_pct": 49.0,
-            "q4_tov_pg": 0.4,
-            "q4_plus_minus_pg": 0.3
+            "q4_ppg": 3.6,
+            "q4_fg_pct": 34.6,
+            "q4_ts_pct": 49.1,
+            "q4_tov_pg": 0.5,
+            "q4_plus_minus_pg": 1.1
           }
         },
         "蔣淯安": {
           "team": "福爾摩沙夢想家",
           "number": "41",
           "position": "PointGuard",
-          "games_played": 9,
+          "games_played": 10,
           "mpg": 32.2,
-          "ppg": 12.6,
+          "ppg": 12.2,
           "point_composition": {
-            "paint_pct": 26.5,
-            "paint_ppg": 3.3,
-            "three_pt_pct": 47.8,
-            "three_pt_ppg": 6.0,
-            "mid_range_pct": 5.3,
-            "mid_range_ppg": 0.7,
-            "free_throw_pct": 20.4,
-            "free_throw_ppg": 2.6
+            "paint_pct": 26.2,
+            "paint_ppg": 3.2,
+            "three_pt_pct": 46.7,
+            "three_pt_ppg": 5.7,
+            "mid_range_pct": 6.6,
+            "mid_range_ppg": 0.8,
+            "free_throw_pct": 20.5,
+            "free_throw_ppg": 2.5
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 2.0,
-              "share_pct": 15.9,
+              "ppg": 1.8,
+              "share_pct": 14.8,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 0.6,
-              "share_pct": 4.4,
+              "ppg": 0.7,
+              "share_pct": 5.7,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 1.3,
-              "share_pct": 10.6
+              "ppg": 1.2,
+              "share_pct": 9.8
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 52,
-              "fgm": 23,
-              "fg_pct": 44.2
+              "fga": 57,
+              "fgm": 25,
+              "fg_pct": 43.9
             },
             "two_jump_shot": {
-              "fga": 17,
-              "fgm": 5,
-              "fg_pct": 29.4
+              "fga": 18,
+              "fgm": 6,
+              "fg_pct": 33.3
             },
             "three_jump_shot": {
-              "fga": 35,
-              "fgm": 18,
-              "fg_pct": 51.4
+              "fga": 39,
+              "fgm": 19,
+              "fg_pct": 48.7
             },
             "layup": {
-              "fga": 21,
-              "fgm": 13,
-              "fg_pct": 61.9
+              "fga": 23,
+              "fgm": 14,
+              "fg_pct": 60.9
             },
             "dunk": {
               "fga": 0,
@@ -8930,31 +8930,31 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 9,
-            "q4_mpg": 9.6,
-            "q4_ppg": 3.7,
-            "q4_fg_pct": 45.5,
-            "q4_ts_pct": 61.5,
-            "q4_tov_pg": 0.7,
-            "q4_plus_minus_pg": 0.1
+            "q4_games": 10,
+            "q4_mpg": 9.4,
+            "q4_ppg": 3.3,
+            "q4_fg_pct": 43.5,
+            "q4_ts_pct": 59.3,
+            "q4_tov_pg": 0.6,
+            "q4_plus_minus_pg": 0.0
           }
         },
         "忻沃克": {
           "team": "福爾摩沙夢想家",
           "number": "42",
           "position": "SmallForward",
-          "games_played": 8,
-          "mpg": 26.2,
-          "ppg": 8.5,
+          "games_played": 9,
+          "mpg": 26.5,
+          "ppg": 7.9,
           "point_composition": {
-            "paint_pct": 35.3,
-            "paint_ppg": 3.0,
-            "three_pt_pct": 44.1,
-            "three_pt_ppg": 3.8,
-            "mid_range_pct": 2.9,
+            "paint_pct": 33.8,
+            "paint_ppg": 2.7,
+            "three_pt_pct": 42.3,
+            "three_pt_ppg": 3.3,
+            "mid_range_pct": 2.8,
             "mid_range_ppg": 0.2,
-            "free_throw_pct": 17.6,
-            "free_throw_ppg": 1.5
+            "free_throw_pct": 21.1,
+            "free_throw_ppg": 1.7
           },
           "tactical_situations": {
             "fast_break": {
@@ -8963,20 +8963,20 @@
               "fg_pct": 0.0
             },
             "second_chance": {
-              "ppg": 1.5,
-              "share_pct": 17.6,
+              "ppg": 1.3,
+              "share_pct": 16.9,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 0.4,
-              "share_pct": 4.4
+              "ppg": 0.3,
+              "share_pct": 4.2
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 39,
+              "fga": 44,
               "fgm": 13,
-              "fg_pct": 33.3
+              "fg_pct": 29.5
             },
             "two_jump_shot": {
               "fga": 8,
@@ -8984,9 +8984,9 @@
               "fg_pct": 37.5
             },
             "three_jump_shot": {
-              "fga": 31,
+              "fga": 36,
               "fgm": 10,
-              "fg_pct": 32.3
+              "fg_pct": 27.8
             },
             "layup": {
               "fga": 11,
@@ -9005,13 +9005,13 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 8,
-            "q4_mpg": 6.1,
+            "q4_games": 9,
+            "q4_mpg": 6.2,
             "q4_ppg": 0.6,
             "q4_fg_pct": 0.0,
-            "q4_ts_pct": 24.5,
+            "q4_ts_pct": 22.3,
             "q4_tov_pg": 0.2,
-            "q4_plus_minus_pg": -1.2
+            "q4_plus_minus_pg": -0.7
           }
         },
         "林書緯": {
@@ -10068,40 +10068,40 @@
           "team": "高雄全家海神",
           "number": "00",
           "position": "Center",
-          "games_played": 6,
-          "mpg": 34.8,
-          "ppg": 24.7,
+          "games_played": 7,
+          "mpg": 33.8,
+          "ppg": 22.4,
           "point_composition": {
-            "paint_pct": 39.2,
-            "paint_ppg": 9.7,
-            "three_pt_pct": 40.5,
-            "three_pt_ppg": 10.0,
-            "mid_range_pct": 2.7,
-            "mid_range_ppg": 0.7,
-            "free_throw_pct": 17.6,
-            "free_throw_ppg": 4.3
+            "paint_pct": 39.5,
+            "paint_ppg": 8.9,
+            "three_pt_pct": 40.1,
+            "three_pt_ppg": 9.0,
+            "mid_range_pct": 2.5,
+            "mid_range_ppg": 0.6,
+            "free_throw_pct": 17.8,
+            "free_throw_ppg": 4.0
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 2.8,
-              "share_pct": 11.5,
+              "ppg": 2.7,
+              "share_pct": 12.1,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 3.7,
-              "share_pct": 14.9,
+              "ppg": 3.4,
+              "share_pct": 15.3,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 2.0,
-              "share_pct": 8.1
+              "ppg": 1.7,
+              "share_pct": 7.6
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 58,
-              "fgm": 22,
-              "fg_pct": 37.9
+              "fga": 66,
+              "fgm": 23,
+              "fg_pct": 34.8
             },
             "two_jump_shot": {
               "fga": 6,
@@ -10109,18 +10109,18 @@
               "fg_pct": 33.3
             },
             "three_jump_shot": {
-              "fga": 52,
-              "fgm": 20,
-              "fg_pct": 38.5
+              "fga": 60,
+              "fgm": 21,
+              "fg_pct": 35.0
             },
             "layup": {
-              "fga": 25,
-              "fgm": 16,
-              "fg_pct": 64.0
+              "fga": 26,
+              "fgm": 17,
+              "fg_pct": 65.4
             },
             "dunk": {
-              "fga": 6,
-              "fgm": 6,
+              "fga": 7,
+              "fgm": 7,
               "fg_pct": 100.0
             },
             "self_created": {
@@ -10130,67 +10130,67 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 5,
-            "q4_mpg": 8.3,
-            "q4_ppg": 7.4,
-            "q4_fg_pct": 63.6,
-            "q4_ts_pct": 71.3,
-            "q4_tov_pg": 1.4,
-            "q4_plus_minus_pg": -1.4
+            "q4_games": 6,
+            "q4_mpg": 7.5,
+            "q4_ppg": 6.2,
+            "q4_fg_pct": 58.3,
+            "q4_ts_pct": 66.2,
+            "q4_tov_pg": 1.2,
+            "q4_plus_minus_pg": -2.2
           }
         },
         "賀丹": {
           "team": "高雄全家海神",
           "number": "3",
           "position": "ShootingGuardAndSmallForward",
-          "games_played": 7,
-          "mpg": 22.9,
-          "ppg": 13.1,
+          "games_played": 8,
+          "mpg": 23.3,
+          "ppg": 12.4,
           "point_composition": {
-            "paint_pct": 32.6,
-            "paint_ppg": 4.3,
-            "three_pt_pct": 52.2,
-            "three_pt_ppg": 6.9,
-            "mid_range_pct": 0.0,
-            "mid_range_ppg": 0.0,
-            "free_throw_pct": 15.2,
-            "free_throw_ppg": 2.0
+            "paint_pct": 32.3,
+            "paint_ppg": 4.0,
+            "three_pt_pct": 51.5,
+            "three_pt_ppg": 6.4,
+            "mid_range_pct": 2.0,
+            "mid_range_ppg": 0.2,
+            "free_throw_pct": 14.1,
+            "free_throw_ppg": 1.8
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 2.9,
-              "share_pct": 21.7,
+              "ppg": 2.5,
+              "share_pct": 20.2,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 0.9,
-              "share_pct": 6.5,
+              "ppg": 1.0,
+              "share_pct": 8.1,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 2.7,
-              "share_pct": 20.7
+              "ppg": 2.4,
+              "share_pct": 19.2
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 45,
-              "fgm": 16,
-              "fg_pct": 35.6
+              "fga": 50,
+              "fgm": 18,
+              "fg_pct": 36.0
             },
             "two_jump_shot": {
-              "fga": 5,
-              "fgm": 0,
-              "fg_pct": 0.0
+              "fga": 7,
+              "fgm": 1,
+              "fg_pct": 14.3
             },
             "three_jump_shot": {
-              "fga": 40,
-              "fgm": 16,
-              "fg_pct": 40.0
+              "fga": 43,
+              "fgm": 17,
+              "fg_pct": 39.5
             },
             "layup": {
-              "fga": 24,
-              "fgm": 12,
+              "fga": 26,
+              "fgm": 13,
               "fg_pct": 50.0
             },
             "dunk": {
@@ -10199,59 +10199,59 @@
               "fg_pct": 100.0
             },
             "self_created": {
-              "fga": 4,
-              "fgm": 0,
-              "fg_pct": 0.0
+              "fga": 5,
+              "fgm": 1,
+              "fg_pct": 20.0
             }
           },
           "q4_crunch_time": {
-            "q4_games": 5,
-            "q4_mpg": 5.4,
-            "q4_ppg": 2.4,
-            "q4_fg_pct": 23.1,
-            "q4_ts_pct": 39.5,
-            "q4_tov_pg": 0.8,
-            "q4_plus_minus_pg": 0.8
+            "q4_games": 6,
+            "q4_mpg": 6.3,
+            "q4_ppg": 2.0,
+            "q4_fg_pct": 20.0,
+            "q4_ts_pct": 34.9,
+            "q4_tov_pg": 0.7,
+            "q4_plus_minus_pg": 1.3
           }
         },
         "于煥亞": {
           "team": "高雄全家海神",
           "number": "7",
           "position": "PointGuardAndShootingGuard",
-          "games_played": 8,
-          "mpg": 30.4,
-          "ppg": 12.4,
+          "games_played": 9,
+          "mpg": 30.3,
+          "ppg": 12.2,
           "point_composition": {
-            "paint_pct": 20.2,
-            "paint_ppg": 2.5,
-            "three_pt_pct": 72.7,
-            "three_pt_ppg": 9.0,
+            "paint_pct": 25.5,
+            "paint_ppg": 3.1,
+            "three_pt_pct": 68.2,
+            "three_pt_ppg": 8.3,
             "mid_range_pct": 0.0,
             "mid_range_ppg": 0.0,
-            "free_throw_pct": 7.1,
-            "free_throw_ppg": 0.9
+            "free_throw_pct": 6.4,
+            "free_throw_ppg": 0.8
           },
           "tactical_situations": {
             "fast_break": {
               "ppg": 1.8,
-              "share_pct": 14.1,
+              "share_pct": 14.5,
               "fg_pct": 100.0
             },
             "second_chance": {
               "ppg": 2.1,
-              "share_pct": 17.2,
+              "share_pct": 17.3,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 1.2,
-              "share_pct": 10.1
+              "ppg": 1.1,
+              "share_pct": 9.1
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 55,
-              "fgm": 24,
-              "fg_pct": 43.6
+              "fga": 60,
+              "fgm": 25,
+              "fg_pct": 41.7
             },
             "two_jump_shot": {
               "fga": 0,
@@ -10259,14 +10259,14 @@
               "fg_pct": 0.0
             },
             "three_jump_shot": {
-              "fga": 55,
-              "fgm": 24,
-              "fg_pct": 43.6
+              "fga": 60,
+              "fgm": 25,
+              "fg_pct": 41.7
             },
             "layup": {
-              "fga": 15,
-              "fgm": 9,
-              "fg_pct": 60.0
+              "fga": 20,
+              "fgm": 13,
+              "fg_pct": 65.0
             },
             "dunk": {
               "fga": 0,
@@ -10280,53 +10280,53 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 7,
-            "q4_mpg": 8.4,
-            "q4_ppg": 2.0,
-            "q4_fg_pct": 41.7,
-            "q4_ts_pct": 45.1,
-            "q4_tov_pg": 0.3,
-            "q4_plus_minus_pg": 3.9
+            "q4_games": 8,
+            "q4_mpg": 8.5,
+            "q4_ppg": 2.9,
+            "q4_fg_pct": 56.2,
+            "q4_ts_pct": 58.9,
+            "q4_tov_pg": 0.4,
+            "q4_plus_minus_pg": 4.8
           }
         },
         "胡瓏貿": {
           "team": "高雄全家海神",
           "number": "10",
           "position": "PowerForward",
-          "games_played": 6,
-          "mpg": 15.1,
-          "ppg": 4.8,
+          "games_played": 7,
+          "mpg": 13.8,
+          "ppg": 4.1,
           "point_composition": {
             "paint_pct": 34.5,
-            "paint_ppg": 1.7,
+            "paint_ppg": 1.4,
             "three_pt_pct": 20.7,
-            "three_pt_ppg": 1.0,
+            "three_pt_ppg": 0.9,
             "mid_range_pct": 0.0,
             "mid_range_ppg": 0.0,
             "free_throw_pct": 44.8,
-            "free_throw_ppg": 2.2
+            "free_throw_ppg": 1.9
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 0.8,
+              "ppg": 0.7,
               "share_pct": 17.2,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 1.0,
+              "ppg": 0.9,
               "share_pct": 20.7,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 0.5,
+              "ppg": 0.4,
               "share_pct": 10.3
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 4,
+              "fga": 5,
               "fgm": 2,
-              "fg_pct": 50.0
+              "fg_pct": 40.0
             },
             "two_jump_shot": {
               "fga": 1,
@@ -10334,14 +10334,14 @@
               "fg_pct": 0.0
             },
             "three_jump_shot": {
-              "fga": 3,
+              "fga": 4,
               "fgm": 2,
-              "fg_pct": 66.7
+              "fg_pct": 50.0
             },
             "layup": {
-              "fga": 7,
+              "fga": 8,
               "fgm": 5,
-              "fg_pct": 71.4
+              "fg_pct": 62.5
             },
             "dunk": {
               "fga": 0,
@@ -10355,53 +10355,53 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 5,
-            "q4_mpg": 7.1,
-            "q4_ppg": 2.0,
-            "q4_fg_pct": 100.0,
-            "q4_ts_pct": 78.1,
-            "q4_tov_pg": 0.8,
-            "q4_plus_minus_pg": 1.4
+            "q4_games": 6,
+            "q4_mpg": 6.3,
+            "q4_ppg": 1.7,
+            "q4_fg_pct": 50.0,
+            "q4_ts_pct": 59.5,
+            "q4_tov_pg": 0.7,
+            "q4_plus_minus_pg": -0.7
           }
         },
         "施晉堯": {
           "team": "高雄全家海神",
           "number": "11",
           "position": "ShootingGuardAndSmallForward",
-          "games_played": 8,
-          "mpg": 16.3,
+          "games_played": 9,
+          "mpg": 16.0,
           "ppg": 3.2,
           "point_composition": {
-            "paint_pct": 38.5,
-            "paint_ppg": 1.2,
-            "three_pt_pct": 57.7,
-            "three_pt_ppg": 1.9,
+            "paint_pct": 34.5,
+            "paint_ppg": 1.1,
+            "three_pt_pct": 62.1,
+            "three_pt_ppg": 2.0,
             "mid_range_pct": 0.0,
             "mid_range_ppg": 0.0,
-            "free_throw_pct": 3.8,
+            "free_throw_pct": 3.4,
             "free_throw_ppg": 0.1
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 0.0,
-              "share_pct": 0.0,
-              "fg_pct": 0.0
+              "ppg": 0.3,
+              "share_pct": 10.3,
+              "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 0.8,
-              "share_pct": 23.1,
+              "ppg": 0.7,
+              "share_pct": 20.7,
               "fg_pct": 100.0
             },
             "points_off_tov": {
               "ppg": 0.2,
-              "share_pct": 7.7
+              "share_pct": 6.9
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 22,
-              "fgm": 5,
-              "fg_pct": 22.7
+              "fga": 25,
+              "fgm": 6,
+              "fg_pct": 24.0
             },
             "two_jump_shot": {
               "fga": 2,
@@ -10409,9 +10409,9 @@
               "fg_pct": 0.0
             },
             "three_jump_shot": {
-              "fga": 20,
-              "fgm": 5,
-              "fg_pct": 25.0
+              "fga": 23,
+              "fgm": 6,
+              "fg_pct": 26.1
             },
             "layup": {
               "fga": 6,
@@ -10430,31 +10430,31 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 6,
-            "q4_mpg": 5.6,
-            "q4_ppg": 1.5,
+            "q4_games": 7,
+            "q4_mpg": 5.1,
+            "q4_ppg": 1.3,
             "q4_fg_pct": 37.5,
             "q4_ts_pct": 50.7,
-            "q4_tov_pg": 0.5,
-            "q4_plus_minus_pg": 0.5
+            "q4_tov_pg": 0.4,
+            "q4_plus_minus_pg": -0.7
           }
         },
         "呂威霆": {
           "team": "高雄全家海神",
           "number": "21",
           "position": "PowerForwardAndCenter",
-          "games_played": 8,
-          "mpg": 12.4,
-          "ppg": 4.8,
+          "games_played": 9,
+          "mpg": 11.9,
+          "ppg": 4.6,
           "point_composition": {
-            "paint_pct": 15.8,
-            "paint_ppg": 0.8,
-            "three_pt_pct": 63.2,
+            "paint_pct": 14.6,
+            "paint_ppg": 0.7,
+            "three_pt_pct": 65.9,
             "three_pt_ppg": 3.0,
-            "mid_range_pct": 5.3,
+            "mid_range_pct": 4.9,
             "mid_range_ppg": 0.2,
-            "free_throw_pct": 15.8,
-            "free_throw_ppg": 0.8
+            "free_throw_pct": 14.6,
+            "free_throw_ppg": 0.7
           },
           "tactical_situations": {
             "fast_break": {
@@ -10464,19 +10464,19 @@
             },
             "second_chance": {
               "ppg": 0.2,
-              "share_pct": 5.3,
+              "share_pct": 4.9,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 0.2,
-              "share_pct": 5.3
+              "ppg": 0.6,
+              "share_pct": 12.2
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 16,
-              "fgm": 8,
-              "fg_pct": 50.0
+              "fga": 17,
+              "fgm": 9,
+              "fg_pct": 52.9
             },
             "two_jump_shot": {
               "fga": 0,
@@ -10484,9 +10484,9 @@
               "fg_pct": 0.0
             },
             "three_jump_shot": {
-              "fga": 16,
-              "fgm": 8,
-              "fg_pct": 50.0
+              "fga": 17,
+              "fgm": 9,
+              "fg_pct": 52.9
             },
             "layup": {
               "fga": 6,
@@ -10518,55 +10518,55 @@
           "team": "高雄全家海神",
           "number": "25",
           "position": "PowerForwardAndCenter",
-          "games_played": 8,
-          "mpg": 32.8,
-          "ppg": 25.6,
+          "games_played": 9,
+          "mpg": 33.5,
+          "ppg": 26.3,
           "point_composition": {
             "paint_pct": 38.0,
-            "paint_ppg": 9.8,
-            "three_pt_pct": 27.8,
-            "three_pt_ppg": 7.1,
-            "mid_range_pct": 2.9,
-            "mid_range_ppg": 0.8,
-            "free_throw_pct": 31.2,
-            "free_throw_ppg": 8.0
+            "paint_ppg": 10.0,
+            "three_pt_pct": 26.6,
+            "three_pt_ppg": 7.0,
+            "mid_range_pct": 2.5,
+            "mid_range_ppg": 0.7,
+            "free_throw_pct": 32.9,
+            "free_throw_ppg": 8.7
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 5.8,
-              "share_pct": 22.4,
+              "ppg": 5.6,
+              "share_pct": 21.1,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 3.6,
-              "share_pct": 14.1,
+              "ppg": 3.2,
+              "share_pct": 12.2,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 4.6,
-              "share_pct": 18.0
+              "ppg": 4.3,
+              "share_pct": 16.5
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 53,
-              "fgm": 22,
-              "fg_pct": 41.5
+              "fga": 58,
+              "fgm": 24,
+              "fg_pct": 41.4
             },
             "two_jump_shot": {
-              "fga": 16,
+              "fga": 17,
               "fgm": 3,
-              "fg_pct": 18.8
+              "fg_pct": 17.6
             },
             "three_jump_shot": {
-              "fga": 37,
-              "fgm": 19,
-              "fg_pct": 51.4
+              "fga": 41,
+              "fgm": 21,
+              "fg_pct": 51.2
             },
             "layup": {
-              "fga": 50,
-              "fgm": 27,
-              "fg_pct": 54.0
+              "fga": 56,
+              "fgm": 32,
+              "fg_pct": 57.1
             },
             "dunk": {
               "fga": 6,
@@ -10580,53 +10580,53 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 6,
-            "q4_mpg": 9.0,
-            "q4_ppg": 7.5,
-            "q4_fg_pct": 51.7,
-            "q4_ts_pct": 65.6,
-            "q4_tov_pg": 1.2,
-            "q4_plus_minus_pg": 2.5
+            "q4_games": 7,
+            "q4_mpg": 9.4,
+            "q4_ppg": 8.0,
+            "q4_fg_pct": 50.0,
+            "q4_ts_pct": 66.8,
+            "q4_tov_pg": 1.1,
+            "q4_plus_minus_pg": 2.0
           }
         },
         "余純安": {
           "team": "高雄全家海神",
           "number": "28",
           "position": "ShootingGuardAndSmallForward",
-          "games_played": 6,
-          "mpg": 7.9,
-          "ppg": 3.3,
+          "games_played": 7,
+          "mpg": 8.4,
+          "ppg": 3.6,
           "point_composition": {
-            "paint_pct": 30.0,
-            "paint_ppg": 1.0,
-            "three_pt_pct": 60.0,
-            "three_pt_ppg": 2.0,
+            "paint_pct": 40.0,
+            "paint_ppg": 1.4,
+            "three_pt_pct": 48.0,
+            "three_pt_ppg": 1.7,
             "mid_range_pct": 0.0,
             "mid_range_ppg": 0.0,
-            "free_throw_pct": 10.0,
-            "free_throw_ppg": 0.3
+            "free_throw_pct": 12.0,
+            "free_throw_ppg": 0.4
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 0.0,
-              "share_pct": 0.0,
-              "fg_pct": 0.0
+              "ppg": 0.3,
+              "share_pct": 8.0,
+              "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 1.0,
-              "share_pct": 30.0,
+              "ppg": 0.9,
+              "share_pct": 24.0,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 0.0,
-              "share_pct": 0.0
+              "ppg": 0.4,
+              "share_pct": 12.0
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 12,
+              "fga": 13,
               "fgm": 4,
-              "fg_pct": 33.3
+              "fg_pct": 30.8
             },
             "two_jump_shot": {
               "fga": 0,
@@ -10634,14 +10634,14 @@
               "fg_pct": 0.0
             },
             "three_jump_shot": {
-              "fga": 12,
+              "fga": 13,
               "fgm": 4,
-              "fg_pct": 33.3
+              "fg_pct": 30.8
             },
             "layup": {
-              "fga": 5,
-              "fgm": 2,
-              "fg_pct": 40.0
+              "fga": 8,
+              "fgm": 4,
+              "fg_pct": 50.0
             },
             "dunk": {
               "fga": 0,
@@ -10655,13 +10655,13 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 4,
-            "q4_mpg": 7.2,
-            "q4_ppg": 2.2,
+            "q4_games": 5,
+            "q4_mpg": 5.8,
+            "q4_ppg": 1.8,
             "q4_fg_pct": 30.0,
             "q4_ts_pct": 41.4,
-            "q4_tov_pg": 0.5,
-            "q4_plus_minus_pg": -1.5
+            "q4_tov_pg": 0.6,
+            "q4_plus_minus_pg": -2.0
           }
         },
         "加爾文": {
@@ -10743,22 +10743,22 @@
           "team": "高雄全家海神",
           "number": "57",
           "position": "SmallForward",
-          "games_played": 8,
-          "mpg": 10.6,
-          "ppg": 1.4,
+          "games_played": 9,
+          "mpg": 9.7,
+          "ppg": 1.2,
           "point_composition": {
             "paint_pct": 72.7,
-            "paint_ppg": 1.0,
+            "paint_ppg": 0.9,
             "three_pt_pct": 0.0,
             "three_pt_ppg": 0.0,
             "mid_range_pct": 0.0,
             "mid_range_ppg": 0.0,
             "free_throw_pct": 27.3,
-            "free_throw_ppg": 0.4
+            "free_throw_ppg": 0.3
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 0.4,
+              "ppg": 0.3,
               "share_pct": 27.3,
               "fg_pct": 100.0
             },
@@ -10768,7 +10768,7 @@
               "fg_pct": 0.0
             },
             "points_off_tov": {
-              "ppg": 0.4,
+              "ppg": 0.3,
               "share_pct": 27.3
             }
           },
@@ -11643,40 +11643,40 @@
           "team": "高雄全家海神",
           "number": "24",
           "position": "ShootingGuardAndSmallForward",
-          "games_played": 7,
-          "mpg": 27.8,
+          "games_played": 8,
+          "mpg": 28.1,
           "ppg": 9.9,
           "point_composition": {
-            "paint_pct": 23.2,
-            "paint_ppg": 2.3,
-            "three_pt_pct": 60.9,
+            "paint_pct": 25.3,
+            "paint_ppg": 2.5,
+            "three_pt_pct": 60.8,
             "three_pt_ppg": 6.0,
-            "mid_range_pct": 2.9,
-            "mid_range_ppg": 0.3,
-            "free_throw_pct": 13.0,
-            "free_throw_ppg": 1.3
+            "mid_range_pct": 2.5,
+            "mid_range_ppg": 0.2,
+            "free_throw_pct": 11.4,
+            "free_throw_ppg": 1.1
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 1.7,
-              "share_pct": 17.4,
+              "ppg": 1.5,
+              "share_pct": 15.2,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 0.3,
-              "share_pct": 2.9,
+              "ppg": 0.2,
+              "share_pct": 2.5,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 1.3,
-              "share_pct": 13.0
+              "ppg": 1.5,
+              "share_pct": 15.2
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 46,
-              "fgm": 17,
-              "fg_pct": 37.0
+              "fga": 51,
+              "fgm": 19,
+              "fg_pct": 37.3
             },
             "two_jump_shot": {
               "fga": 9,
@@ -11684,14 +11684,14 @@
               "fg_pct": 33.3
             },
             "three_jump_shot": {
-              "fga": 37,
-              "fgm": 14,
-              "fg_pct": 37.8
+              "fga": 42,
+              "fgm": 16,
+              "fg_pct": 38.1
             },
             "layup": {
-              "fga": 11,
-              "fgm": 4,
-              "fg_pct": 36.4
+              "fga": 15,
+              "fgm": 6,
+              "fg_pct": 40.0
             },
             "dunk": {
               "fga": 0,
@@ -11705,53 +11705,53 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 5,
-            "q4_mpg": 8.2,
-            "q4_ppg": 1.4,
-            "q4_fg_pct": 33.3,
-            "q4_ts_pct": 38.9,
-            "q4_tov_pg": 0.4,
-            "q4_plus_minus_pg": 4.4
+            "q4_games": 6,
+            "q4_mpg": 8.3,
+            "q4_ppg": 1.8,
+            "q4_fg_pct": 45.5,
+            "q4_ts_pct": 50.0,
+            "q4_tov_pg": 0.3,
+            "q4_plus_minus_pg": 5.3
           }
         },
         "阿巴西": {
           "team": "新北中信特攻",
           "number": "0",
           "position": "SmallForwardAndPowerForward",
-          "games_played": 8,
+          "games_played": 9,
           "mpg": 33.6,
-          "ppg": 19.0,
+          "ppg": 18.4,
           "point_composition": {
-            "paint_pct": 53.9,
-            "paint_ppg": 10.2,
-            "three_pt_pct": 29.6,
-            "three_pt_ppg": 5.6,
-            "mid_range_pct": 2.6,
-            "mid_range_ppg": 0.5,
-            "free_throw_pct": 13.8,
-            "free_throw_ppg": 2.6
+            "paint_pct": 54.2,
+            "paint_ppg": 10.0,
+            "three_pt_pct": 28.9,
+            "three_pt_ppg": 5.3,
+            "mid_range_pct": 2.4,
+            "mid_range_ppg": 0.4,
+            "free_throw_pct": 14.5,
+            "free_throw_ppg": 2.7
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 3.2,
-              "share_pct": 17.1,
+              "ppg": 3.3,
+              "share_pct": 18.1,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 2.4,
-              "share_pct": 12.5,
+              "ppg": 2.1,
+              "share_pct": 11.4,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 5.1,
-              "share_pct": 27.0
+              "ppg": 4.6,
+              "share_pct": 24.7
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 45,
-              "fgm": 16,
-              "fg_pct": 35.6
+              "fga": 52,
+              "fgm": 17,
+              "fg_pct": 32.7
             },
             "two_jump_shot": {
               "fga": 2,
@@ -11759,14 +11759,14 @@
               "fg_pct": 50.0
             },
             "three_jump_shot": {
-              "fga": 43,
-              "fgm": 15,
-              "fg_pct": 34.9
+              "fga": 50,
+              "fgm": 16,
+              "fg_pct": 32.0
             },
             "layup": {
-              "fga": 38,
-              "fgm": 29,
-              "fg_pct": 76.3
+              "fga": 44,
+              "fgm": 33,
+              "fg_pct": 75.0
             },
             "dunk": {
               "fga": 3,
@@ -11774,42 +11774,42 @@
               "fg_pct": 100.0
             },
             "self_created": {
-              "fga": 3,
+              "fga": 4,
               "fgm": 2,
-              "fg_pct": 66.7
+              "fg_pct": 50.0
             }
           },
           "q4_crunch_time": {
-            "q4_games": 7,
-            "q4_mpg": 8.8,
-            "q4_ppg": 3.6,
-            "q4_fg_pct": 42.9,
-            "q4_ts_pct": 56.0,
+            "q4_games": 8,
+            "q4_mpg": 9.0,
+            "q4_ppg": 3.8,
+            "q4_fg_pct": 40.7,
+            "q4_ts_pct": 52.2,
             "q4_tov_pg": 1.0,
-            "q4_plus_minus_pg": 0.3
+            "q4_plus_minus_pg": -0.2
           }
         },
         "魏嘉豪": {
           "team": "新北中信特攻",
           "number": "7",
           "position": "PointGuardAndShootingGuard",
-          "games_played": 7,
-          "mpg": 22.7,
-          "ppg": 7.3,
+          "games_played": 8,
+          "mpg": 22.5,
+          "ppg": 6.8,
           "point_composition": {
             "paint_pct": 66.7,
-            "paint_ppg": 4.9,
-            "three_pt_pct": 17.6,
-            "three_pt_ppg": 1.3,
-            "mid_range_pct": 7.8,
-            "mid_range_ppg": 0.6,
-            "free_throw_pct": 7.8,
+            "paint_ppg": 4.5,
+            "three_pt_pct": 16.7,
+            "three_pt_ppg": 1.1,
+            "mid_range_pct": 7.4,
+            "mid_range_ppg": 0.5,
+            "free_throw_pct": 9.3,
             "free_throw_ppg": 0.6
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 2.0,
-              "share_pct": 27.5,
+              "ppg": 1.8,
+              "share_pct": 25.9,
               "fg_pct": 100.0
             },
             "second_chance": {
@@ -11818,20 +11818,20 @@
               "fg_pct": 0.0
             },
             "points_off_tov": {
-              "ppg": 2.6,
-              "share_pct": 35.3
+              "ppg": 2.2,
+              "share_pct": 33.3
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 26,
+              "fga": 27,
               "fgm": 5,
-              "fg_pct": 19.2
+              "fg_pct": 18.5
             },
             "two_jump_shot": {
-              "fga": 9,
+              "fga": 10,
               "fgm": 2,
-              "fg_pct": 22.2
+              "fg_pct": 20.0
             },
             "three_jump_shot": {
               "fga": 17,
@@ -11839,9 +11839,9 @@
               "fg_pct": 17.6
             },
             "layup": {
-              "fga": 22,
-              "fgm": 16,
-              "fg_pct": 72.7
+              "fga": 25,
+              "fgm": 17,
+              "fg_pct": 68.0
             },
             "dunk": {
               "fga": 0,
@@ -11855,63 +11855,63 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 6,
+            "q4_games": 7,
             "q4_mpg": 6.8,
-            "q4_ppg": 1.0,
-            "q4_fg_pct": 27.3,
-            "q4_ts_pct": 27.3,
+            "q4_ppg": 1.3,
+            "q4_fg_pct": 30.8,
+            "q4_ts_pct": 32.4,
             "q4_tov_pg": 0.3,
-            "q4_plus_minus_pg": 0.5
+            "q4_plus_minus_pg": 1.1
           }
         },
         "謝亞軒": {
           "team": "新北中信特攻",
           "number": "10",
           "position": "PointGuardAndShootingGuard",
-          "games_played": 8,
-          "mpg": 25.7,
-          "ppg": 5.9,
+          "games_played": 9,
+          "mpg": 25.9,
+          "ppg": 5.7,
           "point_composition": {
-            "paint_pct": 25.5,
-            "paint_ppg": 1.5,
-            "three_pt_pct": 63.8,
-            "three_pt_ppg": 3.8,
-            "mid_range_pct": 4.3,
+            "paint_pct": 23.5,
+            "paint_ppg": 1.3,
+            "three_pt_pct": 64.7,
+            "three_pt_ppg": 3.7,
+            "mid_range_pct": 3.9,
             "mid_range_ppg": 0.2,
-            "free_throw_pct": 6.4,
+            "free_throw_pct": 7.8,
             "free_throw_ppg": 0.4
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 0.9,
-              "share_pct": 14.9,
+              "ppg": 1.1,
+              "share_pct": 19.6,
               "fg_pct": 100.0
             },
             "second_chance": {
               "ppg": 0.6,
-              "share_pct": 10.6,
+              "share_pct": 9.8,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 1.6,
-              "share_pct": 27.7
+              "ppg": 1.8,
+              "share_pct": 31.4
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
+              "fga": 44,
+              "fgm": 12,
+              "fg_pct": 27.3
+            },
+            "two_jump_shot": {
+              "fga": 5,
+              "fgm": 1,
+              "fg_pct": 20.0
+            },
+            "three_jump_shot": {
               "fga": 39,
               "fgm": 11,
               "fg_pct": 28.2
-            },
-            "two_jump_shot": {
-              "fga": 4,
-              "fgm": 1,
-              "fg_pct": 25.0
-            },
-            "three_jump_shot": {
-              "fga": 35,
-              "fgm": 10,
-              "fg_pct": 28.6
             },
             "layup": {
               "fga": 8,
@@ -11930,53 +11930,53 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 8,
-            "q4_mpg": 6.7,
+            "q4_games": 9,
+            "q4_mpg": 6.9,
             "q4_ppg": 0.6,
             "q4_fg_pct": 16.7,
             "q4_ts_pct": 20.8,
             "q4_tov_pg": 0.1,
-            "q4_plus_minus_pg": -0.2
+            "q4_plus_minus_pg": -0.8
           }
         },
         "林任鴻": {
           "team": "新北中信特攻",
           "number": "12",
           "position": "SmallForwardAndPowerForward",
-          "games_played": 6,
-          "mpg": 9.1,
-          "ppg": 3.5,
+          "games_played": 7,
+          "mpg": 9.7,
+          "ppg": 4.1,
           "point_composition": {
-            "paint_pct": 66.7,
+            "paint_pct": 55.2,
             "paint_ppg": 2.3,
-            "three_pt_pct": 0.0,
-            "three_pt_ppg": 0.0,
+            "three_pt_pct": 20.7,
+            "three_pt_ppg": 0.9,
             "mid_range_pct": 0.0,
             "mid_range_ppg": 0.0,
-            "free_throw_pct": 33.3,
-            "free_throw_ppg": 1.2
+            "free_throw_pct": 24.1,
+            "free_throw_ppg": 1.0
           },
           "tactical_situations": {
             "fast_break": {
               "ppg": 0.3,
-              "share_pct": 9.5,
+              "share_pct": 6.9,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 1.7,
-              "share_pct": 47.6,
+              "ppg": 1.4,
+              "share_pct": 34.5,
               "fg_pct": 100.0
             },
             "points_off_tov": {
               "ppg": 0.3,
-              "share_pct": 9.5
+              "share_pct": 6.9
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 2,
-              "fgm": 1,
-              "fg_pct": 50.0
+              "fga": 4,
+              "fgm": 3,
+              "fg_pct": 75.0
             },
             "two_jump_shot": {
               "fga": 1,
@@ -11984,9 +11984,9 @@
               "fg_pct": 100.0
             },
             "three_jump_shot": {
-              "fga": 1,
-              "fgm": 0,
-              "fg_pct": 0.0
+              "fga": 3,
+              "fgm": 2,
+              "fg_pct": 66.7
             },
             "layup": {
               "fga": 8,
@@ -12005,31 +12005,31 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 3,
-            "q4_mpg": 5.3,
-            "q4_ppg": 1.3,
+            "q4_games": 4,
+            "q4_mpg": 4.4,
+            "q4_ppg": 1.0,
             "q4_fg_pct": 50.0,
             "q4_ts_pct": 50.0,
             "q4_tov_pg": 0.0,
-            "q4_plus_minus_pg": 3.0
+            "q4_plus_minus_pg": 3.5
           }
         },
         "林韋翰": {
           "team": "新北中信特攻",
           "number": "16",
           "position": "PointGuardAndShootingGuard",
-          "games_played": 7,
-          "mpg": 19.1,
-          "ppg": 7.3,
+          "games_played": 8,
+          "mpg": 20.1,
+          "ppg": 7.4,
           "point_composition": {
-            "paint_pct": 3.9,
-            "paint_ppg": 0.3,
-            "three_pt_pct": 76.5,
-            "three_pt_ppg": 5.6,
-            "mid_range_pct": 3.9,
-            "mid_range_ppg": 0.3,
-            "free_throw_pct": 15.7,
-            "free_throw_ppg": 1.1
+            "paint_pct": 10.2,
+            "paint_ppg": 0.8,
+            "three_pt_pct": 66.1,
+            "three_pt_ppg": 4.9,
+            "mid_range_pct": 3.4,
+            "mid_range_ppg": 0.2,
+            "free_throw_pct": 20.3,
+            "free_throw_ppg": 1.5
           },
           "tactical_situations": {
             "fast_break": {
@@ -12038,34 +12038,34 @@
               "fg_pct": 0.0
             },
             "second_chance": {
-              "ppg": 0.0,
-              "share_pct": 0.0,
+              "ppg": 0.2,
+              "share_pct": 3.4,
               "fg_pct": 0.0
             },
             "points_off_tov": {
-              "ppg": 0.9,
-              "share_pct": 11.8
+              "ppg": 1.0,
+              "share_pct": 13.6
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 25,
-              "fgm": 14,
-              "fg_pct": 56.0
+              "fga": 31,
+              "fgm": 15,
+              "fg_pct": 48.4
             },
             "two_jump_shot": {
-              "fga": 3,
-              "fgm": 1,
+              "fga": 6,
+              "fgm": 2,
               "fg_pct": 33.3
             },
             "three_jump_shot": {
-              "fga": 22,
+              "fga": 25,
               "fgm": 13,
-              "fg_pct": 59.1
+              "fg_pct": 52.0
             },
             "layup": {
-              "fga": 1,
-              "fgm": 1,
+              "fga": 2,
+              "fgm": 2,
               "fg_pct": 100.0
             },
             "dunk": {
@@ -12074,79 +12074,154 @@
               "fg_pct": 0.0
             },
             "self_created": {
-              "fga": 6,
-              "fgm": 2,
-              "fg_pct": 33.3
+              "fga": 10,
+              "fgm": 3,
+              "fg_pct": 30.0
             }
           },
           "q4_crunch_time": {
-            "q4_games": 4,
-            "q4_mpg": 4.7,
+            "q4_games": 5,
+            "q4_mpg": 5.0,
             "q4_ppg": 1.8,
-            "q4_fg_pct": 33.3,
-            "q4_ts_pct": 73.5,
-            "q4_tov_pg": 0.2,
-            "q4_plus_minus_pg": -4.0
+            "q4_fg_pct": 20.0,
+            "q4_ts_pct": 55.7,
+            "q4_tov_pg": 0.4,
+            "q4_plus_minus_pg": -3.0
           }
         },
         "強斯": {
           "team": "新北中信特攻",
           "number": "17",
           "position": "PowerForwardAndCenter",
-          "games_played": 7,
-          "mpg": 27.3,
-          "ppg": 12.7,
+          "games_played": 8,
+          "mpg": 27.0,
+          "ppg": 13.6,
           "point_composition": {
-            "paint_pct": 51.7,
-            "paint_ppg": 6.6,
-            "three_pt_pct": 20.2,
+            "paint_pct": 51.4,
+            "paint_ppg": 7.0,
+            "three_pt_pct": 19.3,
             "three_pt_ppg": 2.6,
-            "mid_range_pct": 6.7,
-            "mid_range_ppg": 0.9,
-            "free_throw_pct": 21.3,
-            "free_throw_ppg": 2.7
+            "mid_range_pct": 5.5,
+            "mid_range_ppg": 0.8,
+            "free_throw_pct": 23.9,
+            "free_throw_ppg": 3.2
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 1.1,
-              "share_pct": 9.0,
+              "ppg": 1.0,
+              "share_pct": 7.3,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 1.6,
-              "share_pct": 12.4,
+              "ppg": 1.9,
+              "share_pct": 13.8,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 1.4,
-              "share_pct": 11.2
+              "ppg": 1.5,
+              "share_pct": 11.0
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 28,
-              "fgm": 12,
-              "fg_pct": 42.9
+              "fga": 33,
+              "fgm": 14,
+              "fg_pct": 42.4
             },
             "two_jump_shot": {
-              "fga": 15,
-              "fgm": 6,
-              "fg_pct": 40.0
+              "fga": 18,
+              "fgm": 7,
+              "fg_pct": 38.9
             },
             "three_jump_shot": {
-              "fga": 13,
-              "fgm": 6,
-              "fg_pct": 46.2
-            },
-            "layup": {
               "fga": 15,
               "fgm": 7,
               "fg_pct": 46.7
+            },
+            "layup": {
+              "fga": 21,
+              "fgm": 10,
+              "fg_pct": 47.6
             },
             "dunk": {
               "fga": 5,
               "fgm": 5,
               "fg_pct": 100.0
+            },
+            "self_created": {
+              "fga": 0,
+              "fgm": 0,
+              "fg_pct": 0.0
+            }
+          },
+          "q4_crunch_time": {
+            "q4_games": 8,
+            "q4_mpg": 5.4,
+            "q4_ppg": 2.9,
+            "q4_fg_pct": 46.7,
+            "q4_ts_pct": 60.7,
+            "q4_tov_pg": 0.1,
+            "q4_plus_minus_pg": -0.5
+          }
+        },
+        "法拉帝": {
+          "team": "新北中信特攻",
+          "number": "20",
+          "position": "PowerForwardAndCenter",
+          "games_played": 7,
+          "mpg": 35.6,
+          "ppg": 21.9,
+          "point_composition": {
+            "paint_pct": 58.8,
+            "paint_ppg": 12.9,
+            "three_pt_pct": 13.7,
+            "three_pt_ppg": 3.0,
+            "mid_range_pct": 1.3,
+            "mid_range_ppg": 0.3,
+            "free_throw_pct": 26.1,
+            "free_throw_ppg": 5.7
+          },
+          "tactical_situations": {
+            "fast_break": {
+              "ppg": 3.1,
+              "share_pct": 14.4,
+              "fg_pct": 100.0
+            },
+            "second_chance": {
+              "ppg": 3.1,
+              "share_pct": 14.4,
+              "fg_pct": 100.0
+            },
+            "points_off_tov": {
+              "ppg": 3.3,
+              "share_pct": 15.0
+            }
+          },
+          "finishing_breakdown": {
+            "jump_shot_total": {
+              "fga": 31,
+              "fgm": 7,
+              "fg_pct": 22.6
+            },
+            "two_jump_shot": {
+              "fga": 5,
+              "fgm": 0,
+              "fg_pct": 0.0
+            },
+            "three_jump_shot": {
+              "fga": 26,
+              "fgm": 7,
+              "fg_pct": 26.9
+            },
+            "layup": {
+              "fga": 35,
+              "fgm": 24,
+              "fg_pct": 68.6
+            },
+            "dunk": {
+              "fga": 8,
+              "fgm": 7,
+              "fg_pct": 87.5
             },
             "self_created": {
               "fga": 0,
@@ -12156,86 +12231,11 @@
           },
           "q4_crunch_time": {
             "q4_games": 7,
-            "q4_mpg": 5.5,
-            "q4_ppg": 2.7,
-            "q4_fg_pct": 42.9,
-            "q4_ts_pct": 55.6,
+            "q4_mpg": 8.8,
+            "q4_ppg": 5.3,
+            "q4_fg_pct": 43.5,
+            "q4_ts_pct": 55.9,
             "q4_tov_pg": 0.1,
-            "q4_plus_minus_pg": -1.0
-          }
-        },
-        "法拉帝": {
-          "team": "新北中信特攻",
-          "number": "20",
-          "position": "PowerForwardAndCenter",
-          "games_played": 6,
-          "mpg": 35.1,
-          "ppg": 22.0,
-          "point_composition": {
-            "paint_pct": 62.1,
-            "paint_ppg": 13.7,
-            "three_pt_pct": 11.4,
-            "three_pt_ppg": 2.5,
-            "mid_range_pct": 0.0,
-            "mid_range_ppg": 0.0,
-            "free_throw_pct": 26.5,
-            "free_throw_ppg": 5.8
-          },
-          "tactical_situations": {
-            "fast_break": {
-              "ppg": 3.7,
-              "share_pct": 16.7,
-              "fg_pct": 100.0
-            },
-            "second_chance": {
-              "ppg": 3.2,
-              "share_pct": 14.4,
-              "fg_pct": 100.0
-            },
-            "points_off_tov": {
-              "ppg": 3.8,
-              "share_pct": 17.4
-            }
-          },
-          "finishing_breakdown": {
-            "jump_shot_total": {
-              "fga": 29,
-              "fgm": 5,
-              "fg_pct": 17.2
-            },
-            "two_jump_shot": {
-              "fga": 5,
-              "fgm": 0,
-              "fg_pct": 0.0
-            },
-            "three_jump_shot": {
-              "fga": 24,
-              "fgm": 5,
-              "fg_pct": 20.8
-            },
-            "layup": {
-              "fga": 30,
-              "fgm": 22,
-              "fg_pct": 73.3
-            },
-            "dunk": {
-              "fga": 7,
-              "fgm": 7,
-              "fg_pct": 100.0
-            },
-            "self_created": {
-              "fga": 0,
-              "fgm": 0,
-              "fg_pct": 0.0
-            }
-          },
-          "q4_crunch_time": {
-            "q4_games": 6,
-            "q4_mpg": 8.7,
-            "q4_ppg": 4.7,
-            "q4_fg_pct": 40.0,
-            "q4_ts_pct": 51.8,
-            "q4_tov_pg": 0.0,
             "q4_plus_minus_pg": -0.7
           }
         },
@@ -12243,14 +12243,14 @@
           "team": "新北中信特攻",
           "number": "24",
           "position": "PointGuardAndShootingGuard",
-          "games_played": 8,
-          "mpg": 19.2,
-          "ppg": 4.9,
+          "games_played": 9,
+          "mpg": 18.2,
+          "ppg": 4.3,
           "point_composition": {
             "paint_pct": 10.3,
-            "paint_ppg": 0.5,
+            "paint_ppg": 0.4,
             "three_pt_pct": 84.6,
-            "three_pt_ppg": 4.1,
+            "three_pt_ppg": 3.7,
             "mid_range_pct": 5.1,
             "mid_range_ppg": 0.2,
             "free_throw_pct": 0.0,
@@ -12258,35 +12258,35 @@
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 0.4,
+              "ppg": 0.3,
               "share_pct": 7.7,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 0.4,
+              "ppg": 0.3,
               "share_pct": 7.7,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 0.9,
+              "ppg": 0.8,
               "share_pct": 17.9
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 34,
+              "fga": 37,
               "fgm": 12,
-              "fg_pct": 35.3
+              "fg_pct": 32.4
             },
             "two_jump_shot": {
-              "fga": 8,
+              "fga": 10,
               "fgm": 1,
-              "fg_pct": 12.5
+              "fg_pct": 10.0
             },
             "three_jump_shot": {
-              "fga": 26,
+              "fga": 27,
               "fgm": 11,
-              "fg_pct": 42.3
+              "fg_pct": 40.7
             },
             "layup": {
               "fga": 3,
@@ -12318,55 +12318,55 @@
           "team": "新北中信特攻",
           "number": "61",
           "position": "PowerForward",
-          "games_played": 8,
-          "mpg": 33.2,
-          "ppg": 17.1,
+          "games_played": 9,
+          "mpg": 33.1,
+          "ppg": 17.4,
           "point_composition": {
-            "paint_pct": 46.7,
-            "paint_ppg": 8.0,
-            "three_pt_pct": 26.3,
-            "three_pt_ppg": 4.5,
-            "mid_range_pct": 14.6,
-            "mid_range_ppg": 2.5,
-            "free_throw_pct": 12.4,
-            "free_throw_ppg": 2.1
+            "paint_pct": 48.4,
+            "paint_ppg": 8.4,
+            "three_pt_pct": 24.8,
+            "three_pt_ppg": 4.3,
+            "mid_range_pct": 12.7,
+            "mid_range_ppg": 2.2,
+            "free_throw_pct": 14.0,
+            "free_throw_ppg": 2.4
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 3.0,
-              "share_pct": 17.5,
+              "ppg": 3.1,
+              "share_pct": 17.8,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 3.4,
-              "share_pct": 19.7,
+              "ppg": 3.3,
+              "share_pct": 19.1,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 3.2,
-              "share_pct": 19.0
+              "ppg": 3.3,
+              "share_pct": 19.1
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 71,
-              "fgm": 23,
-              "fg_pct": 32.4
+              "fga": 81,
+              "fgm": 26,
+              "fg_pct": 32.1
             },
             "two_jump_shot": {
-              "fga": 22,
-              "fgm": 11,
-              "fg_pct": 50.0
+              "fga": 28,
+              "fgm": 13,
+              "fg_pct": 46.4
             },
             "three_jump_shot": {
-              "fga": 49,
-              "fgm": 12,
+              "fga": 53,
+              "fgm": 13,
               "fg_pct": 24.5
             },
             "layup": {
-              "fga": 41,
-              "fgm": 23,
-              "fg_pct": 56.1
+              "fga": 44,
+              "fgm": 25,
+              "fg_pct": 56.8
             },
             "dunk": {
               "fga": 2,
@@ -12374,19 +12374,19 @@
               "fg_pct": 100.0
             },
             "self_created": {
-              "fga": 8,
-              "fgm": 6,
-              "fg_pct": 75.0
+              "fga": 10,
+              "fgm": 7,
+              "fg_pct": 70.0
             }
           },
           "q4_crunch_time": {
-            "q4_games": 8,
+            "q4_games": 9,
             "q4_mpg": 9.1,
-            "q4_ppg": 6.0,
-            "q4_fg_pct": 38.1,
-            "q4_ts_pct": 48.9,
-            "q4_tov_pg": 0.4,
-            "q4_plus_minus_pg": -0.4
+            "q4_ppg": 5.6,
+            "q4_fg_pct": 37.8,
+            "q4_ts_pct": 48.0,
+            "q4_tov_pg": 0.3,
+            "q4_plus_minus_pg": -0.9
           }
         },
         "曾文鼎": {
@@ -12468,15 +12468,15 @@
           "team": "新北中信特攻",
           "number": "77",
           "position": "PointGuardAndShootingGuard",
-          "games_played": 6,
-          "mpg": 11.1,
-          "ppg": 2.2,
+          "games_played": 7,
+          "mpg": 11.2,
+          "ppg": 2.6,
           "point_composition": {
-            "paint_pct": 15.4,
-            "paint_ppg": 0.3,
-            "three_pt_pct": 69.2,
-            "three_pt_ppg": 1.5,
-            "mid_range_pct": 15.4,
+            "paint_pct": 22.2,
+            "paint_ppg": 0.6,
+            "three_pt_pct": 66.7,
+            "three_pt_ppg": 1.7,
+            "mid_range_pct": 11.1,
             "mid_range_ppg": 0.3,
             "free_throw_pct": 0.0,
             "free_throw_ppg": 0.0
@@ -12493,30 +12493,30 @@
               "fg_pct": 0.0
             },
             "points_off_tov": {
-              "ppg": 0.5,
-              "share_pct": 23.1
+              "ppg": 0.7,
+              "share_pct": 27.8
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 15,
-              "fgm": 4,
-              "fg_pct": 26.7
+              "fga": 19,
+              "fgm": 5,
+              "fg_pct": 26.3
             },
             "two_jump_shot": {
-              "fga": 1,
+              "fga": 2,
               "fgm": 1,
-              "fg_pct": 100.0
+              "fg_pct": 50.0
             },
             "three_jump_shot": {
-              "fga": 14,
-              "fgm": 3,
-              "fg_pct": 21.4
+              "fga": 17,
+              "fgm": 4,
+              "fg_pct": 23.5
             },
             "layup": {
-              "fga": 3,
-              "fgm": 1,
-              "fg_pct": 33.3
+              "fga": 4,
+              "fgm": 2,
+              "fg_pct": 50.0
             },
             "dunk": {
               "fga": 0,
@@ -12524,19 +12524,19 @@
               "fg_pct": 0.0
             },
             "self_created": {
-              "fga": 1,
+              "fga": 2,
               "fgm": 1,
-              "fg_pct": 100.0
+              "fg_pct": 50.0
             }
           },
           "q4_crunch_time": {
-            "q4_games": 3,
-            "q4_mpg": 2.8,
-            "q4_ppg": 1.7,
-            "q4_fg_pct": 50.0,
-            "q4_ts_pct": 62.5,
+            "q4_games": 4,
+            "q4_mpg": 3.1,
+            "q4_ppg": 2.0,
+            "q4_fg_pct": 60.0,
+            "q4_ts_pct": 80.0,
             "q4_tov_pg": 0.0,
-            "q4_plus_minus_pg": -6.0
+            "q4_plus_minus_pg": -3.0
           }
         },
         "喬納森": {
@@ -13518,17 +13518,17 @@
           "team": "高雄全家海神",
           "number": "8",
           "position": "ShootingGuardAndSmallForward",
-          "games_played": 3,
-          "mpg": 19.5,
-          "ppg": 4.7,
+          "games_played": 4,
+          "mpg": 18.8,
+          "ppg": 3.8,
           "point_composition": {
-            "paint_pct": 14.3,
-            "paint_ppg": 0.7,
-            "three_pt_pct": 64.3,
-            "three_pt_ppg": 3.0,
+            "paint_pct": 13.3,
+            "paint_ppg": 0.5,
+            "three_pt_pct": 60.0,
+            "three_pt_ppg": 2.2,
             "mid_range_pct": 0.0,
             "mid_range_ppg": 0.0,
-            "free_throw_pct": 21.4,
+            "free_throw_pct": 26.7,
             "free_throw_ppg": 1.0
           },
           "tactical_situations": {
@@ -13538,20 +13538,20 @@
               "fg_pct": 0.0
             },
             "second_chance": {
-              "ppg": 2.0,
-              "share_pct": 42.9,
+              "ppg": 1.5,
+              "share_pct": 40.0,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 1.0,
-              "share_pct": 21.4
+              "ppg": 0.8,
+              "share_pct": 20.0
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 8,
+              "fga": 10,
               "fgm": 3,
-              "fg_pct": 37.5
+              "fg_pct": 30.0
             },
             "two_jump_shot": {
               "fga": 0,
@@ -13559,14 +13559,14 @@
               "fg_pct": 0.0
             },
             "three_jump_shot": {
-              "fga": 8,
+              "fga": 10,
               "fgm": 3,
-              "fg_pct": 37.5
+              "fg_pct": 30.0
             },
             "layup": {
-              "fga": 5,
+              "fga": 7,
               "fgm": 1,
-              "fg_pct": 20.0
+              "fg_pct": 14.3
             },
             "dunk": {
               "fga": 0,
@@ -13580,68 +13580,68 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 3,
-            "q4_mpg": 5.7,
+            "q4_games": 4,
+            "q4_mpg": 4.8,
             "q4_ppg": 0.0,
             "q4_fg_pct": 0.0,
             "q4_ts_pct": 0.0,
-            "q4_tov_pg": 0.3,
-            "q4_plus_minus_pg": 1.0
+            "q4_tov_pg": 0.2,
+            "q4_plus_minus_pg": -0.5
           }
         },
         "林庭謙": {
           "team": "臺北台新戰神",
           "number": "0",
           "position": "ShootingGuard",
-          "games_played": 6,
-          "mpg": 39.2,
-          "ppg": 19.5,
+          "games_played": 7,
+          "mpg": 39.8,
+          "ppg": 19.1,
           "point_composition": {
-            "paint_pct": 29.1,
-            "paint_ppg": 5.7,
-            "three_pt_pct": 46.2,
+            "paint_pct": 26.9,
+            "paint_ppg": 5.1,
+            "three_pt_pct": 47.0,
             "three_pt_ppg": 9.0,
-            "mid_range_pct": 5.1,
-            "mid_range_ppg": 1.0,
-            "free_throw_pct": 19.7,
-            "free_throw_ppg": 3.8
+            "mid_range_pct": 6.0,
+            "mid_range_ppg": 1.1,
+            "free_throw_pct": 20.1,
+            "free_throw_ppg": 3.9
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 1.2,
-              "share_pct": 6.0,
+              "ppg": 1.0,
+              "share_pct": 5.2,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 1.3,
-              "share_pct": 6.8,
+              "ppg": 1.4,
+              "share_pct": 7.5,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 1.5,
-              "share_pct": 7.7
+              "ppg": 1.3,
+              "share_pct": 6.7
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 66,
-              "fgm": 23,
-              "fg_pct": 34.8
+              "fga": 80,
+              "fgm": 27,
+              "fg_pct": 33.8
             },
             "two_jump_shot": {
-              "fga": 15,
-              "fgm": 5,
+              "fga": 18,
+              "fgm": 6,
               "fg_pct": 33.3
             },
             "three_jump_shot": {
-              "fga": 51,
-              "fgm": 18,
-              "fg_pct": 35.3
+              "fga": 62,
+              "fgm": 21,
+              "fg_pct": 33.9
             },
             "layup": {
-              "fga": 22,
-              "fgm": 14,
-              "fg_pct": 63.6
+              "fga": 23,
+              "fgm": 15,
+              "fg_pct": 65.2
             },
             "dunk": {
               "fga": 0,
@@ -13649,37 +13649,37 @@
               "fg_pct": 0.0
             },
             "self_created": {
-              "fga": 23,
-              "fgm": 7,
-              "fg_pct": 30.4
+              "fga": 28,
+              "fgm": 8,
+              "fg_pct": 28.6
             }
           },
           "q4_crunch_time": {
-            "q4_games": 6,
-            "q4_mpg": 8.5,
+            "q4_games": 7,
+            "q4_mpg": 9.0,
             "q4_ppg": 3.3,
-            "q4_fg_pct": 37.5,
-            "q4_ts_pct": 56.3,
+            "q4_fg_pct": 35.0,
+            "q4_ts_pct": 52.8,
             "q4_tov_pg": 0.0,
-            "q4_plus_minus_pg": 0.5
+            "q4_plus_minus_pg": 0.1
           }
         },
         "丁聖儒": {
           "team": "臺北台新戰神",
           "number": "2",
           "position": "PointGuard",
-          "games_played": 6,
-          "mpg": 28.5,
-          "ppg": 8.2,
+          "games_played": 7,
+          "mpg": 27.1,
+          "ppg": 7.7,
           "point_composition": {
-            "paint_pct": 8.2,
-            "paint_ppg": 0.7,
-            "three_pt_pct": 67.3,
-            "three_pt_ppg": 5.5,
-            "mid_range_pct": 8.2,
-            "mid_range_ppg": 0.7,
-            "free_throw_pct": 16.3,
-            "free_throw_ppg": 1.3
+            "paint_pct": 11.1,
+            "paint_ppg": 0.9,
+            "three_pt_pct": 66.7,
+            "three_pt_ppg": 5.1,
+            "mid_range_pct": 7.4,
+            "mid_range_ppg": 0.6,
+            "free_throw_pct": 14.8,
+            "free_throw_ppg": 1.1
           },
           "tactical_situations": {
             "fast_break": {
@@ -13688,20 +13688,20 @@
               "fg_pct": 0.0
             },
             "second_chance": {
-              "ppg": 0.8,
-              "share_pct": 10.2,
+              "ppg": 0.7,
+              "share_pct": 9.3,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 0.8,
-              "share_pct": 10.2
+              "ppg": 1.0,
+              "share_pct": 13.0
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 28,
-              "fgm": 13,
-              "fg_pct": 46.4
+              "fga": 32,
+              "fgm": 14,
+              "fg_pct": 43.8
             },
             "two_jump_shot": {
               "fga": 5,
@@ -13709,14 +13709,14 @@
               "fg_pct": 40.0
             },
             "three_jump_shot": {
-              "fga": 23,
-              "fgm": 11,
-              "fg_pct": 47.8
+              "fga": 27,
+              "fgm": 12,
+              "fg_pct": 44.4
             },
             "layup": {
-              "fga": 4,
-              "fgm": 2,
-              "fg_pct": 50.0
+              "fga": 5,
+              "fgm": 3,
+              "fg_pct": 60.0
             },
             "dunk": {
               "fga": 0,
@@ -13724,33 +13724,33 @@
               "fg_pct": 0.0
             },
             "self_created": {
-              "fga": 10,
+              "fga": 12,
               "fgm": 6,
-              "fg_pct": 60.0
+              "fg_pct": 50.0
             }
           },
           "q4_crunch_time": {
-            "q4_games": 6,
-            "q4_mpg": 7.8,
-            "q4_ppg": 2.0,
-            "q4_fg_pct": 66.7,
-            "q4_ts_pct": 87.2,
-            "q4_tov_pg": 0.5,
-            "q4_plus_minus_pg": -2.3
+            "q4_games": 7,
+            "q4_mpg": 7.6,
+            "q4_ppg": 2.1,
+            "q4_fg_pct": 62.5,
+            "q4_ts_pct": 84.5,
+            "q4_tov_pg": 0.4,
+            "q4_plus_minus_pg": -2.7
           }
         },
         "江均": {
           "team": "臺北台新戰神",
           "number": "6",
           "position": "SmallForward",
-          "games_played": 4,
-          "mpg": 5.8,
-          "ppg": 0.8,
+          "games_played": 5,
+          "mpg": 5.0,
+          "ppg": 0.6,
           "point_composition": {
             "paint_pct": 0.0,
             "paint_ppg": 0.0,
             "three_pt_pct": 100.0,
-            "three_pt_ppg": 0.8,
+            "three_pt_ppg": 0.6,
             "mid_range_pct": 0.0,
             "mid_range_ppg": 0.0,
             "free_throw_pct": 0.0,
@@ -13818,18 +13818,18 @@
           "team": "臺北台新戰神",
           "number": "7",
           "position": "PowerForward",
-          "games_played": 6,
+          "games_played": 7,
           "mpg": 8.0,
-          "ppg": 2.5,
+          "ppg": 2.1,
           "point_composition": {
             "paint_pct": 40.0,
-            "paint_ppg": 1.0,
+            "paint_ppg": 0.9,
             "three_pt_pct": 40.0,
-            "three_pt_ppg": 1.0,
+            "three_pt_ppg": 0.9,
             "mid_range_pct": 13.3,
             "mid_range_ppg": 0.3,
             "free_throw_pct": 6.7,
-            "free_throw_ppg": 0.2
+            "free_throw_ppg": 0.1
           },
           "tactical_situations": {
             "fast_break": {
@@ -13838,7 +13838,7 @@
               "fg_pct": 0.0
             },
             "second_chance": {
-              "ppg": 1.0,
+              "ppg": 0.9,
               "share_pct": 40.0,
               "fg_pct": 100.0
             },
@@ -13849,9 +13849,9 @@
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 12,
+              "fga": 14,
               "fgm": 4,
-              "fg_pct": 33.3
+              "fg_pct": 28.6
             },
             "two_jump_shot": {
               "fga": 4,
@@ -13859,9 +13859,9 @@
               "fg_pct": 50.0
             },
             "three_jump_shot": {
-              "fga": 8,
+              "fga": 10,
               "fgm": 2,
-              "fg_pct": 25.0
+              "fg_pct": 20.0
             },
             "layup": {
               "fga": 2,
@@ -13968,14 +13968,14 @@
           "team": "臺北台新戰神",
           "number": "14",
           "position": "ShootingGuard",
-          "games_played": 2,
-          "mpg": 23.4,
-          "ppg": 7.5,
+          "games_played": 3,
+          "mpg": 18.7,
+          "ppg": 6.0,
           "point_composition": {
             "paint_pct": 0.0,
             "paint_ppg": 0.0,
             "three_pt_pct": 100.0,
-            "three_pt_ppg": 7.5,
+            "three_pt_ppg": 6.0,
             "mid_range_pct": 0.0,
             "mid_range_ppg": 0.0,
             "free_throw_pct": 0.0,
@@ -13993,15 +13993,15 @@
               "fg_pct": 0.0
             },
             "points_off_tov": {
-              "ppg": 1.5,
-              "share_pct": 20.0
+              "ppg": 1.0,
+              "share_pct": 16.7
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 11,
-              "fgm": 5,
-              "fg_pct": 45.5
+              "fga": 13,
+              "fgm": 6,
+              "fg_pct": 46.2
             },
             "two_jump_shot": {
               "fga": 0,
@@ -14009,9 +14009,9 @@
               "fg_pct": 0.0
             },
             "three_jump_shot": {
-              "fga": 11,
-              "fgm": 5,
-              "fg_pct": 45.5
+              "fga": 13,
+              "fgm": 6,
+              "fg_pct": 46.2
             },
             "layup": {
               "fga": 0,
@@ -14118,40 +14118,40 @@
           "team": "臺北台新戰神",
           "number": "25",
           "position": "PointGuard",
-          "games_played": 4,
-          "mpg": 37.6,
-          "ppg": 17.5,
+          "games_played": 5,
+          "mpg": 38.2,
+          "ppg": 18.2,
           "point_composition": {
-            "paint_pct": 40.0,
-            "paint_ppg": 7.0,
-            "three_pt_pct": 51.4,
+            "paint_pct": 39.6,
+            "paint_ppg": 7.2,
+            "three_pt_pct": 49.5,
             "three_pt_ppg": 9.0,
-            "mid_range_pct": 2.9,
-            "mid_range_ppg": 0.5,
-            "free_throw_pct": 5.7,
-            "free_throw_ppg": 1.0
+            "mid_range_pct": 2.2,
+            "mid_range_ppg": 0.4,
+            "free_throw_pct": 8.8,
+            "free_throw_ppg": 1.6
           },
           "tactical_situations": {
             "fast_break": {
               "ppg": 1.8,
-              "share_pct": 10.0,
+              "share_pct": 9.9,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 1.0,
-              "share_pct": 5.7,
+              "ppg": 1.4,
+              "share_pct": 7.7,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 1.2,
-              "share_pct": 7.1
+              "ppg": 1.0,
+              "share_pct": 5.5
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 27,
-              "fgm": 13,
-              "fg_pct": 48.1
+              "fga": 33,
+              "fgm": 16,
+              "fg_pct": 48.5
             },
             "two_jump_shot": {
               "fga": 3,
@@ -14159,14 +14159,14 @@
               "fg_pct": 33.3
             },
             "three_jump_shot": {
-              "fga": 24,
-              "fgm": 12,
+              "fga": 30,
+              "fgm": 15,
               "fg_pct": 50.0
             },
             "layup": {
-              "fga": 16,
-              "fgm": 13,
-              "fg_pct": 81.2
+              "fga": 21,
+              "fgm": 15,
+              "fg_pct": 71.4
             },
             "dunk": {
               "fga": 0,
@@ -14174,18 +14174,18 @@
               "fg_pct": 0.0
             },
             "self_created": {
-              "fga": 9,
-              "fgm": 7,
-              "fg_pct": 77.8
+              "fga": 11,
+              "fgm": 8,
+              "fg_pct": 72.7
             }
           },
           "q4_crunch_time": {
-            "q4_games": 4,
-            "q4_mpg": 9.7,
-            "q4_ppg": 6.5,
+            "q4_games": 5,
+            "q4_mpg": 9.4,
+            "q4_ppg": 6.2,
             "q4_fg_pct": 66.7,
-            "q4_ts_pct": 81.9,
-            "q4_tov_pg": 1.2,
+            "q4_ts_pct": 80.2,
+            "q4_tov_pg": 1.0,
             "q4_plus_minus_pg": 0.8
           }
         },
@@ -14193,40 +14193,40 @@
           "team": "臺北台新戰神",
           "number": "33",
           "position": "SmallForward",
-          "games_played": 6,
-          "mpg": 38.6,
-          "ppg": 14.7,
+          "games_played": 7,
+          "mpg": 38.9,
+          "ppg": 14.6,
           "point_composition": {
-            "paint_pct": 38.6,
-            "paint_ppg": 5.7,
-            "three_pt_pct": 44.3,
-            "three_pt_ppg": 6.5,
-            "mid_range_pct": 4.5,
-            "mid_range_ppg": 0.7,
-            "free_throw_pct": 12.5,
-            "free_throw_ppg": 1.8
+            "paint_pct": 41.2,
+            "paint_ppg": 6.0,
+            "three_pt_pct": 41.2,
+            "three_pt_ppg": 6.0,
+            "mid_range_pct": 3.9,
+            "mid_range_ppg": 0.6,
+            "free_throw_pct": 13.7,
+            "free_throw_ppg": 2.0
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 1.5,
-              "share_pct": 10.2,
+              "ppg": 1.3,
+              "share_pct": 8.8,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 2.8,
-              "share_pct": 19.3,
+              "ppg": 2.4,
+              "share_pct": 16.7,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 2.0,
-              "share_pct": 13.6
+              "ppg": 1.7,
+              "share_pct": 11.8
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 48,
-              "fgm": 16,
-              "fg_pct": 33.3
+              "fga": 54,
+              "fgm": 17,
+              "fg_pct": 31.5
             },
             "two_jump_shot": {
               "fga": 12,
@@ -14234,14 +14234,14 @@
               "fg_pct": 25.0
             },
             "three_jump_shot": {
-              "fga": 36,
-              "fgm": 13,
-              "fg_pct": 36.1
+              "fga": 42,
+              "fgm": 14,
+              "fg_pct": 33.3
             },
             "layup": {
-              "fga": 17,
-              "fgm": 9,
-              "fg_pct": 52.9
+              "fga": 20,
+              "fgm": 11,
+              "fg_pct": 55.0
             },
             "dunk": {
               "fga": 6,
@@ -14255,68 +14255,68 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 6,
-            "q4_mpg": 9.2,
-            "q4_ppg": 5.0,
-            "q4_fg_pct": 52.6,
-            "q4_ts_pct": 66.6,
-            "q4_tov_pg": 1.2,
-            "q4_plus_minus_pg": 0.7
+            "q4_games": 7,
+            "q4_mpg": 9.6,
+            "q4_ppg": 4.7,
+            "q4_fg_pct": 52.4,
+            "q4_ts_pct": 65.0,
+            "q4_tov_pg": 1.3,
+            "q4_plus_minus_pg": 0.3
           }
         },
         "馬利": {
           "team": "臺北台新戰神",
           "number": "34",
           "position": "Center",
-          "games_played": 6,
-          "mpg": 31.9,
-          "ppg": 19.5,
+          "games_played": 7,
+          "mpg": 31.4,
+          "ppg": 18.4,
           "point_composition": {
-            "paint_pct": 49.6,
-            "paint_ppg": 9.7,
-            "three_pt_pct": 30.8,
+            "paint_pct": 46.5,
+            "paint_ppg": 8.6,
+            "three_pt_pct": 32.6,
             "three_pt_ppg": 6.0,
-            "mid_range_pct": 3.4,
-            "mid_range_ppg": 0.7,
-            "free_throw_pct": 16.2,
-            "free_throw_ppg": 3.2
+            "mid_range_pct": 4.7,
+            "mid_range_ppg": 0.9,
+            "free_throw_pct": 16.3,
+            "free_throw_ppg": 3.0
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 0.7,
-              "share_pct": 3.4,
+              "ppg": 0.6,
+              "share_pct": 3.1,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 4.2,
-              "share_pct": 21.4,
+              "ppg": 3.6,
+              "share_pct": 19.4,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 1.3,
-              "share_pct": 6.8
+              "ppg": 1.1,
+              "share_pct": 6.2
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 49,
-              "fgm": 20,
-              "fg_pct": 40.8
+              "fga": 56,
+              "fgm": 23,
+              "fg_pct": 41.1
             },
             "two_jump_shot": {
-              "fga": 19,
-              "fgm": 8,
-              "fg_pct": 42.1
+              "fga": 22,
+              "fgm": 9,
+              "fg_pct": 40.9
             },
             "three_jump_shot": {
-              "fga": 30,
-              "fgm": 12,
-              "fg_pct": 40.0
+              "fga": 34,
+              "fgm": 14,
+              "fg_pct": 41.2
             },
             "layup": {
-              "fga": 32,
-              "fgm": 14,
-              "fg_pct": 43.8
+              "fga": 35,
+              "fgm": 15,
+              "fg_pct": 42.9
             },
             "dunk": {
               "fga": 1,
@@ -14330,13 +14330,13 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 6,
-            "q4_mpg": 8.7,
-            "q4_ppg": 6.7,
-            "q4_fg_pct": 59.3,
-            "q4_ts_pct": 71.7,
-            "q4_tov_pg": 0.3,
-            "q4_plus_minus_pg": 3.2
+            "q4_games": 7,
+            "q4_mpg": 8.9,
+            "q4_ppg": 6.3,
+            "q4_fg_pct": 58.1,
+            "q4_ts_pct": 69.0,
+            "q4_tov_pg": 0.4,
+            "q4_plus_minus_pg": 2.7
           }
         },
         "傅友": {
@@ -14868,45 +14868,45 @@
           "team": "臺北台新戰神",
           "number": "10",
           "position": "PowerForward",
-          "games_played": 4,
-          "mpg": 25.1,
-          "ppg": 14.0,
+          "games_played": 5,
+          "mpg": 25.2,
+          "ppg": 13.2,
           "point_composition": {
-            "paint_pct": 75.0,
-            "paint_ppg": 10.5,
-            "three_pt_pct": 5.4,
-            "three_pt_ppg": 0.8,
-            "mid_range_pct": 0.0,
-            "mid_range_ppg": 0.0,
-            "free_throw_pct": 19.6,
-            "free_throw_ppg": 2.8
+            "paint_pct": 75.8,
+            "paint_ppg": 10.0,
+            "three_pt_pct": 4.5,
+            "three_pt_ppg": 0.6,
+            "mid_range_pct": 3.0,
+            "mid_range_ppg": 0.4,
+            "free_throw_pct": 16.7,
+            "free_throw_ppg": 2.2
           },
           "tactical_situations": {
             "fast_break": {
-              "ppg": 1.5,
-              "share_pct": 10.7,
+              "ppg": 1.6,
+              "share_pct": 12.1,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 4.5,
-              "share_pct": 32.1,
+              "ppg": 4.4,
+              "share_pct": 33.3,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 2.5,
-              "share_pct": 17.9
+              "ppg": 2.4,
+              "share_pct": 18.2
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 9,
-              "fgm": 2,
-              "fg_pct": 22.2
+              "fga": 10,
+              "fgm": 3,
+              "fg_pct": 30.0
             },
             "two_jump_shot": {
-              "fga": 4,
-              "fgm": 1,
-              "fg_pct": 25.0
+              "fga": 5,
+              "fgm": 2,
+              "fg_pct": 40.0
             },
             "three_jump_shot": {
               "fga": 5,
@@ -14919,24 +14919,24 @@
               "fg_pct": 50.0
             },
             "dunk": {
-              "fga": 9,
-              "fgm": 7,
-              "fg_pct": 77.8
+              "fga": 12,
+              "fgm": 10,
+              "fg_pct": 83.3
             },
             "self_created": {
-              "fga": 1,
-              "fgm": 1,
+              "fga": 2,
+              "fgm": 2,
               "fg_pct": 100.0
             }
           },
           "q4_crunch_time": {
-            "q4_games": 4,
-            "q4_mpg": 4.8,
-            "q4_ppg": 1.5,
+            "q4_games": 5,
+            "q4_mpg": 4.9,
+            "q4_ppg": 1.2,
             "q4_fg_pct": 37.5,
             "q4_ts_pct": 37.5,
-            "q4_tov_pg": 0.5,
-            "q4_plus_minus_pg": -1.2
+            "q4_tov_pg": 0.4,
+            "q4_plus_minus_pg": -2.0
           }
         },
         "王晟霖": {
@@ -15093,16 +15093,16 @@
           "team": "臺北台新戰神",
           "number": "62",
           "position": "Center",
-          "games_played": 3,
-          "mpg": 8.9,
-          "ppg": 3.7,
+          "games_played": 4,
+          "mpg": 11.5,
+          "ppg": 4.5,
           "point_composition": {
-            "paint_pct": 0.0,
-            "paint_ppg": 0.0,
-            "three_pt_pct": 81.8,
+            "paint_pct": 22.2,
+            "paint_ppg": 1.0,
+            "three_pt_pct": 66.7,
             "three_pt_ppg": 3.0,
-            "mid_range_pct": 18.2,
-            "mid_range_ppg": 0.7,
+            "mid_range_pct": 11.1,
+            "mid_range_ppg": 0.5,
             "free_throw_pct": 0.0,
             "free_throw_ppg": 0.0
           },
@@ -15113,9 +15113,9 @@
               "fg_pct": 0.0
             },
             "second_chance": {
-              "ppg": 0.0,
-              "share_pct": 0.0,
-              "fg_pct": 0.0
+              "ppg": 0.5,
+              "share_pct": 11.1,
+              "fg_pct": 100.0
             },
             "points_off_tov": {
               "ppg": 0.0,
@@ -15124,9 +15124,9 @@
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 9,
-              "fgm": 4,
-              "fg_pct": 44.4
+              "fga": 14,
+              "fgm": 5,
+              "fg_pct": 35.7
             },
             "two_jump_shot": {
               "fga": 1,
@@ -15134,14 +15134,14 @@
               "fg_pct": 100.0
             },
             "three_jump_shot": {
-              "fga": 8,
-              "fgm": 3,
-              "fg_pct": 37.5
+              "fga": 13,
+              "fgm": 4,
+              "fg_pct": 30.8
             },
             "layup": {
-              "fga": 0,
-              "fgm": 0,
-              "fg_pct": 0.0
+              "fga": 1,
+              "fgm": 1,
+              "fg_pct": 100.0
             },
             "dunk": {
               "fga": 0,
@@ -15155,13 +15155,13 @@
             }
           },
           "q4_crunch_time": {
-            "q4_games": 1,
-            "q4_mpg": 3.7,
-            "q4_ppg": 2.0,
-            "q4_fg_pct": 50.0,
-            "q4_ts_pct": 50.0,
+            "q4_games": 2,
+            "q4_mpg": 4.7,
+            "q4_ppg": 2.5,
+            "q4_fg_pct": 66.7,
+            "q4_ts_pct": 83.3,
             "q4_tov_pg": 0.0,
-            "q4_plus_minus_pg": 1.0
+            "q4_plus_minus_pg": 2.0
           }
         },
         "吳家駿": {
@@ -15318,55 +15318,55 @@
           "team": "高雄全家海神",
           "number": "12",
           "position": "PointGuardAndShootingGuard",
-          "games_played": 4,
-          "mpg": 31.4,
-          "ppg": 19.8,
+          "games_played": 5,
+          "mpg": 31.0,
+          "ppg": 21.2,
           "point_composition": {
-            "paint_pct": 38.0,
-            "paint_ppg": 7.5,
-            "three_pt_pct": 30.4,
-            "three_pt_ppg": 6.0,
-            "mid_range_pct": 7.6,
-            "mid_range_ppg": 1.5,
-            "free_throw_pct": 24.1,
-            "free_throw_ppg": 4.8
+            "paint_pct": 43.4,
+            "paint_ppg": 9.2,
+            "three_pt_pct": 25.5,
+            "three_pt_ppg": 5.4,
+            "mid_range_pct": 5.7,
+            "mid_range_ppg": 1.2,
+            "free_throw_pct": 25.5,
+            "free_throw_ppg": 5.4
           },
           "tactical_situations": {
             "fast_break": {
               "ppg": 3.2,
-              "share_pct": 16.5,
+              "share_pct": 15.1,
               "fg_pct": 100.0
             },
             "second_chance": {
-              "ppg": 2.0,
-              "share_pct": 10.1,
+              "ppg": 1.6,
+              "share_pct": 7.5,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 4.2,
-              "share_pct": 21.5
+              "ppg": 4.0,
+              "share_pct": 18.9
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 34,
-              "fgm": 11,
-              "fg_pct": 32.4
+              "fga": 40,
+              "fgm": 13,
+              "fg_pct": 32.5
             },
             "two_jump_shot": {
-              "fga": 5,
-              "fgm": 3,
-              "fg_pct": 60.0
+              "fga": 6,
+              "fgm": 4,
+              "fg_pct": 66.7
             },
             "three_jump_shot": {
-              "fga": 29,
-              "fgm": 8,
-              "fg_pct": 27.6
+              "fga": 34,
+              "fgm": 9,
+              "fg_pct": 26.5
             },
             "layup": {
-              "fga": 26,
-              "fgm": 13,
-              "fg_pct": 50.0
+              "fga": 34,
+              "fgm": 20,
+              "fg_pct": 58.8
             },
             "dunk": {
               "fga": 4,
@@ -15374,19 +15374,19 @@
               "fg_pct": 50.0
             },
             "self_created": {
-              "fga": 7,
-              "fgm": 3,
-              "fg_pct": 42.9
+              "fga": 8,
+              "fgm": 4,
+              "fg_pct": 50.0
             }
           },
           "q4_crunch_time": {
-            "q4_games": 4,
+            "q4_games": 5,
             "q4_mpg": 8.4,
-            "q4_ppg": 3.8,
-            "q4_fg_pct": 33.3,
-            "q4_ts_pct": 42.5,
-            "q4_tov_pg": 0.5,
-            "q4_plus_minus_pg": 0.8
+            "q4_ppg": 3.6,
+            "q4_fg_pct": 35.3,
+            "q4_ts_pct": 43.9,
+            "q4_tov_pg": 0.4,
+            "q4_plus_minus_pg": 1.6
           }
         },
         "徐宏瑋": {
@@ -16143,14 +16143,14 @@
           "team": "臺北台新戰神",
           "number": "15",
           "position": "ShootingGuard",
-          "games_played": 1,
-          "mpg": 12.7,
-          "ppg": 3.0,
+          "games_played": 2,
+          "mpg": 8.4,
+          "ppg": 1.5,
           "point_composition": {
             "paint_pct": 0.0,
             "paint_ppg": 0.0,
             "three_pt_pct": 100.0,
-            "three_pt_ppg": 3.0,
+            "three_pt_ppg": 1.5,
             "mid_range_pct": 0.0,
             "mid_range_ppg": 0.0,
             "free_throw_pct": 0.0,
@@ -16174,9 +16174,9 @@
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 3,
+              "fga": 4,
               "fgm": 1,
-              "fg_pct": 33.3
+              "fg_pct": 25.0
             },
             "two_jump_shot": {
               "fga": 0,
@@ -16184,9 +16184,9 @@
               "fg_pct": 0.0
             },
             "three_jump_shot": {
-              "fga": 3,
+              "fga": 4,
               "fgm": 1,
-              "fg_pct": 33.3
+              "fg_pct": 25.0
             },
             "layup": {
               "fga": 0,
@@ -16443,18 +16443,18 @@
           "team": "福爾摩沙夢想家",
           "number": "50",
           "position": "PowerForward",
-          "games_played": 1,
+          "games_played": 2,
           "mpg": 29.7,
           "ppg": 23.0,
           "point_composition": {
-            "paint_pct": 34.8,
-            "paint_ppg": 8.0,
-            "three_pt_pct": 26.1,
-            "three_pt_ppg": 6.0,
-            "mid_range_pct": 8.7,
-            "mid_range_ppg": 2.0,
-            "free_throw_pct": 30.4,
-            "free_throw_ppg": 7.0
+            "paint_pct": 21.7,
+            "paint_ppg": 5.0,
+            "three_pt_pct": 32.6,
+            "three_pt_ppg": 7.5,
+            "mid_range_pct": 13.0,
+            "mid_range_ppg": 3.0,
+            "free_throw_pct": 32.6,
+            "free_throw_ppg": 7.5
           },
           "tactical_situations": {
             "fast_break": {
@@ -16463,30 +16463,30 @@
               "fg_pct": 0.0
             },
             "second_chance": {
-              "ppg": 5.0,
-              "share_pct": 21.7,
+              "ppg": 3.5,
+              "share_pct": 15.2,
               "fg_pct": 100.0
             },
             "points_off_tov": {
-              "ppg": 0.0,
-              "share_pct": 0.0
+              "ppg": 1.0,
+              "share_pct": 4.3
             }
           },
           "finishing_breakdown": {
             "jump_shot_total": {
-              "fga": 6,
-              "fgm": 3,
-              "fg_pct": 50.0
+              "fga": 18,
+              "fgm": 8,
+              "fg_pct": 44.4
             },
             "two_jump_shot": {
-              "fga": 3,
-              "fgm": 1,
+              "fga": 9,
+              "fgm": 3,
               "fg_pct": 33.3
             },
             "three_jump_shot": {
-              "fga": 3,
-              "fgm": 2,
-              "fg_pct": 66.7
+              "fga": 9,
+              "fgm": 5,
+              "fg_pct": 55.6
             },
             "layup": {
               "fga": 5,
@@ -16499,19 +16499,19 @@
               "fg_pct": 0.0
             },
             "self_created": {
-              "fga": 1,
-              "fgm": 0,
-              "fg_pct": 0.0
+              "fga": 4,
+              "fgm": 1,
+              "fg_pct": 25.0
             }
           },
           "q4_crunch_time": {
-            "q4_games": 1,
-            "q4_mpg": 10.5,
-            "q4_ppg": 13.0,
-            "q4_fg_pct": 40.0,
-            "q4_ts_pct": 53.3,
-            "q4_tov_pg": 0.0,
-            "q4_plus_minus_pg": 9.0
+            "q4_games": 2,
+            "q4_mpg": 11.2,
+            "q4_ppg": 9.5,
+            "q4_fg_pct": 42.9,
+            "q4_ts_pct": 57.1,
+            "q4_tov_pg": 0.5,
+            "q4_plus_minus_pg": 5.5
           }
         }
       }
