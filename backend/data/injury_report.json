@@ -4,125 +4,76 @@
     "player": "林韋翰",
     "status": "GTD",
     "note": "傷勢：大腿",
-    "updated_at": "2026-12-07 17:44:37"
-  },
-  {
-    "team": "新北國王",
-    "player": "努利",
-    "status": "Questionable",
-    "note": "傷勢：腳踝不適",
-    "updated_at": "2026-12-07 17:44:37"
-  },
-  {
-    "team": "新北國王",
-    "player": "克雷格",
-    "status": "Questionable",
-    "note": "傷勢：下背不適",
-    "updated_at": "2026-12-07 17:44:37"
-  },
-  {
-    "team": "新北國王",
-    "player": "蘇士軒",
-    "status": "Questionable",
-    "note": "傷勢：下背不適",
-    "updated_at": "2026-12-07 17:44:37"
-  },
-  {
-    "team": "新北國王",
-    "player": "沃許本",
-    "status": "Questionable",
-    "note": "傷勢：腳踝不適",
-    "updated_at": "2026-12-07 17:44:37"
+    "updated_at": "2026-12-14 18:02:32"
   },
   {
     "team": "桃園台啤永豐雲豹",
     "player": "米勒",
     "status": "GTD",
     "note": "傷勢：大腿不適",
-    "updated_at": "2026-12-07 17:44:37"
+    "updated_at": "2026-12-14 18:02:32"
   },
   {
     "team": "桃園台啤永豐雲豹",
     "player": "王皓吉",
     "status": "GTD",
     "note": "傷勢：小腿不適",
-    "updated_at": "2026-12-07 17:44:37"
+    "updated_at": "2026-12-14 18:02:32"
   },
   {
     "team": "桃園台啤永豐雲豹",
-    "player": "曹薰襄",
+    "player": "董永全",
     "status": "GTD",
-    "note": "傷勢：大腿不適",
-    "updated_at": "2026-12-07 17:44:37"
+    "note": "傷勢：腰部不適",
+    "updated_at": "2026-12-14 18:02:32"
   },
   {
     "team": "福爾摩沙夢想家",
-    "player": "吳家駿",
+    "player": "馬建豪",
     "status": "OUT",
-    "note": "傷勢：背部不適",
-    "updated_at": "2026-12-07 17:44:37"
+    "note": "傷勢：腳踝不適",
+    "updated_at": "2026-12-14 18:02:32"
   },
   {
     "team": "福爾摩沙夢想家",
     "player": "李德威",
     "status": "OUT",
     "note": "傷勢：大腿挫傷",
-    "updated_at": "2026-12-07 17:44:37"
+    "updated_at": "2026-12-14 18:02:32"
   },
   {
     "team": "福爾摩沙夢想家",
     "player": "盧冠良",
     "status": "OUT",
     "note": "傷勢：膝蓋不適",
-    "updated_at": "2026-12-07 17:44:37"
+    "updated_at": "2026-12-14 18:02:32"
+  },
+  {
+    "team": "福爾摩沙夢想家",
+    "player": "吳家駿",
+    "status": "GTD",
+    "note": "傷勢：背部不適",
+    "updated_at": "2026-12-14 18:02:32"
   },
   {
     "team": "臺北台新戰神",
     "player": "黃聰翰",
     "status": "GTD",
     "note": "傷勢：左膝不適",
-    "updated_at": "2026-12-07 17:44:37"
+    "updated_at": "2026-12-14 18:02:32"
   },
   {
     "team": "臺北台新戰神",
-    "player": "麥基",
+    "player": "馬利",
     "status": "GTD",
-    "note": "傷勢：右腿後不適",
-    "updated_at": "2026-12-07 17:44:37"
+    "note": "傷勢：右腳踝不適",
+    "updated_at": "2026-12-14 18:02:32"
   },
   {
     "team": "高雄全家海神",
     "player": "唐維傑",
     "status": "OUT",
     "note": "恢復／復健：膝蓋傷勢",
-    "updated_at": "2026-12-07 17:44:37"
-  },
-  {
-    "team": "高雄全家海神",
-    "player": "邱子軒",
-    "status": "GTD",
-    "note": "恢復／復健：鼻骨受傷",
-    "updated_at": "2026-12-07 17:44:37"
-  },
-  {
-    "team": "高雄全家海神",
-    "player": "賀丹",
-    "status": "Probable",
-    "note": "傷勢：頭部撞傷",
-    "updated_at": "2026-12-07 17:44:37"
-  },
-  {
-    "team": "高雄全家海神",
-    "player": "胡瓏貿",
-    "status": "Probable",
-    "note": "傷勢：左膝撞傷",
-    "updated_at": "2026-12-07 17:44:37"
-  },
-  {
-    "team": "高雄全家海神",
-    "player": "杭特",
-    "status": "Probable",
-    "note": "傷勢：右大腿撞傷",
-    "updated_at": "2026-12-07 17:44:37"
+    "updated_at": "2026-12-14 18:02:32"
   }
 ]
