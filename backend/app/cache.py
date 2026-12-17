@@ -146,28 +146,40 @@ def _resolve_pbp_season_key(stage: str) -> Optional[str]:
     return None
 
 
-def get_pbp_stage_json_path(stage: str = DEFAULT_PBP_STAGE) -> Optional[Path]:
-    """依賽季階段取得對應的分季 PBP JSON 檔案路徑。"""
+def get_pbp_stage_json_path(stage: str = DEFAULT_PBP_STAGE, prefer_staging: bool = False) -> Optional[Path]:
+    """依賽季階段取得對應的分季 PBP JSON 檔案路徑；prefer_staging=True 時優先讀取 staging/pbp/。"""
     season_key = _resolve_pbp_season_key(stage)
     if not season_key:
         return None
     filename = f"{season_key}.json"
-    for cand in (
+    candidates = []
+    if prefer_staging:
+        candidates.append(BACKEND_DATA_DIR / "staging" / "pbp" / filename)
+    candidates.extend([
         BACKEND_DATA_DIR / "pbp" / filename,
         PROJECT_ROOT / "frontend" / "public" / "pbp" / filename,
-    ):
+    ])
+    for cand in candidates:
         if cand.exists():
             return cand
     return None
 
 
-def load_pbp_stage_data(stage: str = DEFAULT_PBP_STAGE) -> Dict[str, Any]:
+def load_pbp_stage_data(stage: str = DEFAULT_PBP_STAGE, prefer_staging: bool = False) -> Dict[str, Any]:
     """按需讀取指定賽季的分季 PBP JSON，並以 LRU 快取保護記憶體（當季常駐 + 最多 1 個歷史賽季）。"""
     global _CURRENT_SEASON_PBP_CACHE
     target_stage = (stage or DEFAULT_PBP_STAGE).strip() or DEFAULT_PBP_STAGE
-    p = get_pbp_stage_json_path(target_stage)
+    p = get_pbp_stage_json_path(target_stage, prefer_staging=prefer_staging)
     if not p:
         return {}
+    staging_pbp_dir = BACKEND_DATA_DIR / "staging" / "pbp"
+    is_staging_file = p.parent == staging_pbp_dir
+    if is_staging_file:
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
     try:
         mtime_ns = p.stat().st_mtime_ns
     except OSError:

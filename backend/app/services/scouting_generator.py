@@ -1741,7 +1741,94 @@ def _raw_game_stats_dir() -> Path:
 
 
 def _pbp_lineup_json_path(stage: str = DEFAULT_PBP_STAGE) -> Optional[Path]:
-    return get_pbp_stage_json_path(stage)
+    return get_pbp_stage_json_path(stage, prefer_staging=True)
+
+
+def _normalize_tai_team_name(name: str) -> str:
+    """標準化隊名中的「台 / 臺」異體字，避免跨來源比對失準。"""
+    return str(name or "").strip().replace("台", "臺")
+
+
+def _lookup_pbp_team_entry(pbp_data: Dict[str, Any], team_name: str) -> Dict[str, Any]:
+    """從分季 PBP JSON 的 teams 區塊查找指定球隊資料（支援 臺/台 標準化比對）。"""
+    teams_map = pbp_data.get("teams") or {}
+    if not isinstance(teams_map, dict):
+        return {}
+    if team_name in teams_map:
+        return teams_map[team_name] or {}
+    norm_target = _normalize_tai_team_name(team_name)
+    for k, v in teams_map.items():
+        if _normalize_tai_team_name(k) == norm_target:
+            return v or {}
+    return {}
+
+
+def _lookup_pbp_game_entry(
+    pbp_data: Dict[str, Any],
+    schedule_id: Union[int, str],
+    game_code: str,
+    away_team: str,
+    home_team: str,
+) -> Optional[Dict[str, Any]]:
+    """從分季 PBP JSON 的 games 區塊精準查找單場 PBP 資料。"""
+    games_map = pbp_data.get("games") or {}
+    if not isinstance(games_map, dict):
+        return None
+    sid_str = str(schedule_id).strip()
+    if sid_str and sid_str in games_map:
+        return games_map[sid_str]
+
+    norm_away = _normalize_tai_team_name(away_team)
+    norm_home = _normalize_tai_team_name(home_team)
+    code_upper = str(game_code or "").strip().upper()
+    for g_entry in games_map.values():
+        if not isinstance(g_entry, dict):
+            continue
+        if sid_str and str(g_entry.get("schedule_id", "")).strip() == sid_str:
+            return g_entry
+        if (
+            code_upper
+            and str(g_entry.get("game_id", "")).strip().upper() == code_upper
+            and _normalize_tai_team_name(g_entry.get("away_team", "")) == norm_away
+            and _normalize_tai_team_name(g_entry.get("home_team", "")) == norm_home
+        ):
+            return g_entry
+    return None
+
+
+def _extract_single_game_pbp_wowy(
+    pbp_game: Optional[Dict[str, Any]],
+    away_team: str,
+    home_team: str,
+) -> Dict[str, Any]:
+    """從單場 PBP 資料（all.away / all.home）萃取兩隊的球員 On/Off 與五人／雙人陣容。"""
+    pbp_game_all = (pbp_game or {}).get("all") or {}
+    away_block = pbp_game_all.get("away") or {}
+    home_block = pbp_game_all.get("home") or {}
+
+    # 若 away/home 內含 team_name，依 臺/台 標準化確認對應關係，避免主客順序偶發對調
+    norm_away = _normalize_tai_team_name(away_team)
+    norm_home = _normalize_tai_team_name(home_team)
+    for cand in (away_block, home_block):
+        if not isinstance(cand, dict):
+            continue
+        cand_name = _normalize_tai_team_name(cand.get("team_name", ""))
+        if cand_name == norm_away:
+            away_block = cand
+        elif cand_name == norm_home:
+            home_block = cand
+
+    def _compact_side(block: Dict[str, Any]) -> Dict[str, Any]:
+        return {
+            "player_onoff": (block.get("player_onoff") or [])[:16],
+            "five_man_lineups": (block.get("five_man_lineups") or [])[:8],
+            "two_man_pairs": (block.get("two_man_pairs") or [])[:6],
+        }
+
+    return {
+        away_team: _compact_side(away_block if isinstance(away_block, dict) else {}),
+        home_team: _compact_side(home_block if isinstance(home_block, dict) else {}),
+    }
 
 
 def _upcoming_schedule_json_path() -> Optional[Path]:
@@ -1758,7 +1845,7 @@ def resolve_schedule_id_for_game(
     game_row: Dict[str, Any],
     pbp_data: Optional[Dict[str, Any]] = None,
 ) -> Optional[int]:
-    """依序從 games.schedule_id、pbp_lineup_stats.json、upcoming_schedule.json 解析官網 schedule_id"""
+    """依序從 games.schedule_id、分季 PBP JSON (backend/data/pbp/{season_key}.json)、upcoming_schedule.json 解析官網 schedule_id"""
     if game_row.get("schedule_id"):
         try:
             return int(game_row["schedule_id"])
@@ -1770,7 +1857,7 @@ def resolve_schedule_id_for_game(
     game_code = m.group(1).upper() if m else ""
 
     if pbp_data is None:
-        pbp_data = load_pbp_stage_data(game_row.get("stage") or DEFAULT_PBP_STAGE)
+        pbp_data = load_pbp_stage_data(game_row.get("stage") or DEFAULT_PBP_STAGE, prefer_staging=True)
 
     for sid_key, g_entry in (pbp_data.get("games") or {}).items():
         if game_code and str(g_entry.get("game_id", "")).upper() == game_code:
@@ -1811,7 +1898,7 @@ def resolve_game_record(conn: sqlite3.Connection, game_id: Union[int, str]) -> O
 
         # 從分季 PBP JSON 或 upcoming_schedule.json 反查 Gxx 代號
         found_code = None
-        pbp_data = load_pbp_stage_data(DEFAULT_PBP_STAGE)
+        pbp_data = load_pbp_stage_data(DEFAULT_PBP_STAGE, prefer_staging=True)
         entry = (pbp_data.get("games") or {}).get(target_str)
         if entry and entry.get("game_id"):
             found_code = str(entry["game_id"]).upper()
@@ -1945,7 +2032,7 @@ def _load_and_validate_post_game_inputs(game_id: Union[int, str]) -> Dict[str, A
     if not pbp_path:
         missing.append(f"缺少 {stage} 的分季 PBP JSON，無法進行真實 PBP 對位與 On/Off 分析")
     else:
-        pbp_data = load_pbp_stage_data(stage)
+        pbp_data = load_pbp_stage_data(stage, prefer_staging=True)
         if not pbp_data:
             missing.append(f"{pbp_path.name} 解析失敗或內容為空")
 
@@ -1978,7 +2065,7 @@ def _load_and_validate_post_game_inputs(game_id: Union[int, str]) -> Dict[str, A
         except Exception as e:
             missing.append(f"game_{schedule_id}_broadcasts.json 解析失敗：{e}")
 
-    pbp_game_entry = (pbp_data.get("games") or {}).get(str(schedule_id))
+    pbp_game_entry = _lookup_pbp_game_entry(pbp_data, schedule_id, game_code, away_team, home_team)
     if pbp_path and not pbp_game_entry:
         missing.append(
             f"{pbp_path.name} 中尚未包含 schedule_id={schedule_id} ({game_code}) 的精算資料，請先執行硬數據同步重算"
@@ -2004,8 +2091,8 @@ def _load_and_validate_post_game_inputs(game_id: Union[int, str]) -> Dict[str, A
         "bcast_data": bcast_data,
         "pbp_game": pbp_game_entry,
         "pbp_teams": {
-            away_team: (pbp_data.get("teams") or {}).get(away_team, {}),
-            home_team: (pbp_data.get("teams") or {}).get(home_team, {}),
+            away_team: _lookup_pbp_team_entry(pbp_data, away_team),
+            home_team: _lookup_pbp_team_entry(pbp_data, home_team),
         },
     }
 
@@ -2180,7 +2267,6 @@ def generate_post_game_reviews(
     home_team = inputs["home_team"]
     game = inputs["game"]
 
-    pbp_game_all = (inputs["pbp_game"] or {}).get("all") or {}
     pbp_away_season = ((inputs["pbp_teams"].get(away_team) or {}).get("all") or {})
     pbp_home_season = ((inputs["pbp_teams"].get(home_team) or {}).get("all") or {})
 
@@ -2197,10 +2283,11 @@ def generate_post_game_reviews(
             "home_score": game["home_score"],
         },
         "single_game_boxscore": _compact_boxscore_for_prompt(inputs["stats_data"]),
-        "single_game_pbp_wowy": {
-            "on_off_players": (pbp_game_all.get("on_off_players") or [])[:16],
-            "five_man_lineups": (pbp_game_all.get("five_man_lineups") or [])[:8],
-        },
+        "single_game_pbp_wowy": _extract_single_game_pbp_wowy(
+            inputs["pbp_game"],
+            away_team=away_team,
+            home_team=home_team,
+        ),
         "season_team_summaries": {
             away_team: {
                 "games_played": inputs["away_summary"].get("games_played"),

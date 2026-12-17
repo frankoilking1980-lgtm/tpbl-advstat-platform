@@ -22,6 +22,18 @@
     "status": "FINAL"
   },
   {
+    "game_id": "G04",
+    "schedule_id": 38278,
+    "date": "2026.12.17",
+    "time": "17:00",
+    "away_team": "臺北台新戰神",
+    "away_score": 94,
+    "home_team": "新北中信特攻",
+    "home_score": 83,
+    "sheet_name": "2026.12.17 G04 臺北台新戰神 vs 新北中信特攻",
+    "status": "FINAL"
+  },
+  {
     "game_id": "G05",
     "date": "2026.10.25",
     "time": "14:30",
