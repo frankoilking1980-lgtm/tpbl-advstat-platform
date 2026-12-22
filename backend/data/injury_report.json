@@ -4,76 +4,62 @@
     "player": "林韋翰",
     "status": "GTD",
     "note": "傷勢：大腿",
-    "updated_at": "2026-12-14 18:02:32"
+    "updated_at": "2026-12-22 06:30:19"
   },
   {
-    "team": "桃園台啤永豐雲豹",
-    "player": "米勒",
-    "status": "GTD",
-    "note": "傷勢：大腿不適",
-    "updated_at": "2026-12-14 18:02:32"
-  },
-  {
-    "team": "桃園台啤永豐雲豹",
-    "player": "王皓吉",
-    "status": "GTD",
-    "note": "傷勢：小腿不適",
-    "updated_at": "2026-12-14 18:02:32"
-  },
-  {
-    "team": "桃園台啤永豐雲豹",
-    "player": "董永全",
-    "status": "GTD",
-    "note": "傷勢：腰部不適",
-    "updated_at": "2026-12-14 18:02:32"
+    "team": "新竹御嵿攻城獅",
+    "player": "德魯",
+    "status": "Questionable",
+    "note": "傷勢：背部不適",
+    "updated_at": "2026-12-22 06:30:19"
   },
   {
     "team": "福爾摩沙夢想家",
     "player": "馬建豪",
     "status": "OUT",
     "note": "傷勢：腳踝不適",
-    "updated_at": "2026-12-14 18:02:32"
+    "updated_at": "2026-12-22 06:30:19"
   },
   {
     "team": "福爾摩沙夢想家",
     "player": "李德威",
     "status": "OUT",
     "note": "傷勢：大腿挫傷",
-    "updated_at": "2026-12-14 18:02:32"
+    "updated_at": "2026-12-22 06:30:19"
   },
   {
     "team": "福爾摩沙夢想家",
     "player": "盧冠良",
     "status": "OUT",
     "note": "傷勢：膝蓋不適",
-    "updated_at": "2026-12-14 18:02:32"
-  },
-  {
-    "team": "福爾摩沙夢想家",
-    "player": "吳家駿",
-    "status": "GTD",
-    "note": "傷勢：背部不適",
-    "updated_at": "2026-12-14 18:02:32"
+    "updated_at": "2026-12-22 06:30:19"
   },
   {
     "team": "臺北台新戰神",
     "player": "黃聰翰",
     "status": "GTD",
     "note": "傷勢：左膝不適",
-    "updated_at": "2026-12-14 18:02:32"
+    "updated_at": "2026-12-22 06:30:19"
   },
   {
     "team": "臺北台新戰神",
     "player": "馬利",
     "status": "GTD",
     "note": "傷勢：右腳踝不適",
-    "updated_at": "2026-12-14 18:02:32"
+    "updated_at": "2026-12-22 06:30:19"
   },
   {
     "team": "高雄全家海神",
     "player": "唐維傑",
     "status": "OUT",
     "note": "恢復／復健：膝蓋傷勢",
-    "updated_at": "2026-12-14 18:02:32"
+    "updated_at": "2026-12-22 06:30:19"
+  },
+  {
+    "team": "高雄全家海神",
+    "player": "胡瓏貿",
+    "status": "OUT",
+    "note": "恢復／復健：左膝傷勢",
+    "updated_at": "2026-12-22 06:30:19"
   }
 ]
