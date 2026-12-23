@@ -380,5 +380,17 @@
     "home_score": 117,
     "sheet_name": "2026.12.20 G34 臺北台新戰神 vs 桃園台啤永豐雲豹",
     "status": "FINAL"
+  },
+  {
+    "game_id": "G35",
+    "schedule_id": 27576,
+    "date": "2026.12.23",
+    "time": "00:00",
+    "away_team": "新北國王",
+    "away_score": 76,
+    "home_team": "桃園台啤永豐雲豹",
+    "home_score": 113,
+    "sheet_name": "2026.12.23 G35 新北國王 vs 桃園台啤永豐雲豹",
+    "status": "FINAL"
   }
 ]
