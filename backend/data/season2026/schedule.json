@@ -392,5 +392,41 @@
     "home_score": 113,
     "sheet_name": "2026.12.23 G35 新北國王 vs 桃園台啤永豐雲豹",
     "status": "FINAL"
+  },
+  {
+    "game_id": "G36",
+    "schedule_id": 27577,
+    "date": "2026.12.25",
+    "time": "00:00",
+    "away_team": "新北中信特攻",
+    "away_score": 99,
+    "home_team": "桃園台啤永豐雲豹",
+    "home_score": 84,
+    "sheet_name": "2026.12.25 G36 新北中信特攻 vs 桃園台啤永豐雲豹",
+    "status": "FINAL"
+  },
+  {
+    "game_id": "G37",
+    "schedule_id": 27578,
+    "date": "2026.12.26",
+    "time": "00:00",
+    "away_team": "新竹御嵿攻城獅",
+    "away_score": 100,
+    "home_team": "高雄全家海神",
+    "home_score": 128,
+    "sheet_name": "2026.12.26 G37 新竹御嵿攻城獅 vs 高雄全家海神",
+    "status": "FINAL"
+  },
+  {
+    "game_id": "G38",
+    "schedule_id": 27579,
+    "date": "2026.12.26",
+    "time": "00:00",
+    "away_team": "新北國王",
+    "away_score": 97,
+    "home_team": "臺北台新戰神",
+    "home_score": 83,
+    "sheet_name": "2026.12.26 G38 新北國王 vs 臺北台新戰神",
+    "status": "FINAL"
   }
 ]
