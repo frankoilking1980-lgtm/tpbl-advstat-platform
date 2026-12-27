@@ -428,5 +428,29 @@
     "home_score": 83,
     "sheet_name": "2026.12.26 G38 新北國王 vs 臺北台新戰神",
     "status": "FINAL"
+  },
+  {
+    "game_id": "G39",
+    "schedule_id": 27580,
+    "date": "2026.12.27",
+    "time": "00:00",
+    "away_team": "福爾摩沙夢想家",
+    "away_score": 107,
+    "home_team": "高雄全家海神",
+    "home_score": 99,
+    "sheet_name": "2026.12.27 G39 福爾摩沙夢想家 vs 高雄全家海神",
+    "status": "FINAL"
+  },
+  {
+    "game_id": "G40",
+    "schedule_id": 27581,
+    "date": "2026.12.27",
+    "time": "00:00",
+    "away_team": "新北中信特攻",
+    "away_score": 103,
+    "home_team": "臺北台新戰神",
+    "home_score": 83,
+    "sheet_name": "2026.12.27 G40 新北中信特攻 vs 臺北台新戰神",
+    "status": "FINAL"
   }
 ]
