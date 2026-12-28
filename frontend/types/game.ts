@@ -136,6 +136,27 @@ export interface GameMetrics11 {
   ftm_a: { away_made: number; away_att: number; home_made: number; home_att: number };
 }
 
+export interface GameMomentumSummary {
+  max_lead: number;
+  max_lead_team: string;
+  max_home_lead: number;
+  max_away_lead: number;
+  lead_changes: number;
+  biggest_run?: {
+    team: string;
+    points_for: number;
+    points_against: number;
+    net: number;
+    quarter: string;
+    start_quarter: number;
+    end_quarter: number;
+    start_clock: string;
+    end_clock: string;
+    is_comeback: boolean;
+    label: string;
+  } | null;
+}
+
 export interface DetailedGameData {
   id: string;
   date: string;
@@ -146,6 +167,7 @@ export interface DetailedGameData {
   away_score: number;
   status: string;
   venue?: string;
+  momentum_summary?: GameMomentumSummary | null;
   quarter_scores?: {
     away: number[];
     home: number[];

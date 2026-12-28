@@ -1768,6 +1768,181 @@ def _parse_raw_json_game_boxscore(schedule_id: Optional[int]) -> tuple[List[Dict
     return _build_side(data.get("home_team") or {}), _build_side(data.get("away_team") or {})
 
 
+def _compute_pbp_momentum_summary(
+    schedule_id: Optional[int],
+    home_team: str,
+    away_team: str,
+) -> Optional[Dict[str, Any]]:
+    """掃描 broadcasts.json 逐球事件流，計算 Max Lead、Lead Changes 與 Biggest Run。"""
+    if not schedule_id:
+        return None
+    bcast_path = BACKEND_DIR / "data" / "raw_game_stats" / f"game_{int(schedule_id)}_broadcasts.json"
+    if not bcast_path.exists():
+        return None
+    try:
+        bcast_data = json.loads(bcast_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+    events: List[Dict[str, Any]] = []
+    for rd in bcast_data.get("rounds") or []:
+        if isinstance(rd, dict):
+            events.extend(rd.get("events") or [])
+    if not events:
+        return None
+
+    events.sort(
+        key=lambda ev: (
+            int(ev.get("quarter") or 0),
+            -int(ev.get("event_quarter_time") or 0),
+            int(ev.get("order") or 0),
+        )
+    )
+
+    hid = aid = None
+    for ev in events:
+        cp = ev.get("current_points")
+        if isinstance(cp, dict):
+            h_obj = cp.get("home_team") or {}
+            a_obj = cp.get("away_team") or {}
+            if h_obj.get("id") is not None and a_obj.get("id") is not None:
+                hid = h_obj["id"]
+                aid = a_obj["id"]
+                break
+
+    if hid is None or aid is None:
+        return None
+
+    def _fmt_clock(ms: int) -> str:
+        sec = max(0, int(round(ms / 1000.0)))
+        return f"{sec // 60}:{sec % 60:02d}"
+
+    def _fmt_q(q: int) -> str:
+        return f"Q{q}" if q <= 4 else f"OT{q - 4}"
+
+    h_pts = 0
+    a_pts = 0
+    max_home_lead = 0
+    max_away_lead = 0
+    lead_changes = 0
+    last_leader: Optional[str] = None
+    # (quarter, clock_ms, tid, pts, diff_before_for_tid)
+    scoring_seq: List[tuple[int, int, Any, int, int]] = []
+
+    for ev in events:
+        et = ev.get("event_type")
+        eo = ev.get("event_outcome")
+        tid = (ev.get("team") or {}).get("id")
+        if tid not in (hid, aid):
+            continue
+
+        pts = 0
+        if et == "TwoPointer" and eo in ("Made", "AndOne"):
+            pts = 2
+        elif et == "ThreePointer" and eo == "Made":
+            pts = 3
+        elif et == "FreeThrow" and eo == "Made":
+            pts = 1
+        if pts == 0:
+            continue
+
+        q = int(ev.get("quarter") or 0)
+        t_ms = int(ev.get("event_quarter_time") or 0)
+        diff_before = (h_pts - a_pts) if tid == hid else (a_pts - h_pts)
+        scoring_seq.append((q, t_ms, tid, pts, diff_before))
+
+        if tid == hid:
+            h_pts += pts
+        else:
+            a_pts += pts
+
+        diff = h_pts - a_pts
+        if diff > max_home_lead:
+            max_home_lead = diff
+        if -diff > max_away_lead:
+            max_away_lead = -diff
+
+        cur_leader = "home" if diff > 0 else ("away" if diff < 0 else None)
+        if cur_leader is not None:
+            if last_leader is not None and cur_leader != last_leader:
+                lead_changes += 1
+            last_leader = cur_leader
+
+    if not scoring_seq:
+        return None
+
+    # 雙指標滑動視窗計算最具決定性的一波流 (限制對手得分 <= 4 分，確保為高濃度攻勢)
+    best_run = None
+    for target_tid, target_name in ((hid, home_team), (aid, away_team)):
+        left = 0
+        pts_for = 0
+        pts_ag = 0
+        for right in range(len(scoring_seq)):
+            q_r, t_r, tid_r, p_r, _ = scoring_seq[right]
+            if tid_r == target_tid:
+                pts_for += p_r
+            else:
+                pts_ag += p_r
+
+            while pts_ag > 4 and left <= right:
+                _, _, tid_l, p_l, _ = scoring_seq[left]
+                if tid_l == target_tid:
+                    pts_for -= p_l
+                else:
+                    pts_ag -= p_l
+                left += 1
+
+            while left <= right and scoring_seq[left][2] != target_tid:
+                pts_ag -= scoring_seq[left][3]
+                left += 1
+
+            if left <= right and pts_for > 0:
+                net = pts_for - pts_ag
+                if (
+                    best_run is None
+                    or net > best_run["net"]
+                    or (net == best_run["net"] and pts_ag < best_run["points_against"])
+                ):
+                    start_ev = scoring_seq[left]
+                    end_ev = scoring_seq[right]
+                    diff_at_start = start_ev[4]
+                    diff_after_end = diff_at_start + net
+                    is_comeback = diff_at_start < 0 and diff_after_end >= 0
+                    q_start = start_ev[0]
+                    q_end = end_ev[0]
+                    q_str = _fmt_q(q_start) if q_start == q_end else f"{_fmt_q(q_start)}-{_fmt_q(q_end)}"
+                    label = f"{q_str} {pts_for}-{pts_ag}" + (" 逆轉" if is_comeback else "")
+                    best_run = {
+                        "team": target_name,
+                        "points_for": pts_for,
+                        "points_against": pts_ag,
+                        "net": net,
+                        "quarter": q_str,
+                        "start_quarter": q_start,
+                        "end_quarter": q_end,
+                        "start_clock": _fmt_clock(start_ev[1]),
+                        "end_clock": _fmt_clock(end_ev[1]),
+                        "is_comeback": is_comeback,
+                        "label": label,
+                    }
+
+    if max_home_lead >= max_away_lead:
+        max_lead_pts = max_home_lead
+        max_lead_team = home_team
+    else:
+        max_lead_pts = max_away_lead
+        max_lead_team = away_team
+
+    return {
+        "max_lead": max_lead_pts,
+        "max_lead_team": max_lead_team,
+        "max_home_lead": max_home_lead,
+        "max_away_lead": max_away_lead,
+        "lead_changes": lead_changes,
+        "biggest_run": best_run,
+    }
+
+
 @router.get("/games/{game_id}", summary="取得單場比賽詳細資訊與球員統計 (DetailedGameData)")
 def get_game_detail(game_id: str):
     with db_session() as conn:
@@ -1993,6 +2168,7 @@ def get_game_detail(game_id: str):
     }
 
     home_wowy, away_wowy = _fetch_real_matchups(stage, real_db_id, home_team, away_team)
+    momentum_summary = _compute_pbp_momentum_summary(raw_sid, home_team, away_team)
     h_score = int(g["home_score"] or 0)
     a_score = int(g["away_score"] or 0)
 
@@ -2005,6 +2181,7 @@ def get_game_detail(game_id: str):
         "home_score": h_score,
         "away_score": a_score,
         "status": g["status"] or "FINAL",
+        "momentum_summary": momentum_summary,
         "youtube_url": g["youtube_url"] if "youtube_url" in g.keys() else None,
         "q1_tipoff_seconds": g["q1_tipoff_seconds"] if "q1_tipoff_seconds" in g.keys() else None,
         "q3_tipoff_seconds": g["q3_tipoff_seconds"] if "q3_tipoff_seconds" in g.keys() else None,

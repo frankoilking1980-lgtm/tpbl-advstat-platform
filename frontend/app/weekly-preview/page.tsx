@@ -1023,6 +1023,16 @@ function WeeklyPreviewContent() {
                 </div>
               </div>
             </section>
+
+            {/* 內頁導流 CTA：前往對戰模擬器 */}
+            <div className="pt-2">
+              <Link
+                href={`/matchup?home=${encodeURIComponent(report.home_team)}&away=${encodeURIComponent(report.away_team)}`}
+                className="flex items-center justify-center gap-2 w-full rounded-2xl border border-[#FF9100]/50 bg-gradient-to-r from-[#FF9100]/15 via-[#161B22] to-[#38BDF8]/15 hover:from-[#FF9100]/25 hover:to-[#38BDF8]/25 px-6 py-4 text-sm sm:text-base font-black text-white shadow-lg transition-all"
+              >
+                <span>⚔️ 用這兩隊陣容進【對戰模擬器】自己調度試算 →</span>
+              </Link>
+            </div>
           </>
         )}
         {report && (

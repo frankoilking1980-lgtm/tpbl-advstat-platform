@@ -9,6 +9,7 @@ interface StatTooltipProps {
   /** 若包在可點擊排序的 <th> 內，設為 true 以免點擊文字時阻擋表頭排序；手機端可點擊右側微標圖示展開說明 */
   insideSortableHeader?: boolean;
   align?: 'center' | 'left' | 'right';
+  placement?: 'bottom' | 'top';
   className?: string;
 }
 
@@ -17,6 +18,7 @@ export default function StatTooltip({
   children,
   insideSortableHeader = false,
   align = 'center',
+  placement = 'bottom',
   className = '',
 }: StatTooltipProps) {
   const entry = getStatGlossaryEntry(statKey);
@@ -32,7 +34,10 @@ export default function StatTooltip({
     };
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('touchstart', handleOutside);
-    return () => {
+    const placementPosClass =
+    placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2';
+
+  return () => {
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('touchstart', handleOutside);
     };
@@ -48,6 +53,9 @@ export default function StatTooltip({
       : align === 'left'
       ? 'left-0'
       : 'left-1/2 -translate-x-1/2';
+
+  const placementPosClass =
+    placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2';
 
   return (
     <span
@@ -99,7 +107,7 @@ export default function StatTooltip({
         <span
           role="tooltip"
           onClick={(e) => e.stopPropagation()}
-          className={`absolute bottom-full mb-2 ${alignPosClass} z-50 w-56 sm:w-64 p-2.5 rounded-xl bg-[#0D1117]/95 backdrop-blur-md border border-amber-500/40 shadow-2xl text-left font-sans font-normal normal-case tracking-normal whitespace-normal pointer-events-auto`}
+          className={`absolute ${placementPosClass} ${alignPosClass} z-50 w-56 sm:w-64 p-2.5 rounded-xl bg-[#0D1117]/95 backdrop-blur-md border border-amber-500/40 shadow-2xl text-left font-sans font-normal normal-case tracking-normal whitespace-normal pointer-events-auto`}
         >
           <span className="block text-[11px] font-bold text-amber-400 mb-0.5">
             {entry.key}・{entry.label}

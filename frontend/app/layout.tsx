@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: 'TPBL 進階數據平台・AdvStats Pro',
     template: '%s｜AdvStats Pro',
   },
-  description: '臺灣職業籃球大聯盟 (TPBL) 7隊戰力評級、Dean Oliver進階四要素、On/Off 陣容 Net Rating、球員PR排名與主力效率象限分析系統。',
+  description: '臺灣職業籃球大聯盟 (TPBL) 進階數據平台，提供即時 TPBL 戰績、球員數據、逐場戰報、進階分析與對戰模擬，涵蓋 7 隊戰力評級、Dean Oliver 四要素、On/Off 陣容 Net Rating 與球員 PR 排名。',
   keywords: [
     'TPBL', 'TPBL 數據', 'TPBL 進階數據', '台灣職籃', 'Dean Oliver 四大要素',
     'On/Off 淨勝分', 'PBP 陣容數據', '新北國王', '球員戰力卡', '籃球進階數據'

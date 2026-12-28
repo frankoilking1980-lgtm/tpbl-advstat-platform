@@ -1,6 +1,7 @@
 'use client';
 
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import useSWR from 'swr';
 import { useStage } from '@/context/StageContext';
@@ -1001,7 +1002,8 @@ function GamesReviewContent() {
 
     setSelectedGameId((cur) => {
       if (cur && filteredGames.some((g) => g.id === cur)) return cur;
-      return filteredGames[filteredGames.length - 1].id;
+      const latestFinished = filteredGames.find((g) => g.home_score > 0 || g.away_score > 0) || filteredGames[0];
+      return latestFinished.id;
     });
   }, [filteredGames, queryGame, querySid]);
 
@@ -1211,6 +1213,29 @@ function GamesReviewContent() {
             status={game.status}
           />
 
+          {/* 1b. 勝負轉折點單行膠囊標籤 (Biggest Run / Max Lead / Lead Changes) */}
+          {game.momentum_summary && (
+            <div className="flex flex-wrap items-center justify-center gap-2 -mt-2">
+              {game.momentum_summary.biggest_run && (
+                <span
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF9100]/15 border border-[#FF9100]/40 text-xs font-bold text-[#FF9100]"
+                  title={`${game.momentum_summary.biggest_run.team} (${game.momentum_summary.biggest_run.start_clock}–${game.momentum_summary.biggest_run.end_clock})`}
+                >
+                  <span>⚡ 關鍵一波流：{game.momentum_summary.biggest_run.team} {game.momentum_summary.biggest_run.label}</span>
+                  <span className="hidden sm:inline text-[11px] font-mono text-amber-200/80">
+                    ({game.momentum_summary.biggest_run.start_clock}–{game.momentum_summary.biggest_run.end_clock})
+                  </span>
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#161B22] border border-[#30363D] text-xs font-bold text-emerald-300">
+                最大領先 +{game.momentum_summary.max_lead} ({game.momentum_summary.max_lead_team})
+              </span>
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#161B22] border border-[#30363D] text-xs font-semibold text-gray-300">
+                互換領先 {game.momentum_summary.lead_changes} 次
+              </span>
+            </div>
+          )}
+
           {/* 2. 攻防對決條 */}
           {metricItems.length > 0 ? (
             <MetricsPanel items={metricItems} away={game.away_team} home={game.home_team} />
@@ -1271,6 +1296,16 @@ function GamesReviewContent() {
               <BoxScoreTable team={game.home_team} players={homePlayers} accent="emerald" stage={game.stage} />
             </div>
           </section>
+
+          {/* 5. 內頁導流 CTA：前往對戰模擬器 */}
+          <div className="pt-2">
+            <Link
+              href={`/matchup?home=${encodeURIComponent(game.home_team)}&away=${encodeURIComponent(game.away_team)}`}
+              className="flex items-center justify-center gap-2 w-full rounded-2xl border border-[#FF9100]/50 bg-gradient-to-r from-[#FF9100]/15 via-[#161B22] to-[#38BDF8]/15 hover:from-[#FF9100]/25 hover:to-[#38BDF8]/25 px-6 py-4 text-sm sm:text-base font-black text-white shadow-lg transition-all"
+            >
+              <span>⚔️ 用這兩隊陣容進【對戰模擬器】自己調度試算 →</span>
+            </Link>
+          </div>
         </>
       )}
     </div>

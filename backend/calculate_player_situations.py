@@ -156,6 +156,36 @@ def calculate_season(season_folder: str) -> dict:
 
         valid_game_count += 1
 
+        # 讀取對應 broadcasts.json 統計節末 (<= 3 秒) 未進三分拋投 (Heaves)，排除於 3PA/FGA/TS% 分母之外
+        heaves_by_player = defaultdict(lambda: {"total": 0, "q4": 0, "catch_shoot": 0, "self_created": 0})
+        bcast_file = RAW_DIR / f"game_{gid}_broadcasts.json"
+        if bcast_file.exists():
+            try:
+                with open(bcast_file, "r", encoding="utf-8") as bfp:
+                    bcast_data = json.load(bfp)
+                for rd in bcast_data.get("rounds", []):
+                    for ev in rd.get("events", []):
+                        if ev.get("event_type") != "ThreePointer" or ev.get("event_outcome") != "Missed":
+                            continue
+                        eq = int(ev.get("quarter") or 0)
+                        et_ms = ev.get("event_quarter_time")
+                        if eq < 1 or et_ms is None or not (0 <= int(et_ms) <= 3000):
+                            continue
+                        pname = ((ev.get("player") or {}).get("name") or "").strip()
+                        if not pname:
+                            continue
+                        hb = heaves_by_player[pname]
+                        hb["total"] += 1
+                        if eq == 4:
+                            hb["q4"] += 1
+                        sa = ev.get("shoot_action")
+                        if sa == "JumpShot":
+                            hb["catch_shoot"] += 1
+                        elif sa in ("PullUpJumpShot", "StepBackJumpShot", "FadeawayJumpShot"):
+                            hb["self_created"] += 1
+            except Exception:
+                pass
+
         for side in ["home_team", "away_team"]:
             team_info = data.get(side, {})
             team_name = team_info.get("name", "")
@@ -213,13 +243,21 @@ def calculate_season(season_folder: str) -> dict:
 
                 p["points_off_tov"] += p_tot.get("points_off_turnovers") or 0
 
-                # --- 3. 終結手法全項目抓取 (100% 精準無遺漏) ---
-                # A. 三分全部投籃 (以官方三分為準，確保 100% 吻合)
-                p["three_total_fga"] += att_3p
+                # --- 3. 終結手法全項目抓取 (100% 精準無遺漏，並扣除節末 <= 3 秒 Heaves) ---
+                hb = heaves_by_player.get(name, {})
+                h_tot = hb.get("total", 0)
+                h_cs = hb.get("catch_shoot", 0)
+                h_sc = hb.get("self_created", 0)
+
+                # A. 三分全部投籃 (以官方三分扣除節末未進 Heaves)
+                adj_att_3p = max(made_3p, att_3p - h_tot)
+                p["three_total_fga"] += adj_att_3p
                 p["three_total_fgm"] += made_3p
                 # 三分定點 Catch & Shoot
-                p["three_catch_shoot_fga"] += p_tot.get("three_pointers_jump_shot_attempted") or 0
-                p["three_catch_shoot_fgm"] += p_tot.get("three_pointers_jump_shot_made") or 0
+                cs_fga = p_tot.get("three_pointers_jump_shot_attempted") or 0
+                cs_fgm = p_tot.get("three_pointers_jump_shot_made") or 0
+                p["three_catch_shoot_fga"] += max(cs_fgm, cs_fga - h_cs)
+                p["three_catch_shoot_fgm"] += cs_fgm
 
                 # B. 兩分跳投全項目：兩分普通跳投 + 兩分急停 + 兩分後撤 + 兩分後仰 + 兩分翻身
                 two_jump_fga = (
@@ -239,8 +277,8 @@ def calculate_season(season_folder: str) -> dict:
                 p["two_jump_shot_fga"] += two_jump_fga
                 p["two_jump_shot_fgm"] += two_jump_fgm
 
-                # C. 總跳投合計 (兩分跳投 + 三分所有投籃)
-                p["jump_shot_total_fga"] += (two_jump_fga + att_3p)
+                # C. 總跳投合計 (兩分跳投 + 三分所有投籃，已扣除 Heaves)
+                p["jump_shot_total_fga"] += (two_jump_fga + adj_att_3p)
                 p["jump_shot_total_fgm"] += (two_jump_fgm + made_3p)
 
                 # D. 上籃 (上籃 + 切入突破)
@@ -268,7 +306,7 @@ def calculate_season(season_folder: str) -> dict:
                     (p_tot.get("two_pointers_fadeaway_jump_shot_made") or 0) +
                     (p_tot.get("three_pointers_fadeaway_jump_shot_made") or 0)
                 )
-                p["self_created_fga"] += self_fga
+                p["self_created_fga"] += max(self_fgm, self_fga - h_sc)
                 p["self_created_fgm"] += self_fgm
 
             # --- 4. 處理第四節 (Round 4) 數據 ---
@@ -287,8 +325,11 @@ def calculate_season(season_folder: str) -> dict:
                 p["q4_games"] += 1
                 p["q4_seconds"] += sec
                 p["q4_pts"] += p_r4.get("score") or 0
-                p["q4_fga"] += p_r4.get("field_goals_attempted") or 0
-                p["q4_fgm"] += p_r4.get("field_goals_made") or 0
+                r4_fga = p_r4.get("field_goals_attempted") or 0
+                r4_fgm = p_r4.get("field_goals_made") or 0
+                h_q4 = heaves_by_player.get(name, {}).get("q4", 0)
+                p["q4_fga"] += max(r4_fgm, r4_fga - h_q4)
+                p["q4_fgm"] += r4_fgm
                 p["q4_fta"] += p_r4.get("free_throws_attempted") or 0
                 p["q4_ftm"] += p_r4.get("free_throws_made") or 0
                 p["q4_tov"] += p_r4.get("turnovers") or 0

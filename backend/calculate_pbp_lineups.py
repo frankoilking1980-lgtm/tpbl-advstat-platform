@@ -275,7 +275,10 @@ def process_game(schedule_id: str, stats_data: dict, bcast_data: dict) -> dict:
             if eo in ("Made", "AndOne"):
                 pts_delta = 2
         elif et == "ThreePointer":
-            poss_delta += 1.0
+            # 節末 <= 3 秒 (3000ms) 未進三分球視為 Heave，排除於進攻回合之外；進球正常保留
+            is_heave = (q >= 1 and 0 <= t <= 3000 and eo == "Missed")
+            if not is_heave:
+                poss_delta += 1.0
             if eo == "Made":
                 pts_delta = 3
         elif et == "FreeThrow":
