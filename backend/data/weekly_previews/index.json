@@ -1,106 +1,19 @@
 [
   {
-    "slug": "2026-12-27-mars-vs-dea",
-    "game_date": "2026-12-27",
-    "game_label": "G40 焦點對決",
+    "slug": "2026-12-30-mars-vs-lioneers",
+    "game_date": "2026-12-30",
+    "game_label": "G41 焦點對決",
     "season_stage": "2026-2027 例行賽",
     "home_team": "臺北台新戰神",
-    "away_team": "新北中信特攻",
-    "headline": "極致火力撞上鐵血防守：麥基 76.11% 逆天效率能否再破特攻防線，抑或法拉帝稱霸禁區完成復仇？",
-    "subheadline": "戰神 50.4% 三分轟炸 vs 特攻 105.0 銅牆防線：十天內二度交鋒，雙雄傷兵變數成左右 G40 勝負關鍵",
-    "home_win_prob": 51.5,
-    "away_win_prob": 48.5,
-    "style_matchup_tags": [
-      "🔥 外線火力克制"
-    ],
-    "generated_at": "2026-12-22T22:20:03",
-    "model_used": "gemini-4-helium"
-  },
-  {
-    "slug": "2026-12-27-aquas-vs-dreamers",
-    "game_date": "2026-12-27",
-    "game_label": "G39 焦點對決",
-    "season_stage": "2026-2027 例行賽",
-    "home_team": "高雄全家海神",
-    "away_team": "福爾摩沙夢想家",
-    "headline": "海神三分海嘯正面衝撞夢想家禁區高牆：數據差距看似懸殊，籃板與班提爾卻暗藏翻盤變數",
-    "subheadline": "7勝3敗的高雄全家海神挾對戰二連勝迎戰福爾摩沙夢想家，但進階四要素揭露了海神護板軟肋與夢想家低調強化的半場防線",
-    "home_win_prob": 61.0,
-    "away_win_prob": 39.0,
-    "style_matchup_tags": [
-      "💪 禁區二次進攻優勢"
-    ],
-    "generated_at": "2026-12-22T22:18:04",
-    "model_used": "gemini-4-helium"
-  },
-  {
-    "slug": "2026-12-26-mars-vs-kings",
-    "game_date": "2026-12-26",
-    "game_label": "G38 焦點對決",
-    "season_stage": "2026-2027 例行賽",
-    "home_team": "臺北台新戰神",
-    "away_team": "新北國王",
-    "headline": "矛與盾的首都對決：戰神 55.6% 超高有效命中率強碰國王鐵血防線與努利核彈級球權",
-    "subheadline": "帳面進攻效率戰神佔優，但國王 8 勝 2 敗的恐怖淨效率與進攻籃板優勢，加上戰神馬利出賽成疑，讓 G38 充滿變數",
-    "home_win_prob": 38.0,
-    "away_win_prob": 62.0,
-    "style_matchup_tags": [
-      "💪 禁區二次進攻優勢",
-      "🔥 外線火力克制"
-    ],
-    "generated_at": "2026-12-22T22:16:29",
-    "model_used": "gemini-4-helium"
-  },
-  {
-    "slug": "2026-12-26-aquas-vs-lioneers",
-    "game_date": "2026-12-26",
-    "game_label": "G37 焦點對決",
-    "season_stage": "2026-2027 例行賽",
-    "home_team": "高雄全家海神",
     "away_team": "新竹御嵿攻城獅",
-    "headline": "冰火節奏大碰撞！海神 103.1 極速三分雨，能否轟穿攻城獅 97.0 鐵血防線？",
-    "subheadline": "7勝3敗的進攻猛獸遇上「慢工出細活」的籃板硬漢，差 10.6 回合的節奏拉鋸戰與德魯出賽狀態成最大勝負手",
-    "home_win_prob": 59.2,
-    "away_win_prob": 40.8,
+    "headline": "殘陣火力網大戰失控雙塔！戰神三分雨能否撕碎攻城獅禁區防線？",
+    "subheadline": "GTD名單滿天飛的臺北戰神碰上剛慘失128分的新竹攻城獅，數據矛盾下的「外線效率vs失誤率」生死局",
+    "home_win_prob": 53.4,
+    "away_win_prob": 46.6,
     "style_matchup_tags": [
-      "💪 禁區二次進攻優勢",
       "🔥 外線火力克制"
     ],
-    "generated_at": "2026-12-22T22:14:46",
-    "model_used": "gemini-4-helium"
-  },
-  {
-    "slug": "2026-12-25-leopards-vs-dea",
-    "game_date": "2026-12-25",
-    "game_label": "G36 焦點對決",
-    "season_stage": "2026-2027 例行賽",
-    "home_team": "桃園台啤永豐雲豹",
-    "away_team": "新北中信特攻",
-    "headline": "聖誕夜火力對決鋼鐵防線！高錦瑋高效魔術 vs 法拉帝禁區霸權，雲豹能否雪恥 12 月首戰？",
-    "subheadline": "帳面得分差 11.2 分背後的數據迷霧：防守效率落差 10.5 分與籃板二波優勢，誰才是 G36 真正主宰者？",
-    "home_win_prob": 38.7,
-    "away_win_prob": 61.3,
-    "style_matchup_tags": [
-      "💪 禁區二次進攻優勢"
-    ],
-    "generated_at": "2026-12-22T22:12:40",
-    "model_used": "gemini-4-helium"
-  },
-  {
-    "slug": "2026-12-23-leopards-vs-kings",
-    "game_date": "2026-12-23",
-    "game_label": "G35 焦點對決",
-    "season_stage": "2026-2027 例行賽",
-    "home_team": "桃園台啤永豐雲豹",
-    "away_team": "新北國王",
-    "headline": "準度假象撞上窒息鐵血！雲豹 51.0% eFG 能否擋住國王籃板碾壓與努利風暴？",
-    "subheadline": "TPBL G35 焦點戰：3勝6敗主隊近況狂飆但失分爆量，8勝2敗龍頭靠 99.9 DRtg 與 31.4% 進攻籃板率鎖定五連勝",
-    "home_win_prob": 29.2,
-    "away_win_prob": 70.8,
-    "style_matchup_tags": [
-      "💪 禁區二次進攻優勢"
-    ],
-    "generated_at": "2026-12-22T22:09:31",
+    "generated_at": "2026-12-28T19:19:38",
     "model_used": "gemini-4-helium"
   }
 ]
