@@ -452,5 +452,17 @@
     "home_score": 83,
     "sheet_name": "2026.12.27 G40 新北中信特攻 vs 臺北台新戰神",
     "status": "FINAL"
+  },
+  {
+    "game_id": "G41",
+    "schedule_id": 27582,
+    "date": "2026.12.30",
+    "time": "00:00",
+    "away_team": "新竹御嵿攻城獅",
+    "away_score": 96,
+    "home_team": "臺北台新戰神",
+    "home_score": 108,
+    "sheet_name": "2026.12.30 G41 新竹御嵿攻城獅 vs 臺北台新戰神",
+    "status": "FINAL"
   }
 ]
