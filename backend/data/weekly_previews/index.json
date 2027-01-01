@@ -1,5 +1,74 @@
 [
   {
+    "slug": "2027-01-03-dea-vs-lioneers",
+    "game_date": "2027-01-03",
+    "game_label": "G45 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "新北中信特攻",
+    "away_team": "新竹御嵿攻城獅",
+    "headline": "復仇之戰還是籃板絞肉機？特攻窒息抄截網迎戰傷病陰霾攻城獅",
+    "subheadline": "帳面勝率五成對上四成五的假象：攻城獅前次交手曾以 87:78 贏球，但德魯背部不適成最大變數，失誤率與淨效率差恐讓天秤大幅傾斜",
+    "home_win_prob": 63.6,
+    "away_win_prob": 36.4,
+    "style_matchup_tags": [
+      "⚖️ 攻防節奏拉鋸"
+    ],
+    "generated_at": "2027-01-01T15:50:07",
+    "model_used": "gemini-4-helium"
+  },
+  {
+    "slug": "2027-01-03-aquas-vs-mars",
+    "game_date": "2027-01-03",
+    "game_label": "G44 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "高雄全家海神",
+    "away_team": "臺北台新戰神",
+    "headline": "極速狂飆撞上陣地鐵壁！103.6 vs 87.7 的節奏拉鋸戰，海神雙核心能否轟破戰神籃板防線？",
+    "subheadline": "台新戰神進攻效率竟高於全家海神，卻受困失分與傷兵疑雲；兩隊三分比重逼近五成、誰能主導節奏與二波球權將決定 G44 勝負",
+    "home_win_prob": 59.2,
+    "away_win_prob": 40.8,
+    "style_matchup_tags": [
+      "💪 禁區二次進攻優勢"
+    ],
+    "generated_at": "2027-01-01T15:48:25",
+    "model_used": "gemini-4-helium"
+  },
+  {
+    "slug": "2027-01-02-dea-vs-dreamers",
+    "game_date": "2027-01-02",
+    "game_label": "G43 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "新北中信特攻",
+    "away_team": "福爾摩沙夢想家",
+    "headline": "盾牌特攻遇上二波怪獸：失誤控制 vs 進攻籃板的泥沼拉鋸戰",
+    "subheadline": "中信特攻 NetRtg +3.6 卻在五成勝率徘徊，夢想家戰績 4 勝 8 敗卻藏著 23.2 分班提爾與高柏鎧的護框反撲勢頭",
+    "home_win_prob": 58.1,
+    "away_win_prob": 41.9,
+    "style_matchup_tags": [
+      "💪 禁區二次進攻優勢"
+    ],
+    "generated_at": "2027-01-01T15:45:41",
+    "model_used": "gemini-4-helium"
+  },
+  {
+    "slug": "2027-01-02-aquas-vs-kings",
+    "game_date": "2027-01-02",
+    "game_label": "G42 焦點對決",
+    "season_stage": "2026-2027 例行賽",
+    "home_team": "高雄全家海神",
+    "away_team": "新北國王",
+    "headline": "高節奏外線風暴撞上陣地鐵壁：海神洋將三箭頭能否撕碎國王的籃板支配？",
+    "subheadline": "9勝3敗龍頭挑戰南台灣火藥庫——前次 118:113 激戰後，eFG% 差距與失誤率、進攻籃板的進階數據拔河",
+    "home_win_prob": 42.4,
+    "away_win_prob": 57.6,
+    "style_matchup_tags": [
+      "💪 禁區二次進攻優勢",
+      "🔥 外線火力克制"
+    ],
+    "generated_at": "2027-01-01T15:43:39",
+    "model_used": "gemini-4-helium"
+  },
+  {
     "slug": "2026-12-30-mars-vs-lioneers",
     "game_date": "2026-12-30",
     "game_label": "G41 焦點對決",
