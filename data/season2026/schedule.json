@@ -464,5 +464,29 @@
     "home_score": 108,
     "sheet_name": "2026.12.30 G41 新竹御嵿攻城獅 vs 臺北台新戰神",
     "status": "FINAL"
+  },
+  {
+    "game_id": "G42",
+    "schedule_id": 27583,
+    "date": "2027.01.02",
+    "time": "00:00",
+    "away_team": "新北國王",
+    "away_score": 89,
+    "home_team": "高雄全家海神",
+    "home_score": 101,
+    "sheet_name": "2027.01.02 G42 新北國王 vs 高雄全家海神",
+    "status": "FINAL"
+  },
+  {
+    "game_id": "G43",
+    "schedule_id": 27584,
+    "date": "2027.01.02",
+    "time": "00:00",
+    "away_team": "福爾摩沙夢想家",
+    "away_score": 89,
+    "home_team": "新北中信特攻",
+    "home_score": 110,
+    "sheet_name": "2027.01.02 G43 福爾摩沙夢想家 vs 新北中信特攻",
+    "status": "FINAL"
   }
 ]
